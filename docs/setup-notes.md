@@ -32,6 +32,8 @@ git clone https://github.com/pypsa-meets-earth/pypsa-earth.git
 cd pypsa-earth
 conda env create -f envs/osx-arm64.lock.yaml     # 10-30 minutes
 conda activate pypsa-earth
+conda install -c conda-forge openjdk -y          # Java, needed by build_powerplants
+conda deactivate && conda activate pypsa-earth  # reload so Java is found
 snakemake --version
 python -c "import pypsa, highspy; print(pypsa.__version__)"
 conda clean --all -y                             # frees a few GB of installer files
@@ -44,6 +46,9 @@ ln -s ~/Developer/pypsa-jo/config/config.jordan.yaml config.yaml
 |---|---|---|
 | 1 | `brew install gh` failed: the Homebrew in `/usr/local` is an old **Intel** copy (carried over from an earlier Mac) and needs Xcode tools to build from source. | Installed the GitHub CLI with conda instead: `conda install -n base -c conda-forge gh`. Homebrew is not needed for PyPSA-JO. |
 | 2 | `conda env create` failed with `[Errno 28] No space left on device` (only 125 MB free). | Ran `conda clean --all -y` and freed disk space by hand. **Have at least 30 GB free before you start.** |
+| 4 | `build_powerplants` failed: `Java is not installed or not in the system's PATH`. powerplantmatching uses a Java tool (Duke) to match plants across databases, and the lock file does not include Java. | `conda install -n pypsa-earth -c conda-forge openjdk -y`, then `conda deactivate && conda activate pypsa-earth`, then rerun Snakemake (it resumes from the failed step). PyPSA-Earth's install docs list this step. |
+| 5 | The weather download printed `NameResolutionError ... cds.climate.copernicus.eu` | A short loss of internet connection. Atlite retries by itself (up to 500 times), so no action is needed. Keep the Mac plugged in and on Wi-Fi. |
+| 6 | Rerunning after the cutout was built failed: `build_cutout ... is enabled, while a cutout file ... still exists`. This is a safety check so the weather file is not overwritten. | Set `build_cutout: false` in `config/config.jordan.yaml` once `cutouts/cutout-2013-era5.nc` exists. |
 | 3 | PyPSA-Earth's ready-made weather cutout for Asia (which covers Jordan) is **about 31 GB zipped**. | Build a Jordan-only cutout from ERA5 instead (`retrieve_cutout: false`, `build_cutout: true`). This needs a free Copernicus CDS account; see below. |
 
 ## Copernicus CDS API key (needed to build the weather cutout)

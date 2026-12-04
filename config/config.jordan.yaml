@@ -49,7 +49,10 @@ enable:
   # instead. That needs a free Copernicus CDS account and an API key in
   # ~/.cdsapirc (never commit this file).
   retrieve_cutout: false
-  build_cutout: true
+  # Set to true ONLY to build the cutout the first time (or to rebuild it,
+  # after deleting cutouts/cutout-2013-era5.nc). PyPSA-Earth refuses to run
+  # while this is true and the cutout file already exists.
+  build_cutout: false
   retrieve_cost_data: true
   # Electricity-only model for now: skip the sector-coupling data to save
   # disk space and download time.
