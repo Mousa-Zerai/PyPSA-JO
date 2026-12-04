@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use PyPSA-JO, please cite it as below, and also cite PyPSA-Earth and PyPSA-GB."
+title: "PyPSA-JO: an open-source power system model of Jordan"
+type: software
+license: MIT
+version: 0.0.1
+date-released: 2026-12-04
+repository-code: "https://github.com/Mousa-Zerai/pypsa-jo"
+authors:
+  - family-names: "Zerai"
+    given-names: "Mousa"
+keywords:
+  - energy system model
+  - power system
+  - Jordan
+  - PyPSA
+  - PyPSA-Earth
+references:
+  - type: article
+    title: "PyPSA-Earth. A new global open energy system optimization model demonstrated in Africa"
+    authors:
+      - family-names: "Parzen"
+        given-names: "Maximilian"
+      - name: "PyPSA meets Earth contributors"
+    journal: "Applied Energy"
+    volume: 341
+    year: 2023
+    doi: "10.1016/j.apenergy.2023.121096"
+  - type: article
+    title: "PyPSA-GB: An open-source model of Great Britain's power system for simulating future energy scenarios"
+    authors:
+      - family-names: "Lyden"
+        given-names: "Andrew"
+      - name: "PyPSA-GB contributors"
+    journal: "Energy Strategy Reviews"
+    volume: 53
+    year: 2024
+    doi: "10.1016/j.esr.2024.101375"

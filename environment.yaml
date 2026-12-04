@@ -1,0 +1,29 @@
+# PyPSA-JO environment for our OWN scripts, notebooks and validation.
+#
+# ASSUMPTION: the main model run (Phase 1) uses PyPSA-Earth's own environment
+# (pypsa-earth/envs/environment.yaml), because PyPSA-Earth pins its versions
+# carefully. This lighter environment is for analysis, plotting and the
+# PyPSA-JO helper scripts. If it turns out one environment is enough, we will
+# merge them and note it in docs/setup-notes.md.
+#
+# Create with:   mamba env create -f environment.yaml
+# Activate with: conda activate pypsa-jo
+name: pypsa-jo
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - pypsa
+  - highspy          # HiGHS: free, open-source solver; works on Apple Silicon
+  - pandas
+  - geopandas
+  - xarray
+  - netcdf4
+  - matplotlib
+  - cartopy          # maps of the network
+  - pyyaml
+  - snakemake-minimal
+  - jupyterlab
+  - ipykernel
+  - pytest
