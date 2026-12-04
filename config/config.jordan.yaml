@@ -1,0 +1,95 @@
+# PyPSA-JO: Jordan configuration for PyPSA-Earth
+#
+# SPDX-License-Identifier: CC0-1.0
+#
+# This file holds ONLY the settings that differ from PyPSA-Earth's
+# config.default.yaml. PyPSA-Earth reads it as `config.yaml` in its own folder.
+# On your machine, pypsa-earth/config.yaml is a symbolic link to this file, so
+# this copy in pypsa-jo is the single version that gets edited and committed.
+#
+# Written for PyPSA-Earth commit ff6729b (3 Dec 2026), config version 0.10.0.
+#
+# Every assumption is marked "ASSUMPTION" and listed in docs/setup-notes.md.
+
+version: 0.10.0
+
+# ---------------------------------------------------------------- study setup
+countries: ["JO"]
+
+run:
+  # Outputs go to resources/JO/ and results/JO/, so they stay separate from
+  # any other runs in the same pypsa-earth folder.
+  name: "JO"
+  shared_cutouts: true
+
+scenario:
+  simpl: [""]
+  ll: ["copt"]          # cost-optimal transmission expansion
+  clusters: [6]         # ASSUMPTION: 6 nodes for a first run (the brief asks for 5-10)
+  # ASSUMPTION: 3-hourly resolution and NO CO2 cap for the first run
+  # (no "Co2L"). PyPSA-Earth's default CO2 limit is a European number, so it
+  # must not be applied to Jordan by accident.
+  opts: ["3h"]
+  # ASSUMPTION: costs taken for 2030 (PyPSA-Earth default). A 2023 base year
+  # comes in Phase 3 and 4.
+  planning_horizons: [2030]
+
+snapshots:
+  # One weather year. 2013 is PyPSA-Earth's reference weather year.
+  start: "2013-01-01"
+  end: "2014-01-01"
+  inclusive: "left"
+
+# ------------------------------------------------------------- data retrieval
+enable:
+  retrieve_databundle: true
+  download_osm_data: true
+  # PyPSA-Earth's ready-made weather cutout for Asia is about 31 GB zipped.
+  # It is too big for this machine, so we build a Jordan-only cutout from ERA5
+  # instead. That needs a free Copernicus CDS account and an API key in
+  # ~/.cdsapirc (never commit this file).
+  retrieve_cutout: false
+  build_cutout: true
+  retrieve_cost_data: true
+  # Electricity-only model for now: skip the sector-coupling data to save
+  # disk space and download time.
+  retrieve_databundle_sector: false
+
+atlite:
+  cutouts:
+    cutout-2013-era5:
+      module: era5
+      dx: 0.3
+      dy: 0.3
+      # The extent is set automatically from the country (Jordan) and the
+      # time from `snapshots` above.
+
+# ----------------------------------------------------------------- demand
+load_options:
+  # ASSUMPTION: PyPSA-Earth default GEGIS demand profile for weather year 2013,
+  # projected to 2030. Phase 2 replaces it with NEPCO figures.
+  source: "gegis"
+  weather_year: 2013
+  prediction_year: 2030
+  scale: 1
+
+# ---------------------------------------------------------------- electricity
+electricity:
+  extendable_carriers:
+    # Jordan's only coast is a short stretch at Aqaba with no realistic
+    # offshore wind, so offshore wind is removed (PyPSA-Earth's own comment
+    # suggests the same for Jordan).
+    Generator: [solar, onwind, OCGT]
+    StorageUnit: []
+    Store: [battery, H2]
+    Link: []
+  # ASSUMPTION: hydro left out. Jordan's hydro is very small (a few MW, e.g.
+  # King Talal Dam) and the hydro step needs extra basin data. It can be
+  # added back in Phase 2.
+  renewable_carriers: [solar, onwind]
+
+# ---------------------------------------------------------------- solving
+solving:
+  solver:
+    name: highs              # free and open source, works natively on Apple Silicon
+    options: highs-default   # preset defined in configs/solving.default.yaml
