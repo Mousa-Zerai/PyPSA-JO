@@ -118,6 +118,37 @@ electricity:
   estimate_renewable_capacities:
     stats: false
 
+# --------------------------------------------- renewables (calibrated, 2024)
+# Site check (scripts/calibrate_renewables.py, docs/phase2/renewables_2024.md)
+# against NEPCO 2024: wind CF 32.9%, transmission solar CF 26.2%.
+renewable:
+  onwind:
+    # ASSUMPTION / CALIBRATION: ERA5 misses the ridge-top winds at Tafila,
+    # Ma'an, Shobak and Fujeij (model CF 16.1% vs 32.9%). This cutout is a copy
+    # of the 2024 one with the 100 m wind speed multiplied by k, made by
+    # scripts/adjust_wind_cutout.py (value of k in docs/data-sources.md).
+    # Scaling wind speed (not output) keeps hourly output at or below rated.
+    cutout: cutout-2024-era5-windadj
+  solar:
+    resource:
+      method: pv
+      panel: CSi
+      orientation: latitude_optimal
+      # ASSUMPTION: single-axis trackers (common at Jordan's large PV plants).
+      # Site check: 27.3% with trackers vs 26.2% measured.
+      tracking: horizontal
+    # CALIBRATION: 0.957 = 26.15 / 27.33 (NEPCO 2024 vs tracking at the sites).
+    # Replaces PyPSA-Earth's European default of 0.854.
+    correction_factor: 0.957
+
+# --------------------------------------------------------------- conventional
+conventional:
+  lignite:   # = Attarat oil shale (the only 'lignite' plant)
+    # ASSUMPTION: availability 89% = 3,671.9 GWh / (470 MW x 8,784 h), NEPCO
+    # 2024. Covers maintenance and outages as a flat cap (real outages come
+    # in blocks).
+    p_max_pu: 0.89
+
 # ---------------------------------------------------------------- clustering
 clustering:
   simplify_network:
