@@ -47,7 +47,26 @@ Every dataset PyPSA-JO uses, where it comes from, and what it is used for. **Pub
 - **IPP3** is placed at the Al Manakher site; GEM's point is in central Amman.
 - **Samra** uses GEM unit capacities (1,241 MW total). HodgeLab's 2018 model used 1,150 MW available.
 - **Excluded:** Qatrana Cement 50 MW (captive industrial plant); hydro and biogas (about 24 MW in total, e.g. King Talal, Khirbet Samra). These are to add later.
-- **Fuel prices** are still PyPSA-Earth defaults (European). Jordan prices (imported LNG, domestic Risha gas, oil shale) are to do.
+- **Gas price** is set to 22.1 EUR/MWh (thermal), from about 7 USD/MMBtu landed (2024). Oil shale keeps PyPSA-Earth's lignite fuel cost. Attarat is a take-or-pay contract (about 0.14-0.17 USD/kWh), so in practice it runs whenever available; the model gets the same result through its low fuel cost and the 89% availability cap.
+
+## Future demand and targets (for Phase 3)
+
+`data/jordan/future_demand_and_targets.csv` collects, with sources:
+- **Policy targets:** renewables 27% (2024) → >30% (2030) → 40% (2035, JESS reference) or 50% by 2033 (JESS optimistic); new CCGT 2027-30; losses 8% by 2035; time-of-use tariffs from Sept 2026; storage including pumped storage.
+- **Green hydrogen:** commercial from 2030; 500 kt H2/yr by 2035 (JESS); ammonia export 3 / 6 / 13 Mt/yr (2030 / 2040 / 2050); 8 / 22 / 47 GW of renewables for hydrogen; first $1bn green ammonia project in Aqaba (2030).
+- **Water:** the Aqaba-Amman project (300 MCM/yr, about 2029) uses **2,606 GWh/yr** (about 12% of 2024 demand), 28% of it from its own 281 MWp solar plant. Agriculture and water pumping used 2,900 GWh in 2024.
+- **Fuel:** landed gas about 7 USD/MMBtu (2024); domestic Risha gas offered at 3.6 USD/MMBtu; Attarat PPA about 0.14-0.17 USD/kWh.
+
+## Known limitations of the 2024 base year
+
+| Limitation | Effect | Possible fix |
+|---|---|---|
+| Engines (IPP3, IPP4) and Aqaba run much less than in reality (45 vs 608 GWh) | Gas CCGT +6% | NEPCO runs them for reserves, peaks and voltage support, which a cost-only dispatch ignores. Add a reserve requirement or must-run blocks; check the peak shape |
+| Peak 9.5% low (3-hour average vs hourly NEPCO peak; DemandCast shape) | Less need for peaking plants | Use NEPCO hourly load if a collaborator can share it |
+| Wind still 8.6% low with k = 1.26 | Gas a bit high | Fine-tune k with farm-level output data |
+| Solar 8.3% low | Capacity 919 vs 992 MW in NEPCO's figures | Check which plants NEPCO counts as transmission-connected |
+| Flat interconnector flows | No hourly trading | Real links with prices in Phase 3 |
+| 2 OSM lines missing (South Amman, Muaqqar solar) | Handled by merging the islands | Map the lines in OSM |
 
 ## Base-year (2024) assumptions
 

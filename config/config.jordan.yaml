@@ -141,6 +141,16 @@ renewable:
     # Replaces PyPSA-Earth's European default of 0.854.
     correction_factor: 0.957
 
+# ----------------------------------------------------------------------- costs
+costs:
+  fuel:   # EUR/MWh of fuel (thermal)
+    # Jordan's landed gas price for power before the 2026 disruptions was about
+    # 7 USD/MMBtu (Energy Minister, Petra, 24 Mar 2026). 7 / 0.29307 MWh per
+    # MMBtu x 0.924 EUR/USD (2024 average) = 22.1 EUR/MWh. All gas plants share
+    # this price, so their order is set by efficiency. Source and notes:
+    # data/jordan/future_demand_and_targets.csv (category "fuel").
+    gas: 22.1
+
 # --------------------------------------------------------------- conventional
 conventional:
   lignite:   # = Attarat oil shale (the only 'lignite' plant)
