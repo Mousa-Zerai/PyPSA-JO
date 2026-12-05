@@ -8,13 +8,15 @@ Every dataset PyPSA-JO uses, where it comes from, and what it is used for. **Pub
 |---|---|---|---|---|---|
 | PyPSA-Earth default data bundles (land cover, elevation, protected areas, demand, cost data) | https://github.com/pypsa-meets-earth/pypsa-earth | 2025-26 | various, see PyPSA-Earth docs | whole workflow | downloaded by PyPSA-Earth into `pypsa-earth/data/` (not committed) |
 | OpenStreetMap (via PyPSA-Earth) | https://www.openstreetmap.org | live | ODbL 1.0 | grid: substations and line routes | `pypsa-earth/resources/JO/osm/` (not committed) |
-| ERA5 hourly single levels (Copernicus CDS) | https://cds.climate.copernicus.eu | 2013 weather | CC-BY 4.0 | solar and wind profiles (Atlite cutout) | `pypsa-earth/cutouts/cutout-2013-era5.nc` (not committed) |
+| ERA5 hourly single levels (Copernicus CDS) | https://cds.climate.copernicus.eu | 2013 and 2024 weather | CC-BY 4.0 | solar and wind profiles (Atlite cutout) | `pypsa-earth/cutouts/cutout-2013-era5.nc` (not committed) |
 | Za'ter & Hodge (2026), *An Open Synthetic Test System for the Jordanian Transmission Grid* (HodgeLab jordan-model) | https://arxiv.org/abs/2609.00388, https://github.com/HodgeLab/jordan-model | 2018 calibration | **MIT** (code and data); copyright notice kept in `data/jordan/reference/LICENSE-hodgelab` | reference substations and line lengths for the grid check; plant cross-check; validation benchmark | `data/jordan/reference/hodgelab_substations_2018.csv`, `data/jordan/reference/hodgelab_named_line_lengths.csv` |
 | Global Energy Monitor: Global Oil and Gas Plant Tracker | https://globalenergymonitor.org | Jan 2026 | CC BY 4.0 | thermal plant units, capacities, coordinates, dates | `data/jordan/powerplants.csv` |
 | Global Energy Monitor: Global Solar Power Tracker | https://globalenergymonitor.org | Feb 2026 | CC BY 4.0 | solar plants ≥1 MW | `data/jordan/powerplants.csv` |
 | Global Energy Monitor: Global Wind Power Tracker | https://globalenergymonitor.org | Feb 2026 | CC BY 4.0 | wind farms | `data/jordan/powerplants.csv` |
 | CEGCO website and annual reports | https://cegco.com.jo | 2021-24 | public report | retirement of Rehab (end 2021) and Risha (Oct 2022); Aqaba 3 x 130 MW, PPA ending late 2025 | notes in `data/jordan/powerplants.csv` |
 | NEPCO annual reports (2018, 2022, 2023, 2024) | https://www.nepco.com.jo | 2018-24 | public report | peak load, purchased energy, line km by voltage, capacities | `data/jordan/reference/nepco_system_totals.csv` |
+| NEPCO Annual Report 2024 (energy by company, peak, imports and exports) | https://nepco.com.jo/store/DOCS/web/2024_EN.pdf | 2023-24 | public report | **base-year validation targets** | `data/jordan/reference/nepco_2024_energy.csv` |
+| DemandCast (Steijn, Goli & Antonini 2025), via PyPSA-Earth | https://arxiv.org/abs/2510.08000, https://zenodo.org/records/23924756 | hourly to 2024 | see Zenodo record | hourly demand profile, 2024 | downloaded by PyPSA-Earth (`load_options: demcast`) |
 | MEMR annual report 2024 (as reported by Jordan Times and Zawya) | https://www.memr.gov.jo | 2024 | public report | generation mix, renewable capacities | `data/jordan/reference/nepco_system_totals.csv` |
 | Attarat plant dates (Power Magazine, Wikipedia, Enefit) | see `powerplants.csv` notes | 2017-24 | public | Attarat units: 2 x 235 MW net, COD Oct 2022 and May 2023 | `data/jordan/powerplants.csv` |
 
@@ -24,12 +26,12 @@ Every dataset PyPSA-JO uses, where it comes from, and what it is used for. **Pub
 |---|---|---|---|---|---|
 | 1 | Conventional fleet too large | CCGT 4,123 MW + oil 3,210 MW | about 4.2 GW thermal in 2024 (our list); NEPCO 2022: 4,212 MW traditional available | `data/jordan/powerplants.csv` with `method: replace`; Rehab and Risha marked retired | **done (to test)** |
 | 2 | Attarat oil shale missing | none | 470 MW net; about 15% of 2024 generation | added as 'lignite' (ASSUMPTION) | **done (to test)** |
-| 3 | Demand is a 2030 projection | 29.2 TWh, 4,501 MW | 2023: 21,473 GWh purchased, peak 4,240 MW; 2024: 22,723 GWh | scale profile to NEPCO figures | to do |
+| 3 | Demand is a 2030 projection | 29.2 TWh, 4,501 MW | NEPCO 2024: purchased 22,723 GWh, exports 265.8 GWh, peak 4,100 MW. DemandCast 2024: 23,679 GWh, peak 4,035 MW | DemandCast 2024 profile scaled by 0.948 to 22,457 GWh (purchases minus exports). Peak then about 3,830 MW (-7%) | **done (to test)** |
 | 4 | Wind output about half the real value | CF 17% | about 28% (1.75 TWh from 0.63 GW in 2024) | bias correction (HodgeLab used 1.226 on MERRA-2) | to do |
 | 5 | Grid: islands, Risha line lost, coarse clusters | Phase 1: island JO1 0 with about 2% of demand; 6 nodes | **Grid check (5 Dec 2026): OSM is good.** 132 kV 3,843 km vs NEPCO 3,983 (-4%); 400 kV 1,826 vs 1,906 (-4%). 11 of 16 high-confidence HodgeLab substations within 5 km; the other 5 are within 5-14 km (coordinate differences, e.g. HodgeLab's Risha point is about 14 km from the real station). The two islands are single substations next to the South Amman and Muaqqar solar farms with their connecting lines missing in OSM | `s_threshold_fetch_isolated: 0.05` merges the islands into the main grid; clusters raised to 10. The proper fix is mapping the two short lines in OSM | **done (to test)** |
 | 6 | No interconnectors | none | Egypt 400 kV (550 MW), Syria, Iraq, Jericho 132 kV | links in `data/jordan/interconnectors.csv` | to do |
 | 7 | GEM lists West Bank and Israeli projects under "Jordan" | n/a | n/a | removed 56 projects (211.6 MW) by name | done |
-| 8 | Distributed solar under-counted | n/a | GEM ≥1 MW in Jordan: about 1,470 MWac; official on-grid solar about 2,074 MW (end 2024) | decide in base-year work: gross demand + all solar, or net demand (as HodgeLab) | to decide |
+| 8 | Distributed solar | n/a | NEPCO 2024 transmission solar 992 MW; GEM ≥1 MW in Jordan about 1,470 MWac | **Decision: follow NEPCO's accounts.** Base year uses transmission-connected plants only (`grid_level` column; 22 solar plants = 919 MWac, -7% vs 992) and demand net of distribution solar. `--grid-level all` keeps the full list for later | **done** |
 
 ## Assumptions in `data/jordan/powerplants.csv`
 
@@ -42,6 +44,15 @@ Every dataset PyPSA-JO uses, where it comes from, and what it is used for. **Pub
 - **Samra** uses GEM unit capacities (1,241 MW total). HodgeLab's 2018 model used 1,150 MW available.
 - **Excluded:** Qatrana Cement 50 MW (captive industrial plant); hydro and biogas (about 24 MW in total, e.g. King Talal, Khirbet Samra). These are to add later.
 - **Fuel prices** are still PyPSA-Earth defaults (European). Jordan prices (imported LNG, domestic Risha gas, oil shale) are to do.
+
+## Base-year (2024) assumptions
+
+- **Weather year = 2024** (new ERA5 cutout), the same year as demand and the fleet.
+- **Snapshots end on 2024-12-31 21:00 UTC**, where DemandCast's 2024 series ends (2 hours short).
+- **Demand** is the DemandCast profile scaled to 22,457 GWh (NEPCO purchases minus exports). The profile shape and peak are DemandCast's.
+- **Dispatch only:** no new generators, storage or lines (`extendable_carriers` empty, `ll: v1.0`); costs from the 2025 technology-data file.
+- **No interconnectors yet.** In 2024 the Egypt import (264 GWh) and the exports (266 GWh) roughly cancel out.
+- **`grid_level`** (transmission or distribution) for solar is our classification of which plants are utility PPAs connected to NEPCO's grid. Please correct it if you know better.
 
 ## How to cite GEM data
 

@@ -1,0 +1,35 @@
+year,item,model_group,value,unit,source,notes
+2023,SEPGCO (Samra),CCGT,6179.9,GWh,NEPCO Annual Report 2024 (Table 11/12),https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,Zarqa Power Station (ACWA),CCGT,3175.0,GWh,NEPCO Annual Report 2024 (Table 11/12),
+2023,AES Jordan (IPP1 Amman East),CCGT,2225.5,GWh,NEPCO Annual Report 2024 (Table 11/12),
+2023,QEPCO (IPP2 Qatrana),CCGT,2241.7,GWh,NEPCO Annual Report 2024 (Table 11/12),
+2023,AES Levant (IPP4),OCGT,345.1,GWh,NEPCO Annual Report 2024 (Table 11/12),engines; OCGT carrier in PyPSA-JO
+2023,AAEPCO (IPP3),OCGT,190.5,GWh,NEPCO Annual Report 2024 (Table 11/12),engines; OCGT carrier in PyPSA-JO
+2023,CEGCO (Aqaba),OCGT,47.1,GWh,NEPCO Annual Report 2024 (Table 11/12),steam units; OCGT carrier in PyPSA-JO
+2023,Attarat (oil shale),lignite,2989.1,GWh,NEPCO Annual Report 2024 (Table 11/12),unit 2 from May 2023
+2023,Wind,onwind,1647.1,GWh,NEPCO Annual Report 2024 (Table 11/12),transmission-connected
+2023,Solar,solar,2143.0,GWh,NEPCO Annual Report 2024 (Table 11/12),transmission-connected
+2023,Import from Egypt,import,266.4,GWh,NEPCO Annual Report 2024,
+2023,Exports total,export,200.4,GWh,NEPCO Annual Report 2024,mostly Palestine (Jericho) 194.0
+2023,Purchased energy,total,21473.4,GWh,NEPCO Annual Report 2024,
+2023,Peak load,peak,4240,MW,NEPCO Annual Report 2024,14 Aug 2023
+2023,Transmission losses,losses,1.81,%,NEPCO Annual Report 2024,
+2024,SEPGCO (Samra),CCGT,6728.3,GWh,NEPCO Annual Report 2024 (Table 11/12),https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,Zarqa Power Station (ACWA),CCGT,3196.4,GWh,NEPCO Annual Report 2024 (Table 11/12),
+2024,AES Jordan (IPP1 Amman East),CCGT,2115.1,GWh,NEPCO Annual Report 2024 (Table 11/12),
+2024,QEPCO (IPP2 Qatrana),CCGT,2042.3,GWh,NEPCO Annual Report 2024 (Table 11/12),
+2024,AES Levant (IPP4),OCGT,382.4,GWh,NEPCO Annual Report 2024 (Table 11/12),engines; OCGT carrier in PyPSA-JO
+2024,AAEPCO (IPP3),OCGT,199.9,GWh,NEPCO Annual Report 2024 (Table 11/12),engines; OCGT carrier in PyPSA-JO
+2024,CEGCO (Aqaba),OCGT,25.2,GWh,NEPCO Annual Report 2024 (Table 11/12),steam units; OCGT carrier in PyPSA-JO
+2024,Attarat (oil shale),lignite,3671.9,GWh,NEPCO Annual Report 2024 (Table 11/12),
+2024,Wind,onwind,1796.7,GWh,NEPCO Annual Report 2024 (Table 11/12),transmission-connected (621 MW)
+2024,Solar,solar,2278.6,GWh,NEPCO Annual Report 2024 (Table 11/12),transmission-connected (992 MW)
+2024,Import from Egypt,import,264.0,GWh,NEPCO Annual Report 2024,
+2024,Exports total,export,265.8,GWh,NEPCO Annual Report 2024,Palestine 90.5; Iraq 7.2 + 168.1; Syria 0
+2024,Purchased energy,total,22723.0,GWh,NEPCO Annual Report 2024,
+2024,Peak load,peak,4100,MW,NEPCO Annual Report 2024,31 Dec 2024
+2024,Transmission losses,losses,1.76,%,NEPCO Annual Report 2024,
+2024,Available capacity conventional,capacity,4443,MW,NEPCO Annual Report 2024,
+2024,Available capacity renewable,capacity,1617,MW,NEPCO Annual Report 2024,wind 621; solar 992; hydro 3.6
+2024,400 kV lines,lines,1916,km-circuit,NEPCO Annual Report 2024,
+2024,132 kV lines,lines,3956,km-circuit,NEPCO Annual Report 2024,
