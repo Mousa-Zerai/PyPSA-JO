@@ -1,0 +1,24 @@
+# PyPSA-JO scenario: GREEN HYDROGEN EXPORT IN AQABA (dedicated renewables)
+# SPDX-License-Identifier: CC0-1.0
+#
+# Current policy, plus an export hydrogen/ammonia hub at Aqaba that runs on
+# its OWN solar and wind ("island" mode, no grid connection). This is how the
+# signed Aqaba projects are described. See green_hydrogen_grid.yaml for the
+# variant that may also draw power from the national grid.
+
+inherit: current_policy
+description: "Current policy + green hydrogen export hub at Aqaba (own renewables, off-grid)"
+
+hydrogen:
+  enabled: true
+  # Hydrogen output, kt H2 per year. Sources: JESS (production starts by 2030,
+  # about 500 kt/yr by 2035); hydrogen strategy ammonia targets 6 Mt (2040)
+  # and 13 Mt (2050), at 0.177 t H2 per t NH3.
+  # ASSUMPTION 2030: 50 kt (scale of the first signed projects).
+  production_kt: {2030: 50, 2035: 500, 2040: 1060, 2050: 2300}
+  # Steady output (ASSUMPTION: an ammonia plant needs a flat hydrogen supply,
+  # so a hydrogen tank buffers the solar and wind).
+  hub_site: {lat: 29.45, lon: 35.00}     # south Aqaba industrial zone (ASSUMPTION)
+  wind_site: {lat: 29.80, lon: 35.30}    # Quweira area wind (ASSUMPTION)
+  # Maximum power the hub may draw from the national grid (MW). 0 = off-grid.
+  grid_link_max_MW: 0

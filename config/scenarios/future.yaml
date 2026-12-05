@@ -1,0 +1,146 @@
+# PyPSA-JO: DEFAULT settings for every future scenario (2030, 2040, 2050)
+#
+# SPDX-License-Identifier: CC0-1.0
+#
+# How scenarios work (PyPSA-GB style named scenarios):
+#   * PyPSA-Earth builds Jordan's network ONCE (the validated 2024 base year,
+#     15 named zones). We do not rebuild it for each scenario.
+#   * scripts/run_scenario.py takes that network and applies a scenario for one
+#     year: demand growth, new loads, retirements, new plants, what may be built,
+#     storage, interconnectors, hydrogen and the renewables target. Then it
+#     solves for the cheapest system ("overnight" investment, each year on its
+#     own: the user's choice, Dec 2026).
+#   * This file holds the defaults. Each scenario file (current_policy.yaml, ...)
+#     only lists what it changes. A scenario can also start from another one
+#     with `inherit: <name>`.
+#
+# Values given per year, like {2030: 0.30, 2040: 0.40}, are interpolated in a
+# straight line between the years listed and held flat outside them.
+#
+# Everything marked ASSUMPTION is listed in docs/scenarios.md. Collaborators:
+# change numbers here or in a scenario file, not in the script.
+
+years: [2030, 2040, 2050]
+
+# ------------------------------------------------------------------ demand
+demand:
+  # Which growth path from `growth_index` to use.
+  path: reference
+  # Demand relative to 2024 (1.0 = the 22.5 TWh base year). The profile shape
+  # stays the 2024 DemandCast shape (ASSUMPTION: peak grows with energy).
+  growth_index:
+    # JESS 2025-2035 Reference pathway, final electricity consumption
+    # 1,963 / 2,415 / 2,716 ktoe in 2025 / 2030 / 2035 (JESS Final Report,
+    # Section 5.1). ASSUMPTION: 2025 = 2024 (actual 2025 was -0.7%), and after
+    # 2035 growth continues at the 2030-2035 rate (2.4%/yr).
+    reference:  {2024: 1.0, 2030: 1.230, 2035: 1.384, 2040: 1.558, 2050: 1.975}
+    # JESS Optimistic pathway (GDP +5.6%/yr, strong electrification): 3,182 /
+    # 4,574 ktoe in 2030 / 2035 (Section 6.1). It excludes hydrogen for export.
+    # ASSUMPTION: after 2035 growth slows to 3%/yr.
+    optimistic: {2024: 1.0, 2030: 1.621, 2035: 2.330, 2040: 2.701, 2050: 3.630}
+
+# ------------------------------------------- Aqaba-Amman water conveyance
+# Data: data/jordan/future_demand_and_targets.csv (category "water").
+water_conveyance:
+  enabled: true
+  from_year: 2029
+  energy_GWh: 2606          # whole project, per year (ESIA 2025)
+  desalination_MW: 126.4    # at Aqaba (EBRD ESIA, Table 3)
+  desalination_site: {lat: 29.40, lon: 34.98}
+  # ASSUMPTION: the rest (pumping, about 1,500 GWh/yr) is shared equally by
+  # pumping stations along the Desert Highway route. Places approximate.
+  pumping_sites:
+    - {name: Quweira, lat: 29.80, lon: 35.30}
+    - {name: "Ma'an", lat: 30.17, lon: 35.78}
+    - {name: Qatrana, lat: 31.25, lon: 36.02}
+    - {name: Amman South, lat: 31.70, lon: 35.95}
+  # ASSUMPTION: flat load (no use of the pipeline's reservoirs as flexibility).
+  own_solar_MWp: 281        # project's own PV at Aqaba (GCF FP288)
+
+# --------------------------------------------------- existing fleet changes
+fleet:
+  # Plants in data/jordan/powerplants.csv with a DateOut before the year are
+  # removed. In addition, gas plants retire at this age.
+  # ASSUMPTION: 35 years (no plant-by-plant PPA end dates found yet).
+  retire_gas_after_years: 35
+  # Projects in data/jordan/powerplants_pipeline.csv are added from DateIn.
+  include_pipeline: true
+  # ASSUMPTION: start years for pipeline projects that have none. null = leave out.
+  pipeline_assumed_date_in:
+    IPP8 CCGT: 2030           # JESS: CCGT expansion 2027-2030
+    Masdar-Jordan wind: null  # announced only
+
+# ------------------------------------------------- what the model may build
+extendable:
+  # Generators the model may add at every node, at technology-data costs for
+  # the scenario year (PyPSA-Earth's costs_<year>_elec.csv).
+  generators: [solar, onwind, CCGT, OCGT]
+  # New solar uses the tracking PV cost, matching the calibrated profiles.
+  solar_cost_technology: "solar-utility single-axis tracking"
+  # New gas plants only at nodes that already have gas plants (gas pipeline).
+  gas_at_existing_gas_nodes_only: true
+  battery:
+    enabled: true
+    max_hours: 4              # Jordan's BESS tenders are 4-hour (e.g. 100 MW x 4 h)
+    # Zones (data/jordan/zones.csv) where batteries may be built, or "all".
+    # ASSUMPTION, for solve time: batteries at every one of the 15 nodes made
+    # HiGHS about 10 times slower (test, Dec 2026). Four nodes: the southern
+    # solar and wind hub and the three big load centres. Inside Jordan the
+    # grid is rarely congested, so location matters little for the totals.
+    zones: ["Ma'an", Amman, Zarqa, Irbid]
+
+# Mujib pumped hydro: 450 MW x 7 h, closed loop, PPP, operation planned 2030-2032.
+# Sources: MEMR (Sep 2024), GEM wiki (coordinates), Energy Action Plan 2025-2035.
+mujib_pumped_hydro:
+  enabled: true
+  from_year: 2032
+  p_nom_MW: 450
+  max_hours: 7
+  round_trip_efficiency: 0.75   # ASSUMPTION (technology-data PHS value)
+  site: {lat: 31.4448, lon: 35.8177}
+
+# --------------------------------------------------------------------- grid
+lines:
+  # Planning margin for N-1 security (PyPSA-Earth default). The base year
+  # uses 1.0 because it reproduces 2024 operation.
+  s_max_pu: 0.7
+  extendable: true
+  # Total line volume (MW x km) may grow by at most this factor.
+  # ASSUMPTION: +25% by 2030, +50% by 2040, +75% by 2050.
+  volume_limit: {2030: 1.25, 2040: 1.5, 2050: 1.75}
+
+# ---------------------------------------------------------- interconnectors
+interconnectors:
+  # fixed  = 2024 flows held flat (as in the base year)
+  # market = links to neighbour "markets" with a price (regional scenario)
+  mode: fixed
+
+# ---------------------------------------------------------- policy targets
+policy:
+  # Minimum share of Jordan's own demand met by solar + wind (JESS: >30% by
+  # 2030, 40% by 2035). ASSUMPTION: no published target after 2035, so 40% is
+  # kept as a floor; the model may go higher where that is cheaper.
+  re_share_min: {2030: 0.30, 2035: 0.40, 2050: 0.40}
+
+# ---------------------------------------------------------------- hydrogen
+hydrogen:
+  enabled: false
+
+# ------------------------------------------------------------------ solving
+solving:
+  # Value of lost load (EUR/MWh) for the load-shedding safety net.
+  load_shedding_cost: 100000
+  solver: highs
+  solver_options:   # PyPSA-Earth's highs-default preset, but crossover off
+    threads: 4
+    solver: ipm
+    # "off" as in PyPSA-Eur for investment runs: much faster, results accurate
+    # to the tolerances below.
+    run_crossover: "off"
+    small_matrix_value: 1.0e-6
+    large_matrix_value: 1.0e+15
+    primal_feasibility_tolerance: 1.0e-6
+    dual_feasibility_tolerance: 1.0e-6
+    ipm_optimality_tolerance: 1.0e-6
+    parallel: "on"
+    random_seed: 123

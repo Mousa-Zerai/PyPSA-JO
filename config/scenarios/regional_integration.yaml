@@ -1,0 +1,44 @@
+# PyPSA-JO scenario: REGIONAL INTEGRATION
+# SPDX-License-Identifier: CC0-1.0
+#
+# Current policy, but the interconnectors become real two-way links to
+# neighbour "markets" with a price. Jordan buys when the neighbour is cheaper
+# and sells when it is dearer, up to each link's capacity.
+#
+# ASSUMPTION (big): each neighbour is a single price, flat all year. These are
+# placeholders until we have neighbour models or market data. Collaborators:
+# please improve them.
+
+inherit: current_policy
+description: "Current policy + stronger links to Egypt, Saudi Arabia, Iraq, Syria, Palestine"
+
+interconnectors:
+  mode: market
+  # capacity_MW per year; price in EUR/MWh; direction: both | export | import.
+  # Jordan end coordinates come from data/jordan/interconnectors.csv.
+  links:
+    Egypt:
+      csv_name: "Egypt (Aqaba-Taba)"
+      capacity_MW: {2030: 1100, 2040: 2000}   # upgrade targets (Jordan Times, Aug 2025)
+      price: 50          # ASSUMPTION: gas-fired CCGT margin in Egypt
+      direction: both
+    Saudi Arabia:
+      csv_name: "Saudi Arabia (Qurayyat-East Amman)"
+      capacity_MW: {2030: 500, 2035: 1000}    # 500 MW first, then 1,000 MW
+      price: 45          # ASSUMPTION
+      direction: both
+    Iraq:
+      csv_name: "Iraq phase 2 (Risha-Al Qaim)"
+      capacity_MW: {2030: 240, 2040: 500}     # phase 1 (40) + phase 2 (200); NEPCO: later 500
+      price: 80          # ASSUMPTION: Iraq pays for scarce power
+      direction: export  # isolated supply to Iraqi loads
+    Syria:
+      csv_name: "Syria (Amman North-Deir Ali)"
+      capacity_MW: {2030: 250, 2040: 800}     # ASSUMPTION: Lebanon/Syria supply restarts
+      price: 80          # ASSUMPTION
+      direction: export
+    Palestine:
+      csv_name: "Palestine (Jericho via Rama)"
+      capacity_MW: {2030: 160}                # planned increase to 160 MW
+      price: 90          # ASSUMPTION
+      direction: export

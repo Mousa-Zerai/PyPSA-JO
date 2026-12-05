@@ -1,0 +1,28 @@
+# PyPSA-JO scenario: HIGH RENEWABLES + STORAGE
+# SPDX-License-Identifier: CC0-1.0
+#
+# JESS Optimistic pathway: faster demand growth (strong electrification) and
+# 50% renewables by 2033 (JESS slides); the JESS final report gives 55% by
+# 2035 for this pathway. Mujib pumped hydro brought forward to 2030, more line
+# building allowed.
+
+description: "JESS optimistic pathway: high renewables + batteries + Mujib pumped hydro"
+
+demand:
+  path: optimistic
+
+policy:
+  # ASSUMPTION after 2035: 70% by 2040 (the JESS slides mention 70% supported
+  # by storage), 90% by 2050.
+  re_share_min: {2030: 0.40, 2033: 0.50, 2035: 0.55, 2040: 0.70, 2050: 0.90}
+
+mujib_pumped_hydro:
+  from_year: 2030   # ASSUMPTION: accelerated (official plan: 2030-2032)
+
+lines:
+  volume_limit: {2030: 1.5, 2040: 2.0, 2050: 2.5}
+
+fleet:
+  pipeline_assumed_date_in:
+    IPP8 CCGT: null             # ASSUMPTION: not built in this scenario
+    Masdar-Jordan wind: 2030    # ASSUMPTION: built

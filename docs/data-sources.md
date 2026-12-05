@@ -56,6 +56,10 @@ Every dataset PyPSA-JO uses, where it comes from, and what it is used for. **Pub
 - **Green hydrogen:** commercial from 2030; 500 kt H2/yr by 2035 (JESS); ammonia export 3 / 6 / 13 Mt/yr (2030 / 2040 / 2050); 8 / 22 / 47 GW of renewables for hydrogen; first $1bn green ammonia project in Aqaba (2030).
 - **Water:** the Aqaba-Amman project (300 MCM/yr, about 2029) uses **2,606 GWh/yr** (about 12% of 2024 demand), 28% of it from its own 281 MWp solar plant. Agriculture and water pumping used 2,900 GWh in 2024.
 - **Fuel:** landed gas about 7 USD/MMBtu (2024); domestic Risha gas offered at 3.6 USD/MMBtu; Attarat PPA about 0.14-0.17 USD/kWh.
+- **Demand growth (added Phase 3.2):** JESS final electricity consumption, reference 1,963 → 2,415 → 2,716 ktoe (2025 → 2030 → 2035) and optimistic 3,182 → 4,574 ktoe (2030 → 2035).
+- **Storage (added Phase 3.2):** Mujib pumped hydro 450 MW x 7 h, operation by 2032.
+
+How these are used, with every scenario assumption: [scenarios.md](scenarios.md).
 
 ## Known limitations of the 2024 base year
 

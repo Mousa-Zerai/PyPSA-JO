@@ -1,0 +1,570 @@
+# SPDX-License-Identifier: MIT
+# PyPSA-JO: solve one named future scenario for one year.
+"""
+Solve a named scenario (config/scenarios/<name>.yaml) for one future year.
+
+    python scripts/run_scenario.py current_policy 2030
+    python scripts/run_scenario.py high_renewables 2050
+    python scripts/run_scenario.py current_policy 2030 --dry-run   # build only, no solve
+
+Starts from the validated 2024 base-year network that PyPSA-Earth prepared
+(15 named zones), so PyPSA-Earth is NOT rerun for each scenario. Then, in order:
+
+  1. lines: planning margin (s_max_pu 0.7), may be reinforced up to a volume cap
+  2. demand: 2024 profile scaled by the JESS growth path
+  3. Aqaba-Amman water conveyance load (+ its own solar) from 2029
+  4. fleet: retirements (DateOut, age) and pipeline plants (powerplants_pipeline.csv)
+  5. new solar, wind, CCGT, OCGT the model may build (technology-data costs)
+  6. storage: batteries anywhere; Mujib pumped hydro (fixed size)
+  7. interconnectors: 2024 flows held flat, or links to neighbour markets
+  8. green hydrogen hub at Aqaba (only in hydrogen scenarios)
+  9. renewables-share minimum (JESS target) as an extra constraint
+ 10. solve with HiGHS ("overnight": cheapest system for that year on its own)
+
+Reads   <pypsa-earth>/networks/JO/<base network>.nc        (name from config/config.jordan.yaml)
+        <pypsa-earth>/resources/JO/costs_<year>_elec.csv    (make with snakemake first, see docs/scenarios.md)
+        data/jordan/*.csv, config/scenarios/*.yaml
+Writes  results/scenarios/<scenario>/<year>.nc and <year>_summary.csv  (gitignored)
+
+All numbers and assumptions live in the YAML files, not here.
+"""
+
+import argparse
+import copy
+import math
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pypsa
+import xarray as xr
+import yaml
+
+from _jo import network_name
+
+SCEN_DIR = Path("config/scenarios")
+DATA = Path("data/jordan")
+H2_LHV_MWh_per_t = 33.33   # lower heating value of hydrogen
+HOURS_PER_YEAR = 8760      # to turn annual energy (GWh/yr, kt/yr) into average MW
+
+GAS_CARRIERS = ["CCGT", "OCGT"]
+RE_CARRIERS = ["solar", "onwind"]
+
+
+# --------------------------------------------------------------- helpers
+def deep_merge(base, over):
+    """Merge dict `over` into a copy of `base` (nested dicts merged, rest replaced)."""
+    out = copy.deepcopy(base)
+    for k, v in over.items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict) and not _is_year_map(v):
+            out[k] = deep_merge(out[k], v)
+        else:
+            out[k] = copy.deepcopy(v)
+    return out
+
+
+def _is_year_map(d):
+    return isinstance(d, dict) and len(d) > 0 and all(isinstance(k, int) for k in d)
+
+
+def load_scenario(name):
+    """Scenario settings = future.yaml defaults + inherited scenario + this file."""
+    path = SCEN_DIR / f"{name}.yaml"
+    if not path.exists():
+        options = sorted(p.stem for p in SCEN_DIR.glob("*.yaml") if p.stem != "future")
+        raise SystemExit(f"No scenario '{name}'. Choose from: {', '.join(options)}")
+    own = yaml.safe_load(path.read_text()) or {}
+    if name == "future":
+        return own
+    parent = own.pop("inherit", "future")
+    return deep_merge(load_scenario(parent), own)
+
+
+def at_year(value, year):
+    """A number, or {year: number} interpolated in a straight line (flat outside)."""
+    if not _is_year_map(value):
+        return value
+    ys = sorted(value)
+    return float(np.interp(year, ys, [value[y] for y in ys]))
+
+
+def km(lat1, lon1, lat2, lon2):
+    """Distance in km (equirectangular; fine at Jordan's scale)."""
+    x = np.radians(lon2 - lon1) * np.cos(np.radians((lat1 + lat2) / 2))
+    y = np.radians(lat2 - lat1)
+    return 6371.0 * np.sqrt(x ** 2 + y ** 2)
+
+
+class Model:
+    """The network plus the bookkeeping we report at the end."""
+
+    def __init__(self, n, cfg, year, costs):
+        self.n, self.cfg, self.year, self.costs = n, cfg, year, costs
+        # Grid buses = AC buses of the PyPSA-Earth network (before we add any).
+        self.grid_buses = n.buses.index[n.buses.carrier == "AC"].tolist()
+        self.domestic_loads = n.loads.index.tolist()
+        self.grid_to_h2_links = []
+        self.notes = []
+
+    def note(self, text):
+        self.notes.append(text)
+        print("  " + text)
+
+    def nearest_bus(self, lat, lon, candidates=None):
+        b = self.n.buses.loc[candidates if candidates is not None else self.grid_buses]
+        d = km(lat, lon, b.y, b.x)
+        return d.idxmin(), float(d.min())
+
+    def zone_buses(self, zones):
+        """Buses for a list of zone names from data/jordan/zones.csv ("all" = every bus)."""
+        if zones == "all":
+            return list(self.grid_buses)
+        z = pd.read_csv(DATA / "zones.csv").set_index("zone")
+        missing = [x for x in zones if x not in z.index]
+        if missing:
+            raise SystemExit(f"Unknown zone(s) {missing}; see data/jordan/zones.csv")
+        return sorted({self.nearest_bus(z.at[x, "lat"], z.at[x, "lon"])[0] for x in zones})
+
+    def carrier(self, name, **kw):
+        if name not in self.n.carriers.index:
+            self.n.add("Carrier", name, **kw)
+
+    def cost(self, tech, attr):
+        try:
+            return float(self.costs.at[tech, attr])
+        except KeyError:
+            raise SystemExit(f"'{tech}' / '{attr}' not in the cost file for {self.year}.")
+
+    def profile_like(self, bus, carrier):
+        """p_max_pu of the existing `carrier` generator at `bus` (or the nearest one)."""
+        g = self.n.generators
+        cand = g.index[g.carrier == carrier]
+        if len(cand) == 0:
+            raise SystemExit(f"No {carrier} generator in the base network to copy a profile from.")
+        here = [c for c in cand if g.at[c, "bus"] == bus]
+        if here:
+            src = here[0]
+        else:
+            b = self.n.buses
+            d = km(b.at[bus, "y"], b.at[bus, "x"], b.loc[g.loc[cand, "bus"], "y"].values,
+                   b.loc[g.loc[cand, "bus"], "x"].values)
+            src = cand[int(np.argmin(d))]
+        return self.n.generators_t.p_max_pu[src]
+
+
+# ------------------------------------------------------------ the steps
+def set_lines(m):
+    n, c = m.n, m.cfg["lines"]
+    n.lines["s_max_pu"] = c["s_max_pu"]
+    if not c.get("extendable", False) or n.lines.empty:
+        m.note(f"Lines: s_max_pu {c['s_max_pu']}, no reinforcement")
+        return
+    factor = at_year(c["volume_limit"], m.year)
+    n.lines["s_nom_min"] = n.lines.s_nom
+    n.lines["s_nom_extendable"] = True
+    n.lines["capital_cost"] = m.cost("HVAC overhead", "capital_cost") * n.lines.length
+    volume = float((n.lines.length * n.lines.s_nom).sum())
+    if "lv_limit" in n.global_constraints.index:   # in case PyPSA-Earth added one
+        n.remove("GlobalConstraint", "lv_limit")
+    n.add("GlobalConstraint", "lv_limit", type="transmission_volume_expansion_limit",
+          carrier_attribute="AC", sense="<=", constant=factor * volume)
+    m.note(f"Lines: s_max_pu {c['s_max_pu']}; may be reinforced up to x{factor:.2f} "
+           f"of today's {volume / 1e6:.1f} TW·km")
+
+
+def scale_demand(m):
+    c = m.cfg["demand"]
+    factor = at_year(c["growth_index"][c["path"]], m.year)
+    n = m.n
+    n.loads_t.p_set[m.domestic_loads] *= factor
+    w = n.snapshot_weightings.generators
+    twh = (n.loads_t.p_set[m.domestic_loads].sum(axis=1) * w).sum() / 1e6
+    peak = n.loads_t.p_set[m.domestic_loads].sum(axis=1).max()
+    m.note(f"Demand: {c['path']} path, x{factor:.3f} of 2024 -> {twh:.1f} TWh, "
+           f"peak {peak:,.0f} MW (3-h average)")
+
+
+def add_water_conveyance(m):
+    c = m.cfg["water_conveyance"]
+    if not c.get("enabled") or m.year < c["from_year"]:
+        return
+    n = m.n
+    hours = HOURS_PER_YEAR
+    desal = c["desalination_MW"]
+    pumping_total = c["energy_GWh"] * 1e3 / hours - desal
+    sites = [("desalination", c["desalination_site"], desal)]
+    each = pumping_total / len(c["pumping_sites"])
+    sites += [(f"pumping {s['name']}", s, each) for s in c["pumping_sites"]]
+    m.carrier("water conveyance")
+    for label, s, mw in sites:
+        bus, d = m.nearest_bus(s["lat"], s["lon"])
+        name = f"AAWDCP {label}"
+        n.add("Load", name, bus=bus, carrier="water conveyance",
+              p_set=pd.Series(mw, index=n.snapshots))
+        m.domestic_loads.append(name)
+    bus, _ = m.nearest_bus(c["desalination_site"]["lat"], c["desalination_site"]["lon"])
+    n.add("Generator", "AAWDCP solar", bus=bus, carrier="solar", p_nom=c["own_solar_MWp"],
+          p_max_pu=m.profile_like(bus, "solar"), marginal_cost=m.cost("solar", "marginal_cost"))
+    m.note(f"Water conveyance: {c['energy_GWh']:,} GWh/yr load ({desal} MW desalination at "
+           f"{bus} + {pumping_total:.0f} MW pumping), own solar {c['own_solar_MWp']} MW")
+
+
+def update_fleet(m):
+    n, c, year = m.n, m.cfg["fleet"], m.year
+    g = n.generators
+    ppl = pd.read_csv(DATA / "powerplants.csv")
+    ppl = ppl[ppl.grid_level.fillna("transmission") == "transmission"]
+    tech = ppl.Technology.where(ppl.Fueltype == "Natural Gas", ppl.Fueltype.str.lower())
+    ppl = ppl.assign(carrier=tech.replace({"lignite": "lignite"}))
+    alive_2024 = ((ppl.DateOut.isna()) | (ppl.DateOut >= 2024)) & \
+                 ((ppl.DateIn.isna()) | (ppl.DateIn <= 2024))
+    gone = ppl.DateOut.notna() & (ppl.DateOut < year)
+    max_age = c.get("retire_gas_after_years")
+    if max_age:
+        too_old = ppl.carrier.isin(GAS_CARRIERS) & ppl.DateIn.notna() & \
+                  (year - ppl.DateIn >= max_age)
+        gone |= too_old
+    retire = ppl[alive_2024 & gone & ppl.carrier.isin(GAS_CARRIERS + ["lignite"])]
+    total = 0.0
+    for _, p in retire.iterrows():
+        cand = g.index[(g.carrier == p.carrier) & (g.p_nom > 0)]
+        if len(cand) == 0:
+            continue
+        bus, _ = m.nearest_bus(p.lat, p.lon, candidates=g.loc[cand, "bus"].unique())
+        gen = g.index[(g.carrier == p.carrier) & (g.bus == bus)][0]
+        cut = min(p.Capacity, g.at[gen, "p_nom"])
+        g.at[gen, "p_nom"] -= cut
+        total += cut
+    if len(retire):
+        m.note(f"Retired by {year}: {total:,.0f} MW ({', '.join(retire.Name)})")
+
+    if not c.get("include_pipeline", True):
+        return
+    pipe = pd.read_csv(DATA / "powerplants_pipeline.csv")
+    assumed = c.get("pipeline_assumed_date_in", {}) or {}
+    for _, p in pipe.iterrows():
+        date_in = assumed.get(p.Name, p.DateIn) if p.Name in assumed else p.DateIn
+        if date_in is None or (isinstance(date_in, float) and math.isnan(date_in)) \
+                or date_in > year:
+            continue
+        carrier = {"Wind": "onwind", "Solar": "solar"}.get(p.Fueltype, p.Technology)
+        bus, d = m.nearest_bus(p.lat, p.lon)
+        attrs = dict(bus=bus, carrier=carrier, p_nom=p.Capacity)
+        if carrier in RE_CARRIERS:
+            attrs.update(p_max_pu=m.profile_like(bus, carrier),
+                         marginal_cost=m.cost(carrier, "marginal_cost"))
+        else:
+            attrs.update(efficiency=m.cost(carrier, "efficiency"),
+                         marginal_cost=m.cost(carrier, "marginal_cost"))
+        n.add("Generator", p.Name, **attrs)
+        m.note(f"Pipeline plant added: {p.Name} {p.Capacity:.0f} MW {carrier} at {bus} "
+               f"(from {int(date_in)})")
+
+
+def add_extendable_generators(m):
+    n, c = m.n, m.cfg["extendable"]
+    g = n.generators
+    for carrier in c["generators"]:
+        if carrier in RE_CARRIERS:
+            cost_tech = c["solar_cost_technology"] if carrier == "solar" else carrier
+            base = g[(g.carrier == carrier) & g.bus.isin(m.grid_buses)
+                     & ~g.index.str.startswith(("AAWDCP",))]
+            base = base[base.index.isin(n.generators_t.p_max_pu.columns)]
+            for name, r in base.iterrows():
+                room = r.p_nom_max - r.p_nom if np.isfinite(r.p_nom_max) else np.inf
+                if room <= 1:
+                    continue
+                n.add("Generator", f"{name} new", bus=r.bus, carrier=carrier,
+                      p_nom_extendable=True, p_nom_max=room,
+                      p_max_pu=n.generators_t.p_max_pu[name],
+                      capital_cost=m.cost(cost_tech, "capital_cost"),
+                      marginal_cost=m.cost(carrier, "marginal_cost"))
+        else:
+            if c.get("gas_at_existing_gas_nodes_only", True):
+                buses = sorted(g.bus[g.carrier.isin(GAS_CARRIERS)].unique())
+            else:
+                buses = m.grid_buses
+            for bus in buses:
+                n.add("Generator", f"{bus} {carrier} new", bus=bus, carrier=carrier,
+                      p_nom_extendable=True,
+                      efficiency=m.cost(carrier, "efficiency"),
+                      capital_cost=m.cost(carrier, "capital_cost"),
+                      marginal_cost=m.cost(carrier, "marginal_cost"))
+    m.note(f"May build: {', '.join(c['generators'])} "
+           f"(costs {m.year}, new solar priced as '{c['solar_cost_technology']}')")
+
+
+def add_storage(m):
+    n = m.n
+    b = m.cfg["extendable"]["battery"]
+    if b.get("enabled"):
+        h = b["max_hours"]
+        eff = m.cost("battery inverter", "efficiency") ** 0.5
+        m.carrier("battery")
+        buses = m.zone_buses(b.get("zones", "all"))
+        n.add("StorageUnit", buses, suffix=" battery", bus=buses,
+              carrier="battery", p_nom_extendable=True, max_hours=h,
+              efficiency_store=eff, efficiency_dispatch=eff, cyclic_state_of_charge=True,
+              capital_cost=h * m.cost("battery storage", "capital_cost")
+              + m.cost("battery inverter", "capital_cost"))
+        m.note(f"May build: batteries ({h} h) at {', '.join(buses)}")
+    p = m.cfg["mujib_pumped_hydro"]
+    if p.get("enabled") and m.year >= p["from_year"]:
+        bus, d = m.nearest_bus(p["site"]["lat"], p["site"]["lon"])
+        eff = p["round_trip_efficiency"] ** 0.5
+        m.carrier("PHS")
+        n.add("StorageUnit", "Mujib pumped hydro", bus=bus, carrier="PHS",
+              p_nom=p["p_nom_MW"], max_hours=p["max_hours"],
+              efficiency_store=eff, efficiency_dispatch=eff, cyclic_state_of_charge=True)
+        m.note(f"Mujib pumped hydro: {p['p_nom_MW']} MW x {p['max_hours']} h at {bus} "
+               f"({d:.0f} km away)")
+
+
+def add_interconnectors(m):
+    n, c = m.n, m.cfg["interconnectors"]
+    ic = pd.read_csv(DATA / "interconnectors.csv").set_index("name")
+    m.carrier("interconnector")
+    if c["mode"] == "fixed":
+        hours = HOURS_PER_YEAR
+        ic = ic[ic.flow_2024_GWh.fillna(0) != 0]
+        for name, r in ic.iterrows():
+            bus, _ = m.nearest_bus(r.jordan_lat, r.jordan_lon)
+            mw = r.flow_2024_GWh * 1e3 / hours
+            n.add("Load", f"interconnector {name}", bus=bus, carrier="interconnector",
+                  p_set=pd.Series(mw, index=n.snapshots))
+        m.note(f"Interconnectors: 2024 flows held flat ({len(ic)} links)")
+        return
+    for label, l in c["links"].items():
+        cap = at_year(l["capacity_MW"], m.year)
+        if not cap:
+            continue
+        r = ic.loc[l["csv_name"]]
+        bus, _ = m.nearest_bus(r.jordan_lat, r.jordan_lon)
+        nb = f"{label} market"
+        n.add("Bus", nb, x=r.jordan_lon, y=r.jordan_lat, carrier="AC")
+        # The neighbour: one price for buying and selling (ASSUMPTION).
+        # p > 0 = neighbour supplies Jordan, p < 0 = Jordan sells to it.
+        n.add("Generator", f"{label} market", bus=nb, carrier="interconnector",
+              p_nom=cap, marginal_cost=l["price"],
+              p_max_pu=0.0 if l["direction"] == "export" else 1.0,
+              p_min_pu=0.0 if l["direction"] == "import" else -1.0)
+        n.add("Link", f"interconnector {label}", bus0=bus, bus1=nb, carrier="interconnector",
+              p_nom=cap, p_min_pu=-1.0, efficiency=1.0)
+        m.note(f"Interconnector {label}: {cap:,.0f} MW at {bus}, {l['price']} EUR/MWh, "
+               f"{l['direction']}")
+
+
+def add_hydrogen(m):
+    c = m.cfg["hydrogen"]
+    if not c.get("enabled"):
+        return
+    n = m.n
+    kt = at_year(c["production_kt"], m.year)
+    hours = HOURS_PER_YEAR
+    h2_mw = kt * 1e3 * H2_LHV_MWh_per_t / hours
+    s, ws = c["hub_site"], c["wind_site"]
+    grid_bus, _ = m.nearest_bus(s["lat"], s["lon"])
+    wind_bus, _ = m.nearest_bus(ws["lat"], ws["lon"])
+    for car in ["H2", "electrolysis", "H2 export"]:
+        m.carrier(car)
+    n.add("Bus", "Aqaba H2 hub", x=s["lon"], y=s["lat"], carrier="AC")
+    n.add("Bus", "Aqaba H2", x=s["lon"], y=s["lat"], carrier="H2")
+    # The hub's own solar and wind (no potential limit: ASSUMPTION, desert land).
+    n.add("Generator", "Aqaba H2 hub solar", bus="Aqaba H2 hub", carrier="solar",
+          p_nom_extendable=True, p_max_pu=m.profile_like(grid_bus, "solar"),
+          capital_cost=m.cost(m.cfg["extendable"]["solar_cost_technology"], "capital_cost"),
+          marginal_cost=m.cost("solar", "marginal_cost"))
+    n.add("Generator", "Aqaba H2 hub onwind", bus="Aqaba H2 hub", carrier="onwind",
+          p_nom_extendable=True, p_max_pu=m.profile_like(wind_bus, "onwind"),
+          capital_cost=m.cost("onwind", "capital_cost"),
+          marginal_cost=m.cost("onwind", "marginal_cost"))
+    n.add("Link", "Aqaba electrolysis", bus0="Aqaba H2 hub", bus1="Aqaba H2",
+          carrier="electrolysis", p_nom_extendable=True,
+          efficiency=m.cost("electrolysis", "efficiency"),
+          capital_cost=m.cost("electrolysis", "capital_cost"))
+    n.add("Store", "Aqaba H2 tank", bus="Aqaba H2", carrier="H2", e_nom_extendable=True,
+          e_cyclic=True, capital_cost=m.cost("hydrogen storage tank", "capital_cost"))
+    n.add("Load", "Aqaba H2 export", bus="Aqaba H2", carrier="H2 export",
+          p_set=pd.Series(h2_mw, index=n.snapshots))
+    grid_max = c.get("grid_link_max_MW", 0) or 0
+    if grid_max > 0:
+        d = max(km(s["lat"], s["lon"], n.buses.at[grid_bus, "y"], n.buses.at[grid_bus, "x"]), 10)
+        n.add("Link", "Aqaba H2 hub grid connection", bus0=grid_bus, bus1="Aqaba H2 hub",
+              carrier="AC", p_nom_extendable=True, p_nom_max=grid_max,
+              capital_cost=m.cost("HVAC overhead", "capital_cost") * d)
+        m.grid_to_h2_links.append("Aqaba H2 hub grid connection")
+    m.note(f"Hydrogen: {kt:,.0f} kt/yr ({h2_mw:,.0f} MW H2 flat, about "
+           f"{h2_mw * hours / m.cost('electrolysis', 'efficiency') / 1e6:.0f} TWh of power); "
+           f"grid connection up to {grid_max:,.0f} MW")
+
+
+def add_load_shedding(m):
+    n = m.n
+    voll = m.cfg["solving"]["load_shedding_cost"]
+    m.carrier("load shedding")
+    buses = [b for b in n.buses.index if b in m.grid_buses or b == "Aqaba H2"]
+    # Sized to the largest load at each bus (not 1e5 MW), which keeps the
+    # numbers in the solver in a sensible range.
+    peak = n.loads_t.p_set.T.groupby(n.loads.bus).sum().T.max().clip(lower=0)
+    p_nom = peak.reindex(buses).fillna(0).mul(1.2).add(10).round()
+    n.add("Generator", buses, suffix=" load shedding", bus=buses, carrier="load shedding",
+          p_nom=p_nom.values, marginal_cost=voll)
+
+
+def re_share_constraint(m):
+    """extra_functionality: solar + wind on the grid >= share x grid demand."""
+    share = at_year(m.cfg["policy"]["re_share_min"], m.year)
+    if not share:
+        return None, 0
+    n = m.n
+    g = n.generators
+    re_gens = g.index[g.carrier.isin(RE_CARRIERS) & g.bus.isin(m.grid_buses)].tolist()
+    w = n.snapshot_weightings.generators
+    demand_mwh = float((n.loads_t.p_set[m.domestic_loads].sum(axis=1) * w).sum())
+
+    def extra(n, snapshots):
+        model = n.model
+        weights = xr.DataArray(w.loc[snapshots].values, coords={"snapshot": snapshots},
+                               dims="snapshot")
+        p = model["Generator-p"]
+        dim = [d for d in p.dims if d != "snapshot"][0]  # "Generator" or "name"
+        lhs = (p.sel({dim: re_gens}) * weights).sum()
+        rhs = share * demand_mwh
+        if m.grid_to_h2_links:
+            lp = model["Link-p"]
+            ldim = [d for d in lp.dims if d != "snapshot"][0]
+            lhs = lhs - share * (lp.sel({ldim: m.grid_to_h2_links}) * weights).sum()
+        # Written in GWh (divided by 1,000) so the numbers stay well scaled.
+        model.add_constraints(lhs / 1e3 >= rhs / 1e3, name="re_share_min")
+
+    return extra, share
+
+
+def summarise(m, share):
+    n = m.n
+    g = n.generators
+    w = n.snapshot_weightings.generators
+    grid = g.bus.isin(m.grid_buses)
+    rows = []
+    for carrier in sorted(g.carrier.unique()):
+        for where, sel in [("grid", grid), ("H2 hub", ~grid & (g.bus == "Aqaba H2 hub"))]:
+            idx = g.index[sel & (g.carrier == carrier)]
+            if len(idx) == 0:
+                continue
+            p_nom = g.loc[idx, "p_nom_opt"].sum()
+            new = g.loc[idx, "p_nom_opt"].where(g.loc[idx, "p_nom_extendable"], 0).sum()
+            energy = (n.generators_t.p[idx].mul(w, axis=0)).sum().sum() / 1e3
+            if carrier == "load shedding":
+                p_nom = new = np.nan   # a safety net, not real capacity
+            rows.append(dict(kind="generator", carrier=carrier, where=where,
+                             capacity_MW=p_nom, new_MW=new, energy_GWh=energy))
+    su = n.storage_units
+    for carrier in su.carrier.unique():
+        idx = su.index[su.carrier == carrier]
+        rows.append(dict(kind="storage", carrier=carrier, where="grid",
+                         capacity_MW=su.loc[idx, "p_nom_opt"].sum(),
+                         new_MW=su.loc[idx, "p_nom_opt"].where(su.loc[idx, "p_nom_extendable"], 0).sum(),
+                         energy_GWh=(n.storage_units_t.p[idx].clip(lower=0).mul(w, axis=0)).sum().sum() / 1e3))
+    for name in n.links.index[n.links.carrier == "electrolysis"]:
+        rows.append(dict(kind="link", carrier="electrolysis", where="H2 hub",
+                         capacity_MW=n.links.at[name, "p_nom_opt"],
+                         new_MW=n.links.at[name, "p_nom_opt"],
+                         energy_GWh=(n.links_t.p0[name] * w).sum() / 1e3))
+    df = pd.DataFrame(rows)
+
+    re_e = df[(df.kind == "generator") & df.carrier.isin(RE_CARRIERS) & (df["where"] == "grid")].energy_GWh.sum()
+    dom = float((n.loads_t.p_set[m.domestic_loads].sum(axis=1) * w).sum()) / 1e3
+    shed = df[df.carrier == "load shedding"].energy_GWh.sum()
+    co2 = 0.0
+    if "co2_emissions" in n.carriers:
+        for _, r in df[df.kind == "generator"].iterrows():
+            eff = g[g.carrier == r.carrier].efficiency.mean()
+            co2 += r.energy_GWh * 1e3 * n.carriers.co2_emissions.get(r.carrier, 0) / eff
+    lines_added = (n.lines.s_nom_opt - n.lines.s_nom).mul(n.lines.length).sum() / 1e3
+    totals = {
+        "system cost (million EUR/yr)": n.objective / 1e6,
+        "grid demand (GWh)": dom,
+        "renewables share of grid demand (%)": 100 * re_e / dom,
+        "renewables share minimum (%)": 100 * (share or 0),
+        "load shedding (GWh)": shed,
+        "CO2 (Mt/yr)": co2 / 1e6,
+        "lines added (GW·km)": lines_added,
+    }
+    return df, totals
+
+
+def parse_args():
+    p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    p.add_argument("scenario", help="file name in config/scenarios/ without .yaml")
+    p.add_argument("year", type=int)
+    p.add_argument("--pypsa-earth", default="~/Developer/pypsa-earth")
+    p.add_argument("--run", default="JO")
+    p.add_argument("--network", default=None, help="base network name; default from config")
+    p.add_argument("--out", default="results/scenarios")
+    p.add_argument("--dry-run", action="store_true", help="build the network but do not solve")
+    p.add_argument("--quick", type=int, default=None, metavar="N",
+                   help="TEST ONLY: use just the first N time steps (results not meaningful)")
+    return p.parse_args()
+
+
+def main():
+    a = parse_args()
+    pe = Path(a.pypsa_earth).expanduser()
+    cfg = load_scenario(a.scenario)
+    a.network = a.network or network_name()
+
+    cost_file = pe / "resources" / a.run / f"costs_{a.year}_elec.csv"
+    if not cost_file.exists():
+        raise SystemExit(
+            f"Missing {cost_file}.\nMake it in the pypsa-earth folder with:\n"
+            f"  snakemake -j1 resources/{a.run}/costs_{a.year}_elec.csv")
+    costs = pd.read_csv(cost_file, index_col=0)
+
+    n = pypsa.Network(pe / "networks" / a.run / f"{a.network}.nc")
+    if a.quick:
+        n.set_snapshots(n.snapshots[:a.quick])
+        a.out = str(Path(a.out) / "quick-test")
+    print(f"\n=== {a.scenario} {a.year}: {cfg.get('description', '')} ===")
+    m = Model(n, cfg, a.year, costs)
+
+    set_lines(m)
+    scale_demand(m)
+    add_water_conveyance(m)
+    update_fleet(m)
+    add_extendable_generators(m)
+    add_storage(m)
+    add_interconnectors(m)
+    add_hydrogen(m)
+    add_load_shedding(m)
+    extra, share = re_share_constraint(m)
+    if share:
+        m.note(f"Renewables share minimum: {100 * share:.0f}% of grid demand")
+
+    out = Path(a.out) / a.scenario
+    out.mkdir(parents=True, exist_ok=True)
+    if a.dry_run:
+        print("\nDry run: network built, not solved.")
+        return
+
+    s = cfg["solving"]
+    status, condition = n.optimize(solver_name=s["solver"], solver_options=s["solver_options"],
+                                   extra_functionality=extra)
+    if status != "ok":
+        raise SystemExit(f"Solve failed ({status}, {condition}); nothing saved.")
+
+    df, totals = summarise(m, share)
+    n.meta = {**(n.meta or {}), "pypsa_jo_scenario": a.scenario, "pypsa_jo_year": a.year}
+    n.export_to_netcdf(out / f"{a.year}.nc")
+    df.to_csv(out / f"{a.year}_summary.csv", index=False)
+    pd.Series(totals).to_csv(out / f"{a.year}_totals.csv", header=["value"])
+
+    pd.set_option("display.width", 120)
+    print("\n" + df.round(1).to_string(index=False))
+    print()
+    for k, v in totals.items():
+        print(f"  {k:40s} {v:12,.1f}")
+    print(f"\nSaved {out}/{a.year}.nc, {a.year}_summary.csv, {a.year}_totals.csv")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,10 @@
+# PyPSA-JO scenario: CURRENT POLICY
+# SPDX-License-Identifier: CC0-1.0
+#
+# Jordan Energy Sector Strategy (JESS) 2025-2035, Reference pathway:
+# reference demand growth, >30% renewables by 2030 and 40% by 2035, the
+# planned CCGTs (North Jordan, IPP8), Mujib pumped hydro from 2032, the
+# Aqaba-Amman water conveyance from 2029, interconnectors as in 2024.
+# Everything else comes from future.yaml (the defaults).
+
+description: "JESS 2025-2035 reference pathway (current policy)"
