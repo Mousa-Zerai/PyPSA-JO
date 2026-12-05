@@ -12,3 +12,5 @@ These scripts are MIT-licensed. Do **not** paste PyPSA-Earth code here, because 
 | `add_interconnectors.py` | base year: 2024 interconnector flows, then solve |
 | `summarise_network.py`, `compare_base_year.py`, `check_grid.py` | summaries, map and validation |
 | `run_scenario.py` | future scenarios: `python scripts/run_scenario.py <scenario> <year>` (see `docs/scenarios.md`) |
+| `run_all_scenarios.sh` | all scenarios x 2030/2040/2050, skipping finished runs (`caffeinate -i` on a Mac) |
+| `compare_scenarios.py` | side-by-side tables and chart of the solved scenarios |

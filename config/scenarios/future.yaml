@@ -69,6 +69,10 @@ fleet:
   pipeline_assumed_date_in:
     IPP8 CCGT: 2030           # JESS: CCGT expansion 2027-2030
     Masdar-Jordan wind: null  # announced only
+  # Attarat oil shale has a take-or-pay PPA (about 30 years from 2022/23):
+  # NEPCO pays whether it runs or not, so it runs. Minimum output as a share
+  # of capacity. ASSUMPTION: 0.85 (it ran at 0.89 in 2024; max stays 0.89).
+  lignite_p_min_pu: 0.85
 
 # ------------------------------------------------- what the model may build
 extendable:
@@ -77,6 +81,11 @@ extendable:
   generators: [solar, onwind, CCGT, OCGT]
   # New solar uses the tracking PV cost, matching the calibrated profiles.
   solar_cost_technology: "solar-utility single-axis tracking"
+  # Build cap: at most this many MW of NEW grid solar + wind per year from 2025
+  # (2030: 6 years, 2040: 16, 2050: 26). Pipeline projects and the water
+  # project's solar are not counted. ASSUMPTION: 400 MW/yr, a little above
+  # Jordan's best years so far (about 2.4 GW built 2014-2021, about 350 MW/yr).
+  max_new_re_MW_per_year: 400
   # New gas plants only at nodes that already have gas plants (gas pipeline).
   gas_at_existing_gas_nodes_only: true
   battery:
@@ -117,10 +126,26 @@ interconnectors:
 
 # ---------------------------------------------------------- policy targets
 policy:
-  # Minimum share of Jordan's own demand met by solar + wind (JESS: >30% by
-  # 2030, 40% by 2035). ASSUMPTION: no published target after 2035, so 40% is
-  # kept as a floor; the model may go higher where that is cheaper.
+  # Minimum renewables share, ON JESS'S BASIS: JESS counts all generation,
+  # including distribution-level and rooftop solar, which our model does not
+  # see (its demand is the high-voltage grid's). JESS: >30% by 2030, 40% by
+  # 2035. ASSUMPTION: no published target after 2035, so 40% stays as a floor;
+  # the model may go higher where that is cheaper.
   re_share_min: {2030: 0.30, 2035: 0.40, 2050: 0.40}
+  # Distribution-level solar in 2024, GWh. ASSUMPTION, derived: JESS/MEMR say
+  # 27% renewables in 2024; our grid solar + wind was 3,743 GWh of 22,723 GWh
+  # bought by NEPCO (16.5%). Solving (3,743 + X) / (22,723 + X) = 0.27 gives
+  # X = about 3,280 GWh. It grows with demand (ASSUMPTION). The script converts
+  # the JESS target into the share grid solar and wind must reach.
+  distribution_solar_GWh_2024: 3280
+  # Stability limit: grid solar + wind may supply at most this share of demand
+  # (plus storage charging) at any time step, like Ireland's SNSP limit (75%
+  # today). ASSUMPTION: NEPCO's real limits come from its stability studies.
+  # null = no limit.
+  max_instant_vre_share: {2030: 0.65, 2040: 0.75, 2050: 0.85}
+  # If the target cannot be met (e.g. because of the build cap), the shortfall
+  # costs this much (EUR/MWh) and is reported, instead of the solve failing.
+  re_shortfall_penalty: 1000
 
 # ---------------------------------------------------------------- hydrogen
 hydrogen:

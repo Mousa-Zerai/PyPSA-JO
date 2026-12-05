@@ -18,8 +18,9 @@ Starts from the validated 2024 base-year network that PyPSA-Earth prepared
   6. storage: batteries anywhere; Mujib pumped hydro (fixed size)
   7. interconnectors: 2024 flows held flat, or links to neighbour markets
   8. green hydrogen hub at Aqaba (only in hydrogen scenarios)
-  9. renewables-share minimum (JESS target) as an extra constraint
- 10. solve with HiGHS ("overnight": cheapest system for that year on its own)
+  9. renewables-share minimum (JESS target, on JESS's basis) as an extra constraint
+ 10. stability limit (solar + wind share at any moment) and build cap
+ 11. solve with HiGHS ("overnight": cheapest system for that year on its own)
 
 Reads   <pypsa-earth>/networks/JO/<base network>.nc        (name from config/config.jordan.yaml)
         <pypsa-earth>/resources/JO/costs_<year>_elec.csv    (make with snakemake first, see docs/scenarios.md)
@@ -81,10 +82,22 @@ def load_scenario(name):
 
 
 def at_year(value, year):
-    """A number, or {year: number} interpolated in a straight line (flat outside)."""
+    """A number, or {year: number} interpolated in a straight line (flat outside).
+
+    In a year map, null means "no limit": it is returned for that exact year,
+    and years without null are interpolated from the other entries.
+    """
     if not _is_year_map(value):
         return value
-    ys = sorted(value)
+    if year in value:
+        return value[year]
+    ys = sorted(y for y in value if value[y] is not None)
+    if not ys:
+        return None
+    later_null = [y for y in value if value[y] is None and y < year and y > max(
+        [k for k in ys if k < year], default=-1)]
+    if later_null:                      # a null already applies before this year
+        return None
     return float(np.interp(year, ys, [value[y] for y in ys]))
 
 
@@ -237,6 +250,12 @@ def update_fleet(m):
         total += cut
     if len(retire):
         m.note(f"Retired by {year}: {total:,.0f} MW ({', '.join(retire.Name)})")
+
+    pmin = c.get("lignite_p_min_pu")
+    if pmin:
+        lig = g.index[g.carrier == "lignite"]
+        g.loc[lig, "p_min_pu"] = pmin
+        m.note(f"Attarat (lignite) must run at least {pmin:.0%} of the time (take-or-pay)")
 
     if not c.get("include_pipeline", True):
         return
@@ -411,36 +430,100 @@ def add_load_shedding(m):
           p_nom=p_nom.values, marginal_cost=voll)
 
 
-def re_share_constraint(m):
-    """extra_functionality: solar + wind on the grid >= share x grid demand."""
-    share = at_year(m.cfg["policy"]["re_share_min"], m.year)
-    if not share:
-        return None, 0
-    n = m.n
+def policy_constraints(m):
+    """Extra constraints (PyPSA extra_functionality, written with Linopy).
+
+    1. Renewables share (JESS target, on JESS's basis): grid solar and wind plus
+       distribution-level solar must reach the target share of grid demand plus
+       distribution-level solar. Grid power used for hydrogen is added to demand.
+    2. Stability limit: at every time step, grid solar and wind may supply at
+       most this share of demand (plus storage charging and grid power used for
+       hydrogen), like Ireland's SNSP limit.
+    3. Build cap: new solar + wind (optimised, on the grid) <= rate x years.
+    """
+    n, pol, year = m.n, m.cfg["policy"], m.year
     g = n.generators
-    re_gens = g.index[g.carrier.isin(RE_CARRIERS) & g.bus.isin(m.grid_buses)].tolist()
     w = n.snapshot_weightings.generators
-    demand_mwh = float((n.loads_t.p_set[m.domestic_loads].sum(axis=1) * w).sum())
+    re_gens = g.index[g.carrier.isin(RE_CARRIERS) & g.bus.isin(m.grid_buses)].tolist()
+    new_re = g.index[g.carrier.isin(RE_CARRIERS) & g.bus.isin(m.grid_buses)
+                     & g.p_nom_extendable].tolist()
+    demand_t = n.loads_t.p_set[m.domestic_loads].sum(axis=1)
+    demand_mwh = float((demand_t * w).sum())
+
+    info = {}
+    share = at_year(pol.get("re_share_min"), year)
+    dist_mwh = 0.0
+    if share:
+        info["share"] = share
+        growth = at_year(m.cfg["demand"]["growth_index"][m.cfg["demand"]["path"]], year)
+        dist_mwh = pol.get("distribution_solar_GWh_2024", 0) * 1e3 * growth \
+            * w.sum() / HOURS_PER_YEAR
+        info["share"] = share
+        info["dist_mwh"] = dist_mwh
+        grid_needed = share * (demand_mwh + dist_mwh) - dist_mwh
+        m.note(f"Renewables share minimum: {share:.0%} on JESS's basis (incl. "
+               f"{dist_mwh / 1e6:.1f} TWh distribution solar) = "
+               f"{grid_needed / demand_mwh:.0%} of grid demand from grid solar and wind")
+    snsp = at_year(pol.get("max_instant_vre_share"), year)
+    if snsp:
+        info["snsp"] = snsp
+        m.note(f"Stability limit: solar + wind at most {snsp:.0%} of demand at any time")
+    cap = None
+    rate = m.cfg["extendable"].get("max_new_re_MW_per_year")
+    if rate:
+        cap = rate * (year - 2024)
+        info["build_cap"] = cap
+        m.note(f"Build cap: at most {cap:,.0f} MW of new grid solar + wind by {year} "
+               f"({rate:,.0f} MW/yr from 2025)")
+    if not (share or snsp or cap):
+        return None, info
+
+    su_charge = n.storage_units.index.tolist()
+
+    def other_dim(var):
+        return [d for d in var.dims if d != "snapshot"][0]   # "Generator" or "name"
 
     def extra(n, snapshots):
         model = n.model
         weights = xr.DataArray(w.loc[snapshots].values, coords={"snapshot": snapshots},
                                dims="snapshot")
         p = model["Generator-p"]
-        dim = [d for d in p.dims if d != "snapshot"][0]  # "Generator" or "name"
-        lhs = (p.sel({dim: re_gens}) * weights).sum()
-        rhs = share * demand_mwh
+        re_p = p.sel({other_dim(p): re_gens}).sum(other_dim(p))
+        h2 = None
         if m.grid_to_h2_links:
             lp = model["Link-p"]
-            ldim = [d for d in lp.dims if d != "snapshot"][0]
-            lhs = lhs - share * (lp.sel({ldim: m.grid_to_h2_links}) * weights).sum()
-        # Written in GWh (divided by 1,000) so the numbers stay well scaled.
-        model.add_constraints(lhs / 1e3 >= rhs / 1e3, name="re_share_min")
+            h2 = lp.sel({other_dim(lp): m.grid_to_h2_links}).sum(other_dim(lp))
+        if share:
+            lhs = (re_p * weights).sum()
+            rhs = share * (demand_mwh + dist_mwh) - dist_mwh
+            if h2 is not None:
+                lhs = lhs - share * (h2 * weights).sum()
+            # Safety net: if the target cannot be met (for example because of
+            # the build cap), the shortfall is allowed at a high penalty and
+            # reported, instead of the whole solve failing.
+            short = model.add_variables(lower=0, name="re_share_shortfall")
+            model.objective = model.objective + pol.get("re_shortfall_penalty", 1000) * 1e3 * short
+            # In GWh (divided by 1,000) so the numbers stay well scaled.
+            model.add_constraints(lhs / 1e3 + short >= rhs / 1e3, name="re_share_min")
+        if snsp:
+            limit = xr.DataArray(snsp * demand_t.loc[snapshots].values,
+                                 coords={"snapshot": snapshots}, dims="snapshot")
+            lhs = re_p
+            if su_charge:
+                ps = model["StorageUnit-p_store"]
+                lhs = lhs - snsp * ps.sel({other_dim(ps): su_charge}).sum(other_dim(ps))
+            if h2 is not None:
+                lhs = lhs - snsp * h2
+            model.add_constraints(lhs <= limit, name="max_instant_vre_share")
+        if cap is not None and new_re:
+            pn = model["Generator-p_nom"]
+            d = other_dim(pn)
+            model.add_constraints(pn.sel({d: new_re}).sum() <= cap, name="re_build_cap")
 
-    return extra, share
+    return extra, info
 
 
-def summarise(m, share):
+def summarise(m, info):
     n = m.n
     g = n.generators
     w = n.snapshot_weightings.generators
@@ -481,11 +564,29 @@ def summarise(m, share):
             eff = g[g.carrier == r.carrier].efficiency.mean()
             co2 += r.energy_GWh * 1e3 * n.carriers.co2_emissions.get(r.carrier, 0) / eff
     lines_added = (n.lines.s_nom_opt - n.lines.s_nom).mul(n.lines.length).sum() / 1e3
+    re_grid = g.index[g.carrier.isin(RE_CARRIERS) & grid]
+    avail = n.generators_t.p_max_pu[re_grid].mul(g.loc[re_grid, "p_nom_opt"])
+    curtail = (avail - n.generators_t.p[re_grid]).clip(lower=0).mul(w, axis=0).sum().sum() / 1e3
+    demand_t = n.loads_t.p_set[m.domestic_loads].sum(axis=1)
+    inst = (n.generators_t.p[re_grid].sum(axis=1) / demand_t).max()
+    dist = info.get("dist_mwh", 0) / 1e3
+    new_re = g.loc[re_grid].query("p_nom_extendable").p_nom_opt.sum()
+    shortfall = 0.0
+    if getattr(n, "model", None) is not None and "re_share_shortfall" in n.model.variables:
+        shortfall = float(n.model["re_share_shortfall"].solution)
     totals = {
-        "system cost (million EUR/yr)": n.objective / 1e6,
+        "system cost (million EUR/yr)": (n.objective - shortfall * 1e3
+                                         * m.cfg["policy"].get("re_shortfall_penalty", 1000)) / 1e6,
         "grid demand (GWh)": dom,
+        "renewables share, JESS basis (%)": 100 * (re_e + dist) / (dom + dist),
+        "renewables share minimum, JESS basis (%)": 100 * info.get("share", 0),
+        "renewables target shortfall (GWh)": shortfall,
         "renewables share of grid demand (%)": 100 * re_e / dom,
-        "renewables share minimum (%)": 100 * (share or 0),
+        "highest solar+wind share in a time step (%)": 100 * inst,
+        "stability limit (%)": 100 * info.get("snsp", 0),
+        "new grid solar + wind (MW)": new_re,
+        "build cap (MW)": info.get("build_cap", 0),
+        "curtailment (GWh)": curtail,
         "load shedding (GWh)": shed,
         "CO2 (Mt/yr)": co2 / 1e6,
         "lines added (GW·km)": lines_added,
@@ -536,9 +637,7 @@ def main():
     add_interconnectors(m)
     add_hydrogen(m)
     add_load_shedding(m)
-    extra, share = re_share_constraint(m)
-    if share:
-        m.note(f"Renewables share minimum: {100 * share:.0f}% of grid demand")
+    extra, info = policy_constraints(m)
 
     out = Path(a.out) / a.scenario
     out.mkdir(parents=True, exist_ok=True)
@@ -552,7 +651,7 @@ def main():
     if status != "ok":
         raise SystemExit(f"Solve failed ({status}, {condition}); nothing saved.")
 
-    df, totals = summarise(m, share)
+    df, totals = summarise(m, info)
     n.meta = {**(n.meta or {}), "pypsa_jo_scenario": a.scenario, "pypsa_jo_year": a.year}
     n.export_to_netcdf(out / f"{a.year}.nc")
     df.to_csv(out / f"{a.year}_summary.csv", index=False)

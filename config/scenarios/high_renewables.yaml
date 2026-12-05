@@ -16,6 +16,13 @@ policy:
   # by storage), 90% by 2050.
   re_share_min: {2030: 0.40, 2033: 0.50, 2035: 0.55, 2040: 0.70, 2050: 0.90}
 
+  # ASSUMPTION: grid-forming batteries and synchronous condensers allow higher
+  # instantaneous shares; no limit by 2050.
+  max_instant_vre_share: {2030: 0.75, 2040: 0.90, 2050: null}
+
+extendable:
+  max_new_re_MW_per_year: 1000   # ASSUMPTION: 2.5 times the current-policy rate
+
 mujib_pumped_hydro:
   from_year: 2030   # ASSUMPTION: accelerated (official plan: 2030-2032)
 

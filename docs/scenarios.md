@@ -49,6 +49,15 @@ python scripts/run_scenario.py current_policy 2030 --dry-run   # build only: che
 python scripts/run_scenario.py current_policy 2030             # build and solve
 ```
 
+All 15 runs (5 scenarios x 3 years) in one go, overnight, keeping the Mac awake:
+
+```bash
+caffeinate -i ./scripts/run_all_scenarios.sh
+python scripts/compare_scenarios.py     # tables and chart: results/scenarios/comparison.*
+```
+
+Finished runs are skipped, so the script can be stopped and started again.
+
 Results go to `results/scenarios/<scenario>/` (not committed):
 `<year>.nc` (the solved network), `<year>_summary.csv` (capacity and energy by
 technology) and `<year>_totals.csv` (cost, renewables share, CO2, load shedding).
@@ -116,12 +125,26 @@ Energy Action Plan 2025-2035). From 2032 in all scenarios, from 2030 in high
 renewables. Round-trip efficiency 75% (ASSUMPTION, technology-data). Its size
 is fixed, not optimised.
 
-### Renewables-share minimum
+### Real-world limits (added after the first test run)
 
-Solar + wind on the national grid must supply at least this share of grid
-demand (an extra constraint added through PyPSA's `extra_functionality`).
+The first 2030 test without these limits built 5.4 GW of new solar and wind
+and reached 62% renewables, twice Jordan's plan. At technology-data costs,
+new tracking solar (about 19 EUR/MWh) beats gas fuel (about 50 EUR/MWh), so a
+pure cost optimiser replaces gas wherever it can. What holds Jordan back in
+reality is not in a cost model, so we add it as constraints (PyPSA
+`extra_functionality`, written with Linopy):
 
-| | 2030 | 2035 | 2040 | 2050 |
+**1. Renewables-share minimum, on JESS's basis.** JESS counts all generation,
+including distribution-level and rooftop solar. Our model only sees the
+high-voltage grid (2024: grid solar + wind = 3,743 of 22,723 GWh = 16.5%,
+against JESS's 27%). ASSUMPTION, derived: about 3,280 GWh of
+distribution-level solar in 2024 explains the difference
+((3,743 + X) / (22,723 + X) = 0.27), growing with demand. The script turns the
+JESS target into the share grid solar and wind must reach (about 19% for 30%
+in 2030). If the target cannot be met (e.g. because of the build cap), the
+shortfall costs 1,000 EUR/MWh and is reported instead of the solve failing.
+
+| JESS basis | 2030 | 2035 | 2040 | 2050 |
 |---|---|---|---|---|
 | Current policy (and hydrogen, regional) | 30% | 40% | 40% | 40% |
 | High renewables | 40% | 55% | 70% | 90% |
@@ -129,6 +152,31 @@ demand (an extra constraint added through PyPSA's `extra_functionality`).
 JESS sets >30% by 2030 and 40% by 2035 (reference), 50% by 2033 / 55% by 2035
 (optimistic). ASSUMPTIONS: values after 2035, and high renewables at 40% in
 2030. The share is a floor: the model may go higher where that is cheaper.
+
+**2. Stability limit.** At every time step, grid solar + wind may supply at
+most this share of demand plus storage charging (like Ireland's SNSP limit,
+75% today). It stands in for the need to keep enough synchronous plants
+running: the reason new renewable approvals were frozen in 2019.
+
+| | 2030 | 2040 | 2050 |
+|---|---|---|---|
+| Current policy (and hydrogen, regional) | 65% | 75% | 85% |
+| High renewables (grid-forming batteries assumed) | 75% | 90% | no limit |
+
+ASSUMPTION: NEPCO's stability studies would give the real numbers.
+Limitation: distribution-level solar also lowers system strength but is not
+counted here.
+
+**3. Build cap.** New grid solar + wind chosen by the model is limited to
+400 MW per year from 2025 in current policy (2.4 GW by 2030, 6.4 GW by 2040,
+10.4 GW by 2050) and 1,000 MW per year in high renewables. ASSUMPTION: Jordan
+built about 2.4 GW in 2014-2021 (about 350 MW/yr). Pipeline projects and the
+water project's solar are not counted.
+
+**4. Attarat take-or-pay.** Attarat (oil shale, 470 MW) must run at least
+85% of the time (89% in 2024) in every scenario, because its 30-year PPA
+makes NEPCO pay for its output anyway. ASSUMPTION: the contract's real
+minimum offtake is not public.
 
 ### Interconnectors
 
