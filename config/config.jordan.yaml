@@ -1,4 +1,4 @@
-# PyPSA-JO: Jordan configuration for PyPSA-Earth
+# PyPSA-JO: Jordan BASE YEAR 2024 configuration for PyPSA-Earth
 #
 # SPDX-License-Identifier: CC0-1.0
 #
@@ -7,9 +7,14 @@
 # On your machine, pypsa-earth/config.yaml is a symbolic link to this file, so
 # this copy in pypsa-jo is the single version that gets edited and committed.
 #
-# Written for PyPSA-Earth commit ff6729b (3 Dec 2026), config version 0.10.0.
+# What this run is: a DISPATCH model of Jordan's 2024 system. The 2024 fleet
+# is fixed (nothing new is built) and must meet 2024 demand hour by hour, so
+# the results can be compared with NEPCO's 2024 figures
+# (data/jordan/reference/nepco_2024_energy.csv). Future scenarios (Phase 3)
+# will be overlays in config/scenarios/ on top of this file.
 #
-# Every assumption is marked "ASSUMPTION" and listed in docs/setup-notes.md.
+# Written for PyPSA-Earth commit ff6729b (3 Dec 2026), config version 0.10.0.
+# Every assumption is marked "ASSUMPTION" and listed in docs/data-sources.md.
 
 version: 0.10.0
 
@@ -17,80 +22,83 @@ version: 0.10.0
 countries: ["JO"]
 
 run:
-  # Outputs go to resources/JO/ and results/JO/, so they stay separate from
-  # any other runs in the same pypsa-earth folder.
+  # Outputs go to resources/JO/ and results/JO/.
   name: "JO"
   shared_cutouts: true
 
 scenario:
   simpl: [""]
-  ll: ["copt"]          # cost-optimal transmission expansion
+  # Base year: today's grid, no new lines (v1.0 = line volume fixed at today's).
+  ll: ["v1.0"]
   # ASSUMPTION: 10 nodes (top of the brief's 5-10 range). 6 merged the Risha
   # line into the north and lumped the Ma'an/Tafila/Quweira renewable zones.
   clusters: [10]
-  # ASSUMPTION: 3-hourly resolution and NO CO2 cap for the first run
-  # (no "Co2L"). PyPSA-Earth's default CO2 limit is a European number, so it
-  # must not be applied to Jordan by accident.
+  # ASSUMPTION: 3-hourly resolution; no CO2 cap (PyPSA-Earth's default CO2
+  # limit is a European number and must not be applied to Jordan).
   opts: ["3h"]
-  # ASSUMPTION: costs taken for 2030 (PyPSA-Earth default). A 2023 base year
-  # comes in Phase 3 and 4.
-  planning_horizons: [2030]
+  # Cost data year closest to the base year (technology-data 2025 costs).
+  # Only fuel and running costs matter here, because nothing new is built.
+  planning_horizons: [2025]
 
 snapshots:
-  # One weather year. 2013 is PyPSA-Earth's reference weather year.
-  start: "2013-01-01"
-  end: "2014-01-01"
+  # Weather year = base year 2024, so solar, wind and demand share one weather.
+  # ASSUMPTION: ends at 2024-12-31 21:00 UTC, because DemandCast's 2024 series
+  # stops there (8,782 hours, the last 2 hours of the year are missing).
+  start: "2024-01-01"
+  end: "2024-12-31 22:00"
   inclusive: "left"
 
 # ------------------------------------------------------------- data retrieval
 enable:
   retrieve_databundle: true
   download_osm_data: true
-  # PyPSA-Earth's ready-made weather cutout for Asia is about 31 GB zipped.
-  # It is too big for this machine, so we build a Jordan-only cutout from ERA5
-  # instead. That needs a free Copernicus CDS account and an API key in
-  # ~/.cdsapirc (never commit this file).
+  # PyPSA-Earth's ready-made weather cutout for Asia is about 31 GB zipped, too
+  # big for this machine, so we build Jordan-only cutouts from ERA5 (needs a
+  # free Copernicus CDS account and an API key in ~/.cdsapirc; never commit it).
   retrieve_cutout: false
-  # Set to true ONLY to build the cutout the first time (or to rebuild it,
-  # after deleting cutouts/cutout-2013-era5.nc). PyPSA-Earth refuses to run
-  # while this is true and the cutout file already exists.
+  # true: builds the 2024 cutout on the first run. PyPSA-Earth then REFUSES to
+  # run while this is true and the cutout file exists, so set it back to false
+  # after the first successful run (same as we did for 2013 in Phase 1).
   build_cutout: false
   retrieve_cost_data: true
-  # Electricity-only model for now: skip the sector-coupling data to save
-  # disk space and download time.
+  # Electricity-only model for now: skip sector-coupling data.
   retrieve_databundle_sector: false
 
 atlite:
+  default: cutout-2024-era5
   cutouts:
-    cutout-2013-era5:
+    cutout-2013-era5:     # Phase 1 weather year, kept for reference
       module: era5
       dx: 0.3
       dy: 0.3
-      # The extent is set automatically from the country (Jordan) and the
-      # time from `snapshots` above.
+    cutout-2024-era5:     # base year; time range taken from `snapshots`
+      module: era5
+      dx: 0.3
+      dy: 0.3
 
 # ----------------------------------------------------------------- demand
 load_options:
-  # ASSUMPTION: PyPSA-Earth default GEGIS demand profile for weather year 2013,
-  # projected to 2030. Phase 2 replaces it with NEPCO figures.
-  source: "gegis"
-  weather_year: 2013
-  prediction_year: 2030
-  scale: 1
+  # DemandCast (Steijn et al. 2025): hourly national demand up to 2025.
+  # For Jordan it gives 23,679 GWh and a 4,035 MW peak for 2024
+  # (NEPCO 2023 check: DemandCast peak 4,233 MW vs NEPCO 4,240 MW).
+  source: "demcast"
+  weather_year: 2024
+  # ASSUMPTION: scale the profile to NEPCO's 2024 transmission-level domestic
+  # demand = purchased energy 22,723 GWh minus exports 265.8 GWh = 22,457 GWh.
+  # 22,457 / 23,679 = 0.948. This brings the peak to about 3,830 MW, about 7%
+  # below NEPCO's 4,100 MW: the profile shape is DemandCast's, not NEPCO's.
+  scale: 0.948
 
 # ---------------------------------------------------------------- electricity
 electricity:
+  # Base year: nothing new is built. (Phase 3 scenarios switch these back on.)
   extendable_carriers:
-    # Jordan's only coast is a short stretch at Aqaba with no realistic
-    # offshore wind, so offshore wind is removed (PyPSA-Earth's own comment
-    # suggests the same for Jordan).
-    Generator: [solar, onwind, OCGT]
+    Generator: []
     StorageUnit: []
-    Store: [battery, H2]
+    Store: []
     Link: []
-  # ASSUMPTION: hydro left out. Jordan's hydro is very small (a few MW, e.g.
-  # King Talal Dam) and the hydro step needs extra basin data. It can be
-  # added back in Phase 2.
+  # ASSUMPTION: hydro left out (3.6 MW in NEPCO 2024; needs extra basin data).
+  # No offshore wind: Jordan's only coast is a short stretch at Aqaba.
   renewable_carriers: [solar, onwind]
 
   # Jordan power plants come from data/jordan/powerplants.csv (edit THAT file),
@@ -104,6 +112,11 @@ electricity:
     method: replace
   # Base year 2024: keep plants built by 2024 and not retired before 2024.
   powerplants_filter: (DateOut >= 2024 or DateOut != DateOut) and (DateIn <= 2024 or DateIn != DateIn)
+
+  # Do NOT top up solar/wind to IRENA's national totals: IRENA includes
+  # distribution-connected solar, which NEPCO's accounts (our demand) exclude.
+  estimate_renewable_capacities:
+    stats: false
 
 # ---------------------------------------------------------------- clustering
 clustering:

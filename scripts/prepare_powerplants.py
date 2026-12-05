@@ -3,7 +3,8 @@
 """
 Convert data/jordan/powerplants.csv into PyPSA-Earth's custom power plant format.
 
-    python scripts/prepare_powerplants.py
+    python scripts/prepare_powerplants.py                      # transmission-connected only (default)
+    python scripts/prepare_powerplants.py --grid-level all     # also distribution-connected solar
 
 Reads   data/jordan/powerplants.csv           (the file collaborators edit)
 Writes  data/jordan/build/custom_powerplants_JO.csv  (generated; do not edit)
@@ -16,7 +17,14 @@ Rows with status "retired" are kept with their DateOut, so PyPSA-Earth's
 `powerplants_filter` (set by base year in the config) decides what is in.
 The columns `capacity_rating`, `status`, `source`, `notes` and
 `hodgelab_name` are documentation only and are dropped here.
+
+Grid level (ASSUMPTION, see docs/data-sources.md): the base year follows
+NEPCO's accounts, which cover transmission-connected plants and imports only.
+Distribution-connected solar is already netted out of the demand NEPCO
+purchases, so by default it is left out here (`--grid-level transmission`).
 """
+
+import argparse
 
 from pathlib import Path
 
@@ -56,8 +64,13 @@ def check(df):
 
 
 def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--grid-level", choices=["transmission", "all"], default="transmission")
+    a = p.parse_args()
     df = pd.read_csv(SRC)
     check(df)
+    if a.grid_level == "transmission":
+        df = df[df["grid_level"] == "transmission"]
     out = df.reindex(columns=PPM_COLUMNS)
     out["Country"] = "Jordan"
     out.index = df["id"].rename("id")
@@ -65,7 +78,7 @@ def main():
     out.to_csv(OUT)
 
     live = df[df.status != "retired"]
-    print(f"Wrote {OUT} ({len(out)} plants, {len(live)} not retired)")
+    print(f"Wrote {OUT} ({len(out)} plants, {len(live)} not retired, grid level: {a.grid_level})")
     print(live.groupby(["Fueltype", "Technology"])["Capacity"].agg(MW="sum", plants="size").round(1))
 
 

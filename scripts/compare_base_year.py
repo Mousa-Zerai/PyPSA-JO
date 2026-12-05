@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: MIT
+# PyPSA-JO: compare the solved base-year model with NEPCO's published figures.
+"""
+Model vs NEPCO table for the base year.
+
+    python scripts/compare_base_year.py
+    python scripts/compare_base_year.py --network elec_s_10_ec_lv1.0_3h_2025.nc --year 2024
+
+Reads the solved network from pypsa-earth/results/<run>/networks/ and NEPCO's
+figures from data/jordan/reference/nepco_2024_energy.csv. Writes
+results/JO/validation/base_year_<year>.md and .csv (ignored by git).
+
+Groups (ASSUMPTION): NEPCO reports energy by company. PyPSA-JO groups them
+by model carrier: CCGT = Samra, Zarqa, IPP1, IPP2; OCGT = IPP3, IPP4 engines
+and the CEGCO Aqaba steam units; lignite = Attarat oil shale.
+
+Notes
+-----
+* Model energy is weighted by snapshot weightings (3-hourly -> annual MWh).
+* Model "peak" is the highest 3-hour AVERAGE load, so it reads lower than an
+  hourly peak.
+* Imports/exports are not modelled yet, so they are left out of the table.
+"""
+
+import argparse
+from pathlib import Path
+
+import pandas as pd
+import pypsa
+
+REF = Path("data/jordan/reference/nepco_2024_energy.csv")
+
+
+def parse_args():
+    p = argparse.ArgumentParser()
+    p.add_argument("--pypsa-earth", default="~/Developer/pypsa-earth")
+    p.add_argument("--run", default="JO")
+    p.add_argument("--network", default="elec_s_10_ec_lv1.0_3h_2025.nc")
+    p.add_argument("--year", type=int, default=2024)
+    p.add_argument("--outdir", default="results/JO/validation")
+    return p.parse_args()
+
+
+def main():
+    a = parse_args()
+    pe = Path(a.pypsa_earth).expanduser()
+    n = pypsa.Network(pe / "results" / a.run / "networks" / a.network)
+    ref = pd.read_csv(REF)
+    ref = ref[ref.year == a.year]
+
+    w = n.snapshot_weightings.generators
+    gen = n.generators_t.p.multiply(w, axis=0).sum().groupby(n.generators.carrier).sum() / 1e3  # GWh
+    load_t = n.loads_t.p.sum(axis=1) if not n.loads_t.p.empty else n.loads_t.p_set.sum(axis=1)
+    demand = (load_t * w).sum() / 1e3
+    shed = gen.filter(like="load").sum()
+    gen = gen.drop([c for c in gen.index if "load" in c])
+
+    nepco = ref[ref.unit == "GWh"].groupby("model_group")["value"].sum()
+    groups = ["CCGT", "OCGT", "lignite", "onwind", "solar"]
+    rows = []
+    for g in groups:
+        m, r = gen.get(g, 0.0), nepco.get(g, float("nan"))
+        rows.append({"item": f"Energy: {g}", "model": m, "nepco": r, "unit": "GWh"})
+    total_m = gen.sum()
+    total_r = nepco.reindex(groups).sum()
+    rows.append({"item": "Energy: total generation", "model": total_m, "nepco": total_r, "unit": "GWh"})
+    rows.append({"item": "Demand (domestic, excl. exports)", "model": demand,
+                 "nepco": nepco.get("total", float("nan")) - nepco.get("export", 0.0), "unit": "GWh"})
+    peak_r = ref.loc[ref.item == "Peak load", "value"]
+    rows.append({"item": "Peak load (model: 3-h average)", "model": load_t.max(),
+                 "nepco": float(peak_r.iloc[0]) if len(peak_r) else float("nan"), "unit": "MW"})
+    for g in groups:
+        sh_m = 100 * gen.get(g, 0.0) / total_m
+        sh_r = 100 * nepco.get(g, float("nan")) / total_r
+        rows.append({"item": f"Share: {g}", "model": sh_m, "nepco": sh_r, "unit": "%"})
+    rows.append({"item": "Load shedding", "model": shed, "nepco": 0.0, "unit": "GWh"})
+
+    t = pd.DataFrame(rows)
+    t["difference_%"] = 100 * (t["model"] / t["nepco"] - 1)
+    t.loc[t.unit == "%", "difference_%"] = t["model"] - t["nepco"]  # percentage points for shares
+    t = t.round(1)
+
+    out = Path(a.outdir)
+    out.mkdir(parents=True, exist_ok=True)
+    t.to_csv(out / f"base_year_{a.year}.csv", index=False)
+    md = [
+        f"# Base year {a.year}: model vs NEPCO\n",
+        f"Network: `{a.network}`. NEPCO: Annual Report {a.year}. "
+        "For shares, `difference_%` is in percentage points.\n",
+        t.to_markdown(index=False),
+    ]
+    (out / f"base_year_{a.year}.md").write_text("\n".join(md) + "\n")
+    pd.set_option("display.width", 160)
+    print(t.to_string(index=False))
+    print(f"\nSaved {out / f'base_year_{a.year}.md'}")
+
+
+if __name__ == "__main__":
+    main()

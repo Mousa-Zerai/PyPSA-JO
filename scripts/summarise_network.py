@@ -218,7 +218,7 @@ def make_map(n, base, shapes_path, out_png):
         ax.set_xlabel("Longitude")
         ax.set_aspect("equal")
     axes[0].set_ylabel("Latitude")
-    fig.suptitle("PyPSA-JO, Phase 1: PyPSA-Earth defaults, public data only (not validated)")
+    fig.suptitle(f"PyPSA-JO: {Path(out_png).parent.name}, public data only (not validated)")
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     fig.savefig(out_png, dpi=150)
     plt.close(fig)
@@ -263,7 +263,7 @@ def main():
     make_map(n, base, shapes, out / "network_map.png")
 
     md = [
-        "# Phase 1 results: PyPSA-Earth defaults for Jordan\n",
+        "# PyPSA-JO network summary\n",
         f"Network: `{a.network}`. Public data only, not validated.\n",
         "## Generators by carrier\n", gens.to_markdown(), "",
         "## Lines by voltage\n", lines.to_markdown(), "",
