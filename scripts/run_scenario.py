@@ -118,6 +118,22 @@ class Model:
         self.domestic_loads = n.loads.index.tolist()
         self.grid_to_h2_links = []
         self.notes = []
+        self.objective_override = None   # set by --summarise-only
+        self.shortfall_override = None
+
+    @classmethod
+    def from_solved(cls, n, cfg, year, costs):
+        """Rebuild the bookkeeping from a network that run_scenario.py saved."""
+        m = cls.__new__(cls)
+        m.n, m.cfg, m.year, m.costs, m.notes = n, cfg, year, costs, []
+        b = n.buses
+        m.grid_buses = b.index[(b.carrier == "AC") & (b.index != "Aqaba H2 hub")
+                               & ~b.index.str.endswith(" market")].tolist()
+        m.domestic_loads = n.loads.index[~n.loads.carrier.isin(
+            ["interconnector", "H2 export"])].tolist()
+        m.grid_to_h2_links = [l for l in ["Aqaba H2 hub grid connection"] if l in n.links.index]
+        m.objective_override = m.shortfall_override = None
+        return m
 
     def note(self, text):
         self.notes.append(text)
@@ -408,8 +424,13 @@ def add_hydrogen(m):
     grid_max = c.get("grid_link_max_MW", 0) or 0
     if grid_max > 0:
         d = max(km(s["lat"], s["lon"], n.buses.at[grid_bus, "y"], n.buses.at[grid_bus, "x"]), 10)
+        # Two-way: the hub may buy from the grid and sell its surplus solar and
+        # wind to it. Over the year it must sell at least as much as it buys
+        # (constraint "h2_hub_net_zero"), so every MWh it takes is replaced by
+        # ADDITIONAL renewables of its own (annual matching with additionality,
+        # ASSUMPTION; EU rules ask for hourly matching from 2030).
         n.add("Link", "Aqaba H2 hub grid connection", bus0=grid_bus, bus1="Aqaba H2 hub",
-              carrier="AC", p_nom_extendable=True, p_nom_max=grid_max,
+              carrier="AC", p_nom_extendable=True, p_nom_max=grid_max, p_min_pu=-1.0,
               capital_cost=m.cost("HVAC overhead", "capital_cost") * d)
         m.grid_to_h2_links.append("Aqaba H2 hub grid connection")
     m.note(f"Hydrogen: {kt:,.0f} kt/yr ({h2_mw:,.0f} MW H2 flat, about "
@@ -496,8 +517,6 @@ def policy_constraints(m):
         if share:
             lhs = (re_p * weights).sum()
             rhs = share * (demand_mwh + dist_mwh) - dist_mwh
-            if h2 is not None:
-                lhs = lhs - share * (h2 * weights).sum()
             # Safety net: if the target cannot be met (for example because of
             # the build cap), the shortfall is allowed at a high penalty and
             # reported, instead of the whole solve failing.
@@ -513,8 +532,13 @@ def policy_constraints(m):
                 ps = model["StorageUnit-p_store"]
                 lhs = lhs - snsp * ps.sel({other_dim(ps): su_charge}).sum(other_dim(ps))
             if h2 is not None:
-                lhs = lhs - snsp * h2
+                # Power the hub takes is treated as absorbing solar + wind;
+                # power it sends to the grid counts as solar + wind.
+                lhs = lhs - h2
             model.add_constraints(lhs <= limit, name="max_instant_vre_share")
+        if h2 is not None:
+            # The hub sells at least as much to the grid as it buys, over the year.
+            model.add_constraints((h2 * weights).sum() / 1e3 <= 0, name="h2_hub_net_zero")
         if cap is not None and new_re:
             pn = model["Generator-p_nom"]
             d = other_dim(pn)
@@ -565,28 +589,71 @@ def summarise(m, info):
             co2 += r.energy_GWh * 1e3 * n.carriers.co2_emissions.get(r.carrier, 0) / eff
     lines_added = (n.lines.s_nom_opt - n.lines.s_nom).mul(n.lines.length).sum() / 1e3
     re_grid = g.index[g.carrier.isin(RE_CARRIERS) & grid]
-    avail = n.generators_t.p_max_pu[re_grid].mul(g.loc[re_grid, "p_nom_opt"])
-    curtail = (avail - n.generators_t.p[re_grid]).clip(lower=0).mul(w, axis=0).sum().sum() / 1e3
+
+    def curtailment(idx):
+        avail = n.generators_t.p_max_pu[idx].mul(g.loc[idx, "p_nom_opt"])
+        return (avail - n.generators_t.p[idx]).clip(lower=0).mul(w, axis=0).sum().sum() / 1e3
+
+    curtail = curtailment(re_grid)
     demand_t = n.loads_t.p_set[m.domestic_loads].sum(axis=1)
-    inst = (n.generators_t.p[re_grid].sum(axis=1) / demand_t).max()
+    # Same basis as the stability limit: demand + storage charging + grid power for H2.
+    charging = n.storage_units_t.p_store.sum(axis=1) if not n.storage_units.empty else 0
+    h2_grid_t = n.links_t.p0[m.grid_to_h2_links].sum(axis=1) if m.grid_to_h2_links else 0
+    inst = ((n.generators_t.p[re_grid].sum(axis=1) - h2_grid_t) / (demand_t + charging)).max()
+    # Gross power the hub bought from the grid; its net exchange is <= 0.
+    h2_grid = float((np.clip(h2_grid_t, 0, None) * w).sum()) / 1e3 if m.grid_to_h2_links else 0.0
+    h2_net = float((h2_grid_t * w).sum()) / 1e3 if m.grid_to_h2_links else 0.0
     dist = info.get("dist_mwh", 0) / 1e3
     new_re = g.loc[re_grid].query("p_nom_extendable").p_nom_opt.sum()
     shortfall = 0.0
     if getattr(n, "model", None) is not None and "re_share_shortfall" in n.model.variables:
         shortfall = float(n.model["re_share_shortfall"].solution)
+
+    # Trade: fixed flows (loads, + = export) or links to neighbour markets.
+    ic_loads = n.loads.index[n.loads.carrier == "interconnector"]
+    net_export = float((n.loads_t.p_set[ic_loads].sum(axis=1) * w).sum()) / 1e3
+    markets = g.index[g.carrier == "interconnector"]
+    trade_income = 0.0
+    if len(markets):
+        # market p > 0 = Jordan imports, p < 0 = Jordan exports
+        flows = n.generators_t.p[markets].mul(w, axis=0)
+        net_export = -float(flows.sum().sum()) / 1e3
+        trade_income = -float((flows * g.loc[markets, "marginal_cost"]).sum().sum()) / 1e6
+        for mk in markets:
+            rows.append(dict(kind="trade", carrier="interconnector", where=mk.replace(" market", ""),
+                             capacity_MW=g.at[mk, "p_nom"], new_MW=0.0,
+                             energy_GWh=float(flows[mk].sum()) / 1e3))
+        df = pd.DataFrame(rows)
+
+    hub_re = g.index[g.carrier.isin(RE_CARRIERS) & (g.bus == "Aqaba H2 hub")]
+    h2_out = 0.0
+    if "Aqaba H2 export" in n.loads.index:
+        h2_out = float((n.loads_t.p_set["Aqaba H2 export"] * w).sum()) / H2_LHV_MWh_per_t / 1e3
+
+    cost = (n.objective - shortfall * 1e3 * m.cfg["policy"].get("re_shortfall_penalty", 1000)) / 1e6 \
+        if m.objective_override is None else m.objective_override
     totals = {
-        "system cost (million EUR/yr)": (n.objective - shortfall * 1e3
-                                         * m.cfg["policy"].get("re_shortfall_penalty", 1000)) / 1e6,
+        "system cost (million EUR/yr)": cost,
+        "net trade income (million EUR/yr)": trade_income,
+        "system cost excluding trade (million EUR/yr)": cost + trade_income,
         "grid demand (GWh)": dom,
+        # Hub exchange is net zero or net export; its surplus sold to the grid is
+        # not counted as grid renewables (conservative).
         "renewables share, JESS basis (%)": 100 * (re_e + dist) / (dom + dist),
         "renewables share minimum, JESS basis (%)": 100 * info.get("share", 0),
-        "renewables target shortfall (GWh)": shortfall,
+        "renewables target shortfall (GWh)": shortfall if m.shortfall_override is None
+        else m.shortfall_override,
         "renewables share of grid demand (%)": 100 * re_e / dom,
         "highest solar+wind share in a time step (%)": 100 * inst,
         "stability limit (%)": 100 * info.get("snsp", 0),
         "new grid solar + wind (MW)": new_re,
         "build cap (MW)": info.get("build_cap", 0),
         "curtailment (GWh)": curtail,
+        "net exports (GWh)": net_export,
+        "grid power bought by H2 hub (GWh)": h2_grid,
+        "H2 hub net exchange with grid (GWh, - = sells)": h2_net,
+        "hydrogen output (kt)": h2_out,
+        "H2 hub curtailment (GWh)": curtailment(hub_re) if len(hub_re) else 0.0,
         "load shedding (GWh)": shed,
         "CO2 (Mt/yr)": co2 / 1e6,
         "lines added (GW·km)": lines_added,
@@ -603,6 +670,8 @@ def parse_args():
     p.add_argument("--network", default=None, help="base network name; default from config")
     p.add_argument("--out", default="results/scenarios")
     p.add_argument("--dry-run", action="store_true", help="build the network but do not solve")
+    p.add_argument("--summarise-only", action="store_true",
+                   help="recompute the summary from the saved <year>.nc, without solving")
     p.add_argument("--quick", type=int, default=None, metavar="N",
                    help="TEST ONLY: use just the first N time steps (results not meaningful)")
     return p.parse_args()
@@ -620,6 +689,18 @@ def main():
             f"Missing {cost_file}.\nMake it in the pypsa-earth folder with:\n"
             f"  snakemake -j1 resources/{a.run}/costs_{a.year}_elec.csv")
     costs = pd.read_csv(cost_file, index_col=0)
+
+    if a.summarise_only:
+        out = Path(a.out) / a.scenario
+        n = pypsa.Network(out / f"{a.year}.nc")
+        m = Model.from_solved(n, cfg, a.year, costs)
+        _, info = policy_constraints(m)
+        old = pd.read_csv(out / f"{a.year}_totals.csv", index_col=0)["value"]
+        m.objective_override = float(old["system cost (million EUR/yr)"])
+        m.shortfall_override = float(old.get("renewables target shortfall (GWh)", 0))
+        df, totals = summarise(m, info)
+        save_and_print(n, df, totals, out, a, save_network=False)
+        return
 
     n = pypsa.Network(pe / "networks" / a.run / f"{a.network}.nc")
     if a.quick:
@@ -652,17 +733,22 @@ def main():
         raise SystemExit(f"Solve failed ({status}, {condition}); nothing saved.")
 
     df, totals = summarise(m, info)
-    n.meta = {**(n.meta or {}), "pypsa_jo_scenario": a.scenario, "pypsa_jo_year": a.year}
-    n.export_to_netcdf(out / f"{a.year}.nc")
+    save_and_print(n, df, totals, out, a, save_network=True)
+
+
+def save_and_print(n, df, totals, out, a, save_network):
+    if save_network:
+        n.meta = {**(n.meta or {}), "pypsa_jo_scenario": a.scenario, "pypsa_jo_year": a.year}
+        n.export_to_netcdf(out / f"{a.year}.nc")
     df.to_csv(out / f"{a.year}_summary.csv", index=False)
     pd.Series(totals).to_csv(out / f"{a.year}_totals.csv", header=["value"])
-
     pd.set_option("display.width", 120)
     print("\n" + df.round(1).to_string(index=False))
     print()
     for k, v in totals.items():
-        print(f"  {k:40s} {v:12,.1f}")
-    print(f"\nSaved {out}/{a.year}.nc, {a.year}_summary.csv, {a.year}_totals.csv")
+        print(f"  {k:45s} {v:12,.1f}")
+    print(f"\nSaved {out}/{a.year}_summary.csv, {a.year}_totals.csv"
+          + (f", {a.year}.nc" if save_network else ""))
 
 
 if __name__ == "__main__":

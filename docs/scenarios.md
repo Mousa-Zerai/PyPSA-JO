@@ -58,6 +58,13 @@ python scripts/compare_scenarios.py     # tables and chart: results/scenarios/co
 
 Finished runs are skipped, so the script can be stopped and started again.
 
+To recompute the summaries of finished runs without solving again (e.g.
+after the reporting changes):
+
+```bash
+python scripts/run_scenario.py current_policy 2030 --summarise-only
+```
+
 Results go to `results/scenarios/<scenario>/` (not committed):
 `<year>.nc` (the solved network), `<year>_summary.csv` (capacity and energy by
 technology) and `<year>_totals.csv` (cost, renewables share, CO2, load shedding).
@@ -202,9 +209,141 @@ minimum offtake is not public.
 - The hub has its own solar and wind (Aqaba solar profile, Quweira wind
   profile; no land limit: ASSUMPTION), electrolysers and a hydrogen tank, and
   delivers a flat output for ammonia (ASSUMPTION).
-- Off-grid variant: no connection to the national grid. Grid variant: may
-  draw up to 2 GW; grid power used for hydrogen raises the renewables target
-  by the same share, so it has to be "green".
+- Off-grid variant: no connection to the national grid. Grid variant: a
+  two-way connection of up to 2 GW. The hub may buy power in some hours and
+  sell its surplus solar and wind in others, but over the year it must sell
+  at least as much as it buys, so the grid's own renewables are not used up
+  for hydrogen (annual matching with additionality, ASSUMPTION; EU rules ask
+  for hourly matching from 2030).
+- History (Dec 2026): the first version only applied the normal 40% share to
+  grid power used for hydrogen, so most of it came from gas. A second version
+  asked for 100% matching with grid solar + wind, but did not bind: the build
+  cap already pushes grid renewables above the target, so hydrogen simply
+  used renewables that were built for the grid anyway, and gas filled the gap
+  (CCGT +1.5 TWh, CO2 +0.6 Mt in 2030). Hence the net-zero exchange rule.
+- Hydrogen cost (EUR/kg) in `compare_scenarios.py` = extra system cost
+  compared with current policy in the same year, divided by the hydrogen
+  delivered. It includes the hub's solar, wind, electrolysers and tank, and
+  for the grid variant the extra cost on the national grid.
+
+## Results (first full run, December 2026)
+
+All 15 runs: 5 scenarios x 2030 / 2040 / 2050, PyPSA-JO 15-zone network,
+2024 weather, HiGHS. No load shedding and no missed renewables targets in any
+run. Full tables: `python scripts/compare_scenarios.py`. These are first
+results with public data and many placeholder assumptions (marked above):
+use them to see directions and trade-offs, not as forecasts.
+
+| | 2030 | 2040 | 2050 |
+|---|---|---|---|
+| **Current policy** | | | |
+| Grid demand (TWh) | 30.1 | 37.5 | 46.8 |
+| Renewables share, JESS basis | 41% | 61% | 70% |
+| New grid solar + wind (GW, = build cap) | 2.4 | 6.4 | 10.4 |
+| Batteries (GW, 4 h) | 0 | 0.2 | 3.1 |
+| Curtailment (TWh) | 0.4 | 1.5 | 0.9 |
+| System cost (EUR bn/yr) | 0.98 | 1.15 | 1.52 |
+| CO2 (Mt/yr) | 10.0 | 8.8 | 8.8 |
+| **High renewables** | | | |
+| Grid demand (TWh) | 38.9 | 63.1 | 83.9 |
+| Renewables share, JESS basis | 60% | 75% | 90% |
+| New grid solar + wind (GW) | 6.0 | 15.9 | 26.0 |
+| Batteries (GW, 4 h) | 0.6 | 2.2 | 14.7 |
+| Curtailment (TWh) | 0.9 | 3.6 | 5.1 |
+| System cost (EUR bn/yr) | 1.26 | 2.12 | 3.32 |
+| CO2 (Mt/yr) | 9.4 | 9.5 | 7.6 |
+| **Green hydrogen, off-grid** | | | |
+| Hydrogen (kt/yr) | 50 | 1,060 | 2,300 |
+| Hub solar / electrolysers (GW) | 1.5 / 0.8 | 29.5 / 15.8 | 59.6 / 32.2 |
+| Hydrogen cost (EUR/kg) | 5.7 | 4.5 | 3.7 |
+| **Green hydrogen, grid-connected** | | | |
+| Hydrogen cost (EUR/kg) | 3.2 | 3.6 | 3.3 |
+| Grid batteries (GW, 4 h) | 0 | 2.5 | 6.2 |
+| CO2 (Mt/yr) | 9.5 | 8.5 | 7.8 |
+| **Regional integration** | | | |
+| Net exports (TWh) | 15.6 | 20.2 | 5.0 |
+| Net trade income (EUR bn/yr) | 0.96 | 1.44 | 0.69 |
+| CO2 (Mt/yr) | 15.4 | 15.7 | 10.2 |
+
+
+### What the results say
+
+1. **Building speed, not the target, sets the renewables share.** In every
+   current-policy year the model builds exactly the 400 MW/yr cap, and the
+   share (41% in 2030) is well above JESS's >30%. Without the cap, a 2030
+   test built 5.4 GW. At technology-data costs, new tracking solar (about
+   EUR 19/MWh) is cheaper than gas fuel alone. The cap is therefore the most
+   important assumption to check with Jordanian partners.
+2. **The real-world limits cost about EUR 86 million a year in 2030**
+   (EUR 977 m with the limits, EUR 891 m without; same demand).
+3. **The stability limit binds in every current-policy year** (exactly 65%,
+   75%, 85% at the busiest moment), and it is what causes most curtailment.
+   NEPCO's real limit and grid-forming storage are worth studying.
+4. **Storage arrives late in current policy and big in high renewables.**
+   Batteries are not worth building in 2030 at 41%. They reach 3 GW by 2050
+   in current policy and 15 GW (60 GWh) for 90% renewables. Mujib (450 MW)
+   is used in all scenarios once built.
+5. **CO2 stays near 9-10 Mt/yr in current policy** even as renewables rise,
+   because demand doubles and Attarat (about 3.5 Mt/yr, take-or-pay) runs
+   throughout. In 2050 Attarat is about 40% of the power sector's CO2. In
+   high renewables, CO2 per MWh halves (0.19 to 0.09 t/MWh in 2050), but
+   total CO2 falls only to 7.6 Mt because demand is 1.8 times larger.
+6. **Off-grid green hydrogen at Aqaba: about EUR 4.5/kg (2040) and 3.7/kg
+   (2050)**, falling with cheaper solar and electrolysers. The hub uses solar
+   only: Quweira-area wind (2024 weather, calibrated profile) is not worth
+   adding at these costs. The 2050 target (2.3 Mt H2, from 13 Mt ammonia)
+   needs about 60 GW of solar, which is more than the whole national grid's
+   capacity. Jordan's strategy assumes 47 GW of renewables for hydrogen by
+   2050; the difference comes from our assumptions (flat output, a hydrogen
+   tank, no land limit).
+7. **Connecting the hydrogen hub to the grid makes hydrogen cheaper and the
+   grid cleaner.** With a two-way link and a net-zero yearly exchange, hydrogen
+   costs EUR 3.2 / 3.6 / 3.3 per kg (2030 / 2040 / 2050): 44% / 20% / 11%
+   cheaper than off-grid. The hub sells midday solar when the grid would burn
+   gas and buys back when the grid has spare power, and it builds some wind
+   (about 1 GW in 2030). Grid CO2 falls by 0.3 to 1.0 Mt/yr against current
+   policy. The grid builds more batteries (2.5 GW in 2040, 6.2 GW in 2050) to
+   handle the exchange. The grid's own renewables share in 2050 looks lower
+   (66% against 70%) because the hub's sales are not counted as grid
+   renewables (conservative), and grid solar is curtailed to make room for
+   them. Caveat: matching is yearly; EU rules require hourly matching from
+   2030, which would narrow the gap.
+8. **Regional integration mostly shows the price assumptions.** With
+   placeholder neighbour prices above Jordan's gas cost, the model runs its
+   CCGTs flat out for export (up to 20 TWh/yr), earning EUR 1-1.4 bn/yr but
+   raising CO2 to about 16 Mt. Exports fall in 2050 as old CCGTs retire.
+   This needs real neighbour prices or trade limits before it means much.
+
+### Caveats on these results
+
+One weather year; overnight optimisation per year; no reserves or unit
+commitment; neighbour markets as flat prices; costs from European
+technology data at a 7.1% discount rate; build cap, stability limit and
+Attarat minimum are assumptions (see above).
+
+### Where Jordanian collaborators could help most
+
+In order of how much they would change the results:
+
+1. **How fast solar and wind can really be built** (the 400 MW/yr cap) and
+   NEPCO's grid-connection plans: this sets the renewables share.
+2. **NEPCO's stability limits** (largest share of solar + wind at any moment,
+   inertia and system-strength studies, plans for grid-forming storage).
+3. **Contract terms**: Attarat's minimum offtake, end dates and take-or-pay
+   terms of the gas IPP PPAs (we assume 35-year lives).
+4. **Distribution-level and rooftop solar** in 2024 and its growth (we
+   derive about 3.3 TWh from the 27% figure).
+5. **Neighbour prices or agreed trade volumes** for Egypt, Saudi Arabia,
+   Iraq, Syria/Lebanon and Palestine.
+6. **Hydrogen project details** for Aqaba: sites, sizes, start dates, land
+   limits, and whether projects will connect to the grid.
+7. **Costs in Jordan**: recent solar, wind and battery tender prices, and the
+   cost of capital (we use European technology data at 7.1%).
+8. **Demand**: NEPCO's own load forecast and how its shape may change (cooling,
+   electric vehicles, time-of-use tariffs from 2026).
+
+Each item is a number in `config/scenarios/*.yaml` or a CSV in
+`data/jordan/`, so it can be changed without touching the code.
 
 ## Known limitations
 
@@ -213,4 +352,10 @@ minimum offtake is not public.
   (the user's choice; a myopic chain could be added later).
 - No reserves or unit commitment (the base year already under-uses OCGTs).
 - Neighbour markets are flat prices, not models of Egypt or Saudi Arabia.
+  With export prices above Jordan's gas cost, the model runs its CCGTs flat
+  out for export (first run: up to about 16 TWh/yr of extra gas generation),
+  so regional-integration exports and CO2 are upper bounds.
+- In the reported "highest solar + wind share", the denominator includes
+  storage charging and grid power for hydrogen (as the stability limit does),
+  so solar + wind can exceed demand while batteries charge.
 - No CO2 limit (Jordan has none); CO2 is reported only.

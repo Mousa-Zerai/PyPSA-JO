@@ -1,10 +1,11 @@
 # PyPSA-JO scenario: GREEN HYDROGEN, GRID-CONNECTED VARIANT
 # SPDX-License-Identifier: CC0-1.0
 #
-# Same as green_hydrogen, but the hub may also buy power from the national
-# grid (up to the limit below), so the model can use cheap grid hours.
-# Grid power used for hydrogen counts in the renewables-share target, so it
-# must be matched by more solar and wind on the grid.
+# Same as green_hydrogen, but the hub is connected to the national grid (up to
+# the limit below). It can buy power in some hours (e.g. at night, to run the
+# electrolysers more steadily) and sell its surplus solar and wind in others.
+# Over the year it must sell at least as much as it buys, so the grid's own
+# renewables are not used up for hydrogen ("additionality").
 
 inherit: green_hydrogen
 description: "Green hydrogen hub at Aqaba, connected to the national grid"

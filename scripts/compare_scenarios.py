@@ -27,10 +27,13 @@ COLOURS = {"CCGT": "#8c6d31", "OCGT": "#e7ba52", "lignite": "#5b4636", "solar": 
            "onwind": "#3b8bc2", "battery": "#9c59b6", "PHS": "#2a9d8f",
            "electrolysis": "#e377c2", "interconnector": "#7f7f7f"}
 KEY_TOTALS = [
-    "system cost (million EUR/yr)", "grid demand (GWh)",
+    "system cost excluding trade (million EUR/yr)", "net trade income (million EUR/yr)",
+    "grid demand (GWh)",
     "renewables share, JESS basis (%)", "renewables target shortfall (GWh)",
     "new grid solar + wind (MW)", "build cap (MW)", "curtailment (GWh)",
-    "highest solar+wind share in a time step (%)", "CO2 (Mt/yr)", "load shedding (GWh)",
+    "highest solar+wind share in a time step (%)", "net exports (GWh)",
+    "hydrogen output (kt)", "hydrogen cost (EUR/kg, vs current policy)",
+    "CO2 (Mt/yr)", "load shedding (GWh)",
 ]
 
 
@@ -69,10 +72,22 @@ def sort_scenarios(df):
 def main():
     totals, summary = collect()
     totals = sort_scenarios(totals)
+    # Cost of hydrogen: extra system cost compared with current policy in the
+    # same year, per kg delivered (the hydrogen scenarios differ from current
+    # policy only by the hub).
+    if "hydrogen output (kt)" in totals and "current_policy" in totals.index.get_level_values(0):
+        base = totals.xs("current_policy")["system cost excluding trade (million EUR/yr)"]
+        def per_kg(row):
+            scen, year = row.name
+            kt = row.get("hydrogen output (kt)", 0)
+            if not kt or year not in base.index:
+                return float("nan")
+            return (row["system cost excluding trade (million EUR/yr)"] - base[year]) / kt
+        totals["hydrogen cost (EUR/kg, vs current policy)"] = totals.apply(per_kg, axis=1)
     keep = summary[summary.carrier != "load shedding"]
-    cap = keep.pivot_table(index=["scenario", "year"], columns="carrier",
+    cap = keep[keep.kind != "trade"].pivot_table(index=["scenario", "year"], columns="carrier",
                            values="capacity_MW", aggfunc="sum").fillna(0)
-    energy = keep[keep.kind == "generator"].pivot_table(
+    energy = keep[keep.kind.isin(["generator", "trade"])].pivot_table(
         index=["scenario", "year"], columns="carrier", values="energy_GWh",
         aggfunc="sum").fillna(0)
     cap, energy = sort_scenarios(cap), sort_scenarios(energy)
