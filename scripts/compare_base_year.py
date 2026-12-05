@@ -19,7 +19,8 @@ Notes
 * Model energy is weighted by snapshot weightings (3-hourly -> annual MWh).
 * Model "peak" is the highest 3-hour AVERAGE load, so it reads lower than an
   hourly peak.
-* Imports/exports are not modelled yet, so they are left out of the table.
+* Imports/exports appear only for networks made by add_interconnectors.py
+  (fixed flows, so they match NEPCO by construction).
 """
 
 import argparse
@@ -50,8 +51,13 @@ def main():
 
     w = n.snapshot_weightings.generators
     gen = n.generators_t.p.multiply(w, axis=0).sum().groupby(n.generators.carrier).sum() / 1e3  # GWh
-    load_t = n.loads_t.p.sum(axis=1) if not n.loads_t.p.empty else n.loads_t.p_set.sum(axis=1)
+    lp = n.loads_t.p if not n.loads_t.p.empty else n.loads_t.p_set
+    carrier = n.loads.carrier.reindex(lp.columns).fillna("")
+    is_ic = carrier == "interconnector"  # added by scripts/add_interconnectors.py
+    load_t = lp.loc[:, ~is_ic].sum(axis=1)
     demand = (load_t * w).sum() / 1e3
+    ic_gwh = lp.loc[:, is_ic].multiply(w, axis=0).sum() / 1e3
+    exports, imports = ic_gwh[ic_gwh > 0].sum(), -ic_gwh[ic_gwh < 0].sum()
     shed = gen.filter(like="load").sum()
     gen = gen.drop([c for c in gen.index if "load" in c])
 
@@ -69,6 +75,11 @@ def main():
     peak_r = ref.loc[ref.item == "Peak load", "value"]
     rows.append({"item": "Peak load (model: 3-h average)", "model": load_t.max(),
                  "nepco": float(peak_r.iloc[0]) if len(peak_r) else float("nan"), "unit": "MW"})
+    if is_ic.any():
+        rows.append({"item": "Exports (fixed flows)", "model": exports,
+                     "nepco": nepco.get("export", float("nan")), "unit": "GWh"})
+        rows.append({"item": "Imports (fixed flows)", "model": imports,
+                     "nepco": nepco.get("import", float("nan")), "unit": "GWh"})
     for g in groups:
         sh_m = 100 * gen.get(g, 0.0) / total_m
         sh_r = 100 * nepco.get(g, float("nan")) / total_r

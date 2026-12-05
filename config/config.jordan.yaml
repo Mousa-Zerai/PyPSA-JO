@@ -160,6 +160,11 @@ clustering:
     # nearest bus of the main grid. ASSUMPTION; proper fix = map the missing
     # lines in OpenStreetMap.
     s_threshold_fetch_isolated: 0.05
+    # PyPSA-Earth's default (20 MW) DELETES islands with less than 20 MW of
+    # average load, together with their generators, before the step above can
+    # merge them. That silently removed South Amman solar (38.3 MW) and the
+    # island loads. Off, so islands are merged instead of deleted.
+    p_threshold_drop_isolated: false
 
 # ---------------------------------------------------------------- solving
 solving:
