@@ -1,0 +1,69 @@
+hodgelab_bus,region,name,name_confidence,lat,lon,coord_confidence,evidence
+7,EAST,AMMAN_NORTH_400,med,32.04,35.97,low,MEZ confirmed: on Samra-Amman West 400 corridor
+19,EAST,SAFAWI,high,32.16,37.13,high,MEZ: junction node; Ruweished (small load) absorbed here in PMU figure
+20,EAST,AZRAQ,low,31.88,36.82,med,
+21,EAST,EL_RISHA,high,32.45,39.05,high,MEZ: Risha plant anchor at Iraqi border
+22,EAST,BROADCAST,low,31.85,36.2,low,
+23,EAST,SAFAWI,low,32.1,37.3,low,
+24,EAST,RUWEISHED,low,32.5,38.2,low,
+30,EAST,AMMAN_EAST,high,31.89,36.11,high,"Map: Amman East 400 hub with IPP3 adjacent; fans to Azraq eastward - matches neighbors {20,36}"
+31,EAST,HEZAM,low,31.95,36.02,low,
+33,EAST,ASHRAFIAH,low,31.93,35.94,low,
+34,EAST,MANARA,low,31.94,35.97,low,
+35,EAST,MWAQAR,med,31.8,36.1,med,
+36,EAST,SAHAB,low,31.87,36.0,low,
+37,EAST,MWQAR_IND,low,31.79,36.12,low,
+38,EAST,SAHAB,low,31.86,36.03,low,
+39,EAST,RESHA,low,31.78,36.2,low,
+1,MIDDLE,UNIVERSITY,low,32.01,35.87,med,
+2,MIDDLE,AMMAN_WEST,high,31.97,35.8,med,Map: TO JERUSALEM arrow at Amman West; 400/132 since 2016 (T6.3-1) - anchor confirmed
+3,MIDDLE,AMMAN_NORTH_132,med,32.02,35.98,low,"with 4; note: no PMU edge to 7 (Amman North 400) - reconstruction artifact, footnote it"
+4,MIDDLE,AMMAN_NORTH_TIE,high,32.03,35.99,low,MEZ: Dir Ali 400kV tie leaves from Amman North - pass-1 anchor correct; Daraa 132 tie is at Irbid (pin separately)
+11,MIDDLE,SAMRA_400,high,32.14,36.11,high,Map: Samra = northern 400 hub; Samra-Amman West 400kV 70km (T6.3-1) explains 11-7-2 corridor
+13,MIDDLE,BAYADER,low,31.94,35.83,low,
+15,MIDDLE,SALT,low,32.04,35.73,med,
+16,MIDDLE,FUHEIS,low,32.02,35.77,low,
+17,MIDDLE,MARKA,low,31.98,35.99,low,
+18,MIDDLE,AMMAN_NORTH_132,med,32.0,35.96,low,
+25,MIDDLE,ABDALI,low,31.96,35.91,low,
+26,MIDDLE,ABDOON,low,31.95,35.88,low,
+27,MIDDLE,CITY_CENTER,low,31.95,35.93,low,
+28,MIDDLE,NEW_ZARQA,low,32.06,36.1,low,
+29,MIDDLE,ZERQA,low,32.07,36.09,med,
+32,MIDDLE,SAMRA,med,32.12,36.09,med,
+40,MIDDLE,AMMAN_SOUTH_132,med,31.87,35.9,med,
+41,MIDDLE,TAREQ,low,31.99,35.95,low,
+42,MIDDLE,ASHRAFIAH,low,31.92,35.92,low,
+43,MIDDLE,QAIA,med,31.72,35.99,med,
+44,MIDDLE,MADABA_STH,med,31.68,35.8,low,
+49,MIDDLE,AMMAN_SOUTH,med,31.85,35.92,high,
+5,NORTH,IRBID_EAST,low,32.55,35.88,med,
+6,NORTH,IRBID,low,32.55,35.85,high,
+8,NORTH,MAFRAQ,low,32.34,36.21,med,
+9,NORTH,SABHA,low,32.33,36.5,low,
+10,NORTH,DHULEIL,low,32.15,36.27,low,
+12,NORTH,MAFRAQ,low,32.28,36.13,med,
+14,NORTH,WAQAS,low,32.62,35.63,low,
+45,SOUTH,MODERN_CEMENT,med,31.55,35.95,low,Map: Modern Cement on the Amman South-Qatrana corridor
+46,SOUTH,MADABA_STH,low,31.7,35.78,low,
+47,SOUTH,SUWEIMEH,high,31.77,35.59,high,To Jerico end confirmed
+48,SOUTH,MADABA_SOUTH,med,31.66,35.82,low,QAIA ruled out by region (MEZ agreed)
+50,SOUTH,QAIA,high,31.72,36.01,high,MEZ confirmed
+51,SOUTH,EL_HASA,high,30.85,35.95,high,MEZ: Qatrana feeds south to El-Hasa first
+52,SOUTH,KARAK_132_HUB,high,31.18,35.75,high,MEZ confirmed
+53,SOUTH,RASHADIA,high,30.71,35.58,med,MEZ: terminal industrial node (58 already = Qatrana Cement)
+54,SOUTH,KARAK_SOUTH,med,31.1,35.7,low,chain re-read with 52=Karak: 54-55-56 = Karak South/New Karak?/Ghor Safi - verify order
+55,SOUTH,NEW_KARAK,med,31.16,35.78,low,chain middle
+56,SOUTH,GHOR_SAFI,med,31.03,35.47,med,chain end = Ghor Safi dead-end (map)
+57,SOUTH,QATRANA,high,31.24,36.05,high,MEZ confirmed
+58,SOUTH,QATRANA_CEMENT,high,31.2,36.1,high,MEZ confirmed
+59,SOUTH,AQABA_A2,med,29.55,35.0,med,Map cluster leaf
+60,SOUTH,AQABA_IND,med,29.58,35.02,med,Map: Aqaba Ind + A2 cluster adjacent to Aqaba
+61,SOUTH,AQABA,high,29.52,35.01,high,Egypt tie (Taba) anchor; 400 kV southern terminus
+62,SOUTH,NEW_MAAN_400,high,30.22,35.75,high,MEZ confirmed
+63,SOUTH,MAAN_RE_HUB,high,30.17,35.78,high,MEZ: Hussain Univ (wind 80) + Maan Solar merged - hosts Maan-area RE
+64,SOUTH,QUWEIRA,high,29.8,35.31,high,MEZ confirmed; Quweira Solar host
+65,SOUTH,DISI,med,29.62,35.55,med,MEZ: Quweira-Disi direct toward Aqaba
+66,SOUTH,FUJIJ,med,30.45,35.62,med,MEZ: Fujeij further north near Shobak; fits 63-66-67 chain
+67,SOUTH,TAFILA,low,30.84,35.6,med,"by elimination (Hasa=51, Rashadia=53, Fujij=66); PMU edge to 57 not on map - verify"
+68,SOUTH,SHEDIA,med,29.9,35.65,med,MEZ: Shedia on separate branch toward Maan

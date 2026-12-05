@@ -1,0 +1,5 @@
+Name,Fueltype,Technology,Capacity,DateIn,lat,lon,status,source,notes
+North Jordan CCGT 1,Natural Gas,CCGT,300,2027,32.414896,35.855081,pre-construction,GEM Global Oil and Gas Plant Tracker (Jan 2026),NEPCO; for scenarios only
+North Jordan CCGT 2,Natural Gas,CCGT,300,2028,32.414896,35.855081,pre-construction,GEM Global Oil and Gas Plant Tracker (Jan 2026),NEPCO; for scenarios only
+IPP8 CCGT,Natural Gas,CCGT,700,,31.19133,36.41008,announced,GEM Global Oil and Gas Plant Tracker (Jan 2026),Start year unknown
+Masdar-Jordan wind,Wind,Onshore,1000,,29.3677,34.9666,announced,GEM Global Wind Power Tracker (Feb 2026),Announced; location given as Aqaba area

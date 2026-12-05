@@ -1,0 +1,25 @@
+year,quantity,value,unit,source,link,notes
+2018,line_length_400kV,1164,km-circuit,"NEPCO Annual Report 2018, via Za'ter & Hodge (2026) Table I",https://arxiv.org/abs/2609.00388,
+2018,line_length_132kV,3636,km-circuit,"NEPCO Annual Report 2018, via Za'ter & Hodge (2026) Table I",https://arxiv.org/abs/2609.00388,
+2018,peak_load,3205,MW,"NEPCO Annual Report 2018, via Za'ter & Hodge (2026)",https://arxiv.org/abs/2609.00388,winter evening peak
+2018,purchased_energy,18913,GWh,"NEPCO Annual Report 2018, via Za'ter & Hodge (2026)",https://arxiv.org/abs/2609.00388,
+2018,main_substations,62,count,"NEPCO Annual Report 2018, via Za'ter & Hodge (2026)",https://arxiv.org/abs/2609.00388,
+2021,peak_load,3770,MW,NEPCO Annual Report 2022 Table 1,https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf,December peak
+2022,peak_load,4010,MW,NEPCO Annual Report 2022 Table 1,https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf,January peak
+2022,line_length_400kV,1906,km-circuit,NEPCO Annual Report 2022 Table 1,https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf,
+2022,purchased_energy,20763,GWh,NEPCO Annual Report 2022 Table 1,https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf,
+2022,renewable_available_capacity,1584,MW,NEPCO Annual Report 2022 Table 1,https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf,transmission-connected only
+2022,traditional_available_capacity,4212,MW,NEPCO Annual Report 2022 Table 1,https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf,
+2023,peak_load,4240,MW,"NEPCO Annual Report 2023, reported by Jordan Times",https://jordantimes.com/node/378004,
+2023,line_length_400kV,1906,km-circuit,"NEPCO Annual Report 2023, reported by Jordan Times",https://jordantimes.com/node/378004,
+2023,line_length_132kV,3983,km-circuit,"NEPCO Annual Report 2023, reported by Jordan Times",https://jordantimes.com/node/378004,
+2023,purchased_energy,21473,GWh,"NEPCO Annual Report 2023, reported by Jordan Times",https://jordantimes.com/news/local/nepco-reports-58-per-cent-rise-in-purchased-and-sold-electricity-in-2024,
+2024,purchased_energy,22723,GWh,"NEPCO Annual Report 2024, reported by Jordan Times",https://jordantimes.com/news/local/nepco-reports-58-per-cent-rise-in-purchased-and-sold-electricity-in-2024,
+2024,generation_total,25080.56,GWh,"MEMR Annual Report 2024, reported by Jordan Times",https://jordantimes.com/news/local/jordans-electricity-generation-from-natural-gas-declines-to-58-in-2024-ministry,all fuel sources
+2024,share_natural_gas,58,%,"MEMR Annual Report 2024, reported by Jordan Times",https://jordantimes.com/news/local/jordans-electricity-generation-from-natural-gas-declines-to-58-in-2024-ministry,
+2024,share_renewables,26.9,%,"MEMR Annual Report 2024, reported by Jordan Times",https://jordantimes.com/news/local/jordans-electricity-generation-from-natural-gas-declines-to-58-in-2024-ministry,
+2024,share_oil_shale,15,%,"MEMR data, reported by Zawya",https://www.zawya.com/en/economy/levant/jordans-electricity-generation-from-natural-gas-declines-to-58-in-2024-ministry-pcwkdjml,
+2024,renewable_capacity_total,2812.5,MW,"MEMR Annual Report 2024, reported by Jordan Times",https://jordantimes.com/news/local/jordans-electricity-generation-from-natural-gas-declines-to-58-in-2024-ministry,utility 1478 + customer-owned 1320.8 + Samra biogas/hydro 13.7
+2024,utility_wind_capacity,621,MW,"MEMR Annual Report 2024, reported by Zawya",https://www.zawya.com/en/economy/levant/jordans-electricity-generation-from-natural-gas-declines-to-58-in-2024-ministry-pcwkdjml,
+2024,utility_solar_capacity,874,MW,"MEMR Annual Report 2024, reported by Zawya",https://www.zawya.com/en/economy/levant/jordans-electricity-generation-from-natural-gas-declines-to-58-in-2024-ministry-pcwkdjml,
+2024,customer_owned_renewables,1320.8,MW,"MEMR Annual Report 2024, reported by Zawya",https://www.zawya.com/en/economy/levant/jordans-electricity-generation-from-natural-gas-declines-to-58-in-2024-ministry-pcwkdjml,mostly distributed solar

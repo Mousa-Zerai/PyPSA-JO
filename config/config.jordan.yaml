@@ -25,7 +25,9 @@ run:
 scenario:
   simpl: [""]
   ll: ["copt"]          # cost-optimal transmission expansion
-  clusters: [6]         # ASSUMPTION: 6 nodes for a first run (the brief asks for 5-10)
+  # ASSUMPTION: 10 nodes (top of the brief's 5-10 range). 6 merged the Risha
+  # line into the north and lumped the Ma'an/Tafila/Quweira renewable zones.
+  clusters: [10]
   # ASSUMPTION: 3-hourly resolution and NO CO2 cap for the first run
   # (no "Co2L"). PyPSA-Earth's default CO2 limit is a European number, so it
   # must not be applied to Jordan by accident.
@@ -90,6 +92,30 @@ electricity:
   # King Talal Dam) and the hydro step needs extra basin data. It can be
   # added back in Phase 2.
   renewable_carriers: [solar, onwind]
+
+  # Jordan power plants come from data/jordan/powerplants.csv (edit THAT file),
+  # converted by scripts/prepare_powerplants.py into the file below.
+  # "replace" = use only our list for Jordan, not PyPSA-Earth's global databases.
+  # The path is relative to the pypsa-earth folder, so pypsa-jo and pypsa-earth
+  # must sit side by side in the same parent folder (see docs/setup-notes.md).
+  custom_powerplants:
+    filepaths:
+    - ../pypsa-jo/data/jordan/build/custom_powerplants_JO.csv
+    method: replace
+  # Base year 2024: keep plants built by 2024 and not retired before 2024.
+  powerplants_filter: (DateOut >= 2024 or DateOut != DateOut) and (DateIn <= 2024 or DateIn != DateIn)
+
+# ---------------------------------------------------------------- clustering
+clustering:
+  simplify_network:
+    # The grid check (scripts/check_grid.py) found two single-bus islands next to
+    # solar plants (South Amman, Muaqqar): OSM has their substations but not the
+    # short lines connecting them. With PyPSA-Earth's defaults they became an
+    # isolated node ("JO1 0") that carried about 2% of national demand.
+    # This merges any island with less than 5% of national load into the
+    # nearest bus of the main grid. ASSUMPTION; proper fix = map the missing
+    # lines in OpenStreetMap.
+    s_threshold_fetch_isolated: 0.05
 
 # ---------------------------------------------------------------- solving
 solving:
