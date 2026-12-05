@@ -30,9 +30,11 @@ scenario:
   simpl: [""]
   # Base year: today's grid, no new lines (v1.0 = line volume fixed at today's).
   ll: ["v1.0"]
-  # ASSUMPTION: 10 nodes (top of the brief's 5-10 range). 6 merged the Risha
-  # line into the north and lumped the Ma'an/Tafila/Quweira renewable zones.
-  clusters: [10]
+  # Number of nodes. With `enable: custom_busmap: true` this MUST equal the
+  # number of zones printed by scripts/make_busmap.py (named zones in
+  # data/jordan/zones.csv, PyPSA-GB style). With custom_busmap false,
+  # PyPSA-Earth's k-means is used (10 gave a good base year but merged Risha).
+  clusters: [15]
   # ASSUMPTION: 3-hourly resolution; no CO2 cap (PyPSA-Earth's default CO2
   # limit is a European number and must not be applied to Jordan).
   opts: ["3h"]
@@ -48,6 +50,16 @@ snapshots:
   end: "2024-12-31 22:00"
   inclusive: "left"
 
+# --------------------------------------------------------------------- shapes
+build_shape_options:
+  # PyPSA-Earth spreads each admin area's demand over grid regions BY LAND AREA.
+  # Jordan's governorates (GADM level 1) such as Amman, Zarqa and Mafraq reach
+  # far into the empty eastern desert, so with named eastern zones (Azraq,
+  # Attarat, Risha) much of Amman's demand was put in the desert (1.8 TWh of
+  # load shedding). Districts (GADM level 2, about 50) follow where people live.
+  # ASSUMPTION: within a district, demand is still spread by area.
+  gadm_layer_id: 2
+
 # ------------------------------------------------------------- data retrieval
 enable:
   retrieve_databundle: true
@@ -61,6 +73,9 @@ enable:
   # after the first successful run (same as we did for 2013 in Phase 1).
   build_cutout: false
   retrieve_cost_data: true
+  # Named Jordan zones instead of k-means (see clusters above). Turn on after
+  # running scripts/make_busmap.py, together with the matching `clusters`.
+  custom_busmap: true
   # Electricity-only model for now: skip sector-coupling data.
   retrieve_databundle_sector: false
 
@@ -117,6 +132,17 @@ electricity:
   # distribution-connected solar, which NEPCO's accounts (our demand) exclude.
   estimate_renewable_capacities:
     stats: false
+
+# ---------------------------------------------------------------------- lines
+lines:
+  # BASE YEAR ONLY: lines may carry 100% of their rating, because we reproduce
+  # 2024 OPERATION. PyPSA-Earth's default 0.7 is a planning margin that stands
+  # in for N-1 security. With the 15 named zones, 0.7 congested the 132 kV
+  # corridors into Irbid (Irbid-Jordan Valley, Mafraq-Irbid, Mafraq-Zarqa) and
+  # caused 160 GWh of load shedding plus distorted dispatch (test, 5 Dec 2026).
+  # At 1.0 there is no load shedding and the results match the validated
+  # 10-cluster run. Future scenarios (config/scenarios/) set 0.7 again.
+  s_max_pu: 1.0
 
 # --------------------------------------------- renewables (calibrated, 2024)
 # Site check (scripts/calibrate_renewables.py, docs/phase2/renewables_2024.md)
@@ -175,6 +201,11 @@ clustering:
     # merge them. That silently removed South Amman solar (38.3 MW) and the
     # island loads. Off, so islands are merged instead of deleted.
     p_threshold_drop_isolated: false
+    # PyPSA-Earth removes dead-end ("stub") lines by default and moves their
+    # substations into the upstream node. Risha (end of the long eastern line),
+    # Attarat and Azraq are stubs, so they vanished before our named zones could
+    # be applied. Keep them: they matter for interconnectors and future plants.
+    remove_stubs: false
 
 # ---------------------------------------------------------------- solving
 solving:

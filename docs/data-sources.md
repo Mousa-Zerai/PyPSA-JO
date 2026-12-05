@@ -67,6 +67,15 @@ Every dataset PyPSA-JO uses, where it comes from, and what it is used for. **Pub
 | Solar 8.3% low | Capacity 919 vs 992 MW in NEPCO's figures | Check which plants NEPCO counts as transmission-connected |
 | Flat interconnector flows | No hourly trading | Real links with prices in Phase 3 |
 | 2 OSM lines missing (South Amman, Muaqqar solar) | Handled by merging the islands | Map the lines in OSM |
+| Lines at 100% of rating in the base year (`lines: s_max_pu: 1.0`) | Without it, the 132 kV corridors into Irbid congest (160 GWh load shedding) | NEPCO line ratings and operating limits; future scenarios keep the 0.7 planning margin |
+| Demand spread by land area within each district (GADM level 2) | Small desert zones get a little phantom demand | A population-weighted method, or NEPCO substation loads |
+
+## Network zones (Phase 3.1)
+
+The model uses **15 named zones** (`data/jordan/zones.csv`, PyPSA-GB style) instead of k-means clusters: Aqaba, Quweira, Ma'an, Tafila, Qatrana, Attarat, Amman South, Amman, East Amman, Zarqa, Mafraq, Irbid, Jordan Valley, Azraq, Risha. `scripts/make_busmap.py` assigns each substation to its nearest zone anchor. Three PyPSA-Earth settings were needed for this:
+- `remove_stubs: false`: otherwise dead-end substations (Risha, Attarat, Azraq) are folded into upstream nodes before the zones are applied.
+- `gadm_layer_id: 2` (districts): PyPSA-Earth spreads demand by land area, and governorates such as Amman and Zarqa reach far into the eastern desert.
+- `lines: s_max_pu: 1.0` for the base year (see the limitations above).
 
 ## Base-year (2024) assumptions
 

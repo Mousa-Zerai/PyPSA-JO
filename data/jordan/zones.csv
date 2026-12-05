@@ -1,0 +1,16 @@
+zone,lat,lon,why,notes
+Aqaba,29.53,35.01,"Aqaba thermal, Egypt interconnector, port and green-hydrogen hub, AAWDCP desalination plant",
+Quweira,29.80,35.30,"Quweira solar (Sheikh Zayed), southern 400 kV corridor",
+Ma'an,30.17,35.78,"Ma'an solar cluster (Round 1, Shams Ma'an), Ma'an and Fujeij wind",
+Tafila,30.85,35.75,"Tafila, Shobak and Rajef wind farms; Hasa",ASSUMPTION: anchor between Tafila town and the Hasa substation
+Qatrana,31.25,36.02,"Qatrana IPP2, Karak load; main north-south 400 kV node",
+Attarat,31.29,36.48,"Attarat oil shale (470 MW) and its 400 kV connection",
+Amman South,31.70,35.95,"QAIA airport, South Amman solar, Madaba",
+Amman,31.96,35.89,"Amman city load (largest demand centre)",
+East Amman,31.90,36.08,"Al Manakher: IPP1, IPP3, IPP4; planned Saudi interconnector end",
+Zarqa,32.13,36.12,"Samra, Zarqa ACWA; Amman North (Hashemiya) = Syria interconnector end",
+Mafraq,32.35,36.25,"Mafraq solar cluster (Round 2), Zaatari",
+Irbid,32.55,35.85,"Irbid and the north",
+Jordan Valley,32.05,35.65,"Salt, Jordan Valley; Rama substation = Palestine interconnector end",ASSUMPTION: Rama placed near South Shuna; check
+Azraq,32.05,36.90,"Azraq and Safawi solar; line towards Risha",
+Risha,32.57,39.01,"Risha gas field, Risha solar, Iraq interconnector end",

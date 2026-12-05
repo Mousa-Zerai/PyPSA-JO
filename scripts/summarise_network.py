@@ -11,7 +11,7 @@ Options (defaults match config/config.jordan.yaml):
 
     --pypsa-earth  path to the PyPSA-Earth folder   (~/Developer/pypsa-earth)
     --run          run name from the config         (JO)
-    --network      solved network file name         (elec_s_6_ec_lcopt_3h_2030.nc)
+    --network      solved network file name         (default: from the config)
     --outdir       where to save the map and tables (results/JO/summary)
 
 Outputs (all in --outdir, which git ignores):
@@ -39,12 +39,14 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import pypsa
 
+from _jo import network_name
+
 
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[1])
     p.add_argument("--pypsa-earth", default="~/Developer/pypsa-earth")
     p.add_argument("--run", default="JO")
-    p.add_argument("--network", default="elec_s_6_ec_lcopt_3h_2030.nc")
+    p.add_argument("--network", default=None, help="default: from config/config.jordan.yaml")
     p.add_argument("--outdir", default="results/JO/summary")
     return p.parse_args()
 
@@ -230,6 +232,7 @@ def main():
     out = Path(a.outdir)
     out.mkdir(parents=True, exist_ok=True)
 
+    a.network = a.network or network_name() + ".nc"
     solved = pe / "results" / a.run / "networks" / a.network
     base_nc = pe / "networks" / a.run / "base.nc"
     shapes = pe / "resources" / a.run / "shapes" / "country_shapes.geojson"

@@ -4,7 +4,7 @@
 Model vs NEPCO table for the base year.
 
     python scripts/compare_base_year.py
-    python scripts/compare_base_year.py --network elec_s_10_ec_lv1.0_3h_2025.nc --year 2024
+    python scripts/compare_base_year.py --network <file>.nc --year 2024
 
 Reads the solved network from pypsa-earth/results/<run>/networks/ and NEPCO's
 figures from data/jordan/reference/nepco_2024_energy.csv. Writes
@@ -29,6 +29,8 @@ from pathlib import Path
 import pandas as pd
 import pypsa
 
+from _jo import network_name
+
 REF = Path("data/jordan/reference/nepco_2024_energy.csv")
 
 
@@ -36,7 +38,8 @@ def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("--pypsa-earth", default="~/Developer/pypsa-earth")
     p.add_argument("--run", default="JO")
-    p.add_argument("--network", default="elec_s_10_ec_lv1.0_3h_2025.nc")
+    p.add_argument("--network", default=None,
+                   help="default: <name from config>_ic.nc if it exists, else <name>.nc")
     p.add_argument("--year", type=int, default=2024)
     p.add_argument("--outdir", default="results/JO/validation")
     return p.parse_args()
@@ -45,7 +48,12 @@ def parse_args():
 def main():
     a = parse_args()
     pe = Path(a.pypsa_earth).expanduser()
-    n = pypsa.Network(pe / "results" / a.run / "networks" / a.network)
+    netdir = pe / "results" / a.run / "networks"
+    if a.network is None:
+        base = network_name()
+        a.network = f"{base}_ic.nc" if (netdir / f"{base}_ic.nc").exists() else f"{base}.nc"
+    print(f"Comparing {a.network}")
+    n = pypsa.Network(netdir / a.network)
     ref = pd.read_csv(REF)
     ref = ref[ref.year == a.year]
 

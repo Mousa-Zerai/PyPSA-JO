@@ -11,10 +11,10 @@ with a FLAT profile equal to its 2024 annual flow (positive = export from
 Jordan, negative = import). Nothing about prices or limits is optimised.
 Future scenarios (Phase 3) will use real Links with capacities instead.
 
-Reads   pypsa-earth/networks/JO/elec_s_10_ec_lv1.0_3h_2025.nc   (prepare_network output)
-Writes  pypsa-earth/results/JO/networks/elec_s_10_ec_lv1.0_3h_2025_ic.nc
+Reads   pypsa-earth/networks/JO/<network>.nc   (prepare_network output; name from the config)
+Writes  pypsa-earth/results/JO/networks/<network>_ic.nc
 
-Then:   python scripts/compare_base_year.py --network elec_s_10_ec_lv1.0_3h_2025_ic.nc
+Then:   python scripts/compare_base_year.py   (uses the _ic network automatically)
 
 ASSUMPTIONS
 -----------
@@ -32,12 +32,14 @@ import numpy as np
 import pandas as pd
 import pypsa
 
+from _jo import network_name
+
 
 def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("--pypsa-earth", default="~/Developer/pypsa-earth")
     p.add_argument("--run", default="JO")
-    p.add_argument("--network", default="elec_s_10_ec_lv1.0_3h_2025")
+    p.add_argument("--network", default=None, help="default: from config/config.jordan.yaml")
     p.add_argument("--year", type=int, default=2024)
     return p.parse_args()
 
@@ -45,6 +47,7 @@ def parse_args():
 def main():
     a = parse_args()
     pe = Path(a.pypsa_earth).expanduser()
+    a.network = a.network or network_name()
     n = pypsa.Network(pe / "networks" / a.run / f"{a.network}.nc")
 
     ic = pd.read_csv("data/jordan/interconnectors.csv")
@@ -67,11 +70,22 @@ def main():
     if "interconnector" not in n.carriers.index:
         n.add("Carrier", "interconnector")
 
-    n.optimize(solver_name="highs")
+    # Same safety net as PyPSA-Earth's solve_network (solving: options:
+    # load_shedding): very expensive "load shedding" generators at every AC bus,
+    # so the problem always has a solution and any shortfall shows up as
+    # load shedding in compare_base_year.py instead of a failed solve.
+    if not n.generators.carrier.isin(["load", "load shedding"]).any():
+        n.add("Carrier", "load shedding")
+        n.add("Generator", ac.index, suffix=" load shedding", bus=ac.index,
+              carrier="load shedding", p_nom=1e5, marginal_cost=1e5)
+
+    status, condition = n.optimize(solver_name="highs")
+    if status != "ok":
+        raise SystemExit(f"Solve failed ({status}, {condition}); nothing saved.")
     out = pe / "results" / a.run / "networks" / f"{a.network}_ic.nc"
     n.export_to_netcdf(out)
     print(f"\nSolved and saved {out}")
-    print(f"Next: python scripts/compare_base_year.py --network {out.name}")
+    print("Next: python scripts/compare_base_year.py")
 
 
 if __name__ == "__main__":
