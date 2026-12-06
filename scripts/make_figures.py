@@ -65,7 +65,7 @@ ax.legend(loc="lower right", frameon=False)
 fig.suptitle("Base year 2024: model vs NEPCO (total generation -0.2%)",
              x=0.02, ha="left", fontsize=13, fontweight="bold")
 fig.subplots_adjust(left=0.24, right=0.97, top=0.88, bottom=0.14)
-fig.savefig(OUT / "validation_2024.png", facecolor="white")
+fig.savefig(OUT / "validation_2024.png", facecolor="white", bbox_inches="tight", pad_inches=0.15)
 
 # ---------------------------------------------------------- renewables share
 years = [2030, 2040, 2050]
@@ -93,5 +93,5 @@ fig.suptitle("Renewables share of electricity (JESS basis)", x=0.02, ha="left",
 fig.text(0.02, 0.905, "Build rate, not the target, sets the share: current policy beats its floor every year",
          fontsize=10, color=TEXT2)
 fig.subplots_adjust(left=0.08, right=0.80, top=0.83, bottom=0.08)
-fig.savefig(OUT / "renewables_share.png", facecolor="white")
+fig.savefig(OUT / "renewables_share.png", facecolor="white", bbox_inches="tight", pad_inches=0.15)
 print("Saved", OUT / "validation_2024.png", "and", OUT / "renewables_share.png")

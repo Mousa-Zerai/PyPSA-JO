@@ -9,9 +9,9 @@
 > **Documentation: <https://mousa-zerai.github.io/PyPSA-JO/>**
 
 <p align="center">
-  <img src="docs/images/network_map_15zones.png" alt="PyPSA-JO network: Jordan's 400/132 kV grid in 15 named zones" width="48%">
-  <img src="docs/images/renewables_share.png" alt="Renewables share by scenario, 2030-2050" width="48%">
+  <img src="docs/images/network_map_15zones.png" alt="PyPSA-JO network: Jordan's 400/132 kV grid, 15 model zones, power plants and interconnectors" width="90%">
 </p>
+<p align="center"><em>Jordan's transmission grid in PyPSA-JO: 15 model zones, power plants by type and size (2024), and links to neighbouring countries.</em></p>
 
 ## Aims
 
@@ -42,6 +42,14 @@ data/        Downloaded data (ignored by git) — except data/jordan/, the track
 notebooks/   Exploratory notebooks
 docs/        Documentation (MkDocs site): install, running, validation, scenarios, data
 ```
+
+## First results
+
+<p align="center">
+  <img src="docs/images/renewables_share.png" alt="Renewables share by scenario, 2030-2050" width="80%">
+</p>
+
+The 2024 base year matches NEPCO's total generation to within 0.2%. In the future scenarios, **how fast solar and wind can be built, not the policy target, sets Jordan's renewables share**: under current policy the model reaches about 40% in 2030 and 69% in 2050, well above the strategy's 30-40% floor. Green hydrogen at Aqaba costs about EUR 3.3-4.5/kg in 2040-2050. Details, assumptions and caveats: [Validation](docs/validation.md) and [Scenarios](docs/scenarios.md).
 
 ## Getting started
 

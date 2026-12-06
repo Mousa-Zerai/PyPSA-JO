@@ -200,7 +200,7 @@ def main():
     ax.legend(handles=grid_h, title="Grid", loc="upper right", bbox_to_anchor=(1.0, 0.98),
               frameon=False, fontsize=9, title_fontsize=9.5, alignment="left")
 
-    ax.set_xlim(34.6, 41.9)   # room on the right for the legends
+    ax.set_xlim(34.6, 41.3)   # room on the right for the legends
     ax.set_ylim(29.0, 33.6)
     ax.set_aspect(1 / np.cos(np.radians(31.3)))
     ax.set_xlabel("")
@@ -218,7 +218,7 @@ def main():
              "Interconnectors: NEPCO. Locations approximate.", fontsize=7.5, color=TEXT2, ha="left")
     fig.subplots_adjust(left=0.02, right=0.98, top=0.93, bottom=0.04)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(a.out, facecolor="white")
+    fig.savefig(a.out, facecolor="white", bbox_inches="tight", pad_inches=0.15)
     print(f"Saved {a.out}")
 
 
