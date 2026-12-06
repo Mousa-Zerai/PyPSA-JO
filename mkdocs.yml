@@ -1,8 +1,8 @@
 site_name: PyPSA-JO
 site_description: An open-source power system model of Jordan, built on PyPSA-Earth
-site_url: https://mousa-zerai.github.io/pypsa-jo/
-repo_url: https://github.com/Mousa-Zerai/pypsa-jo
-repo_name: Mousa-Zerai/pypsa-jo
+site_url: https://mousa-zerai.github.io/PyPSA-JO/
+repo_url: https://github.com/Mousa-Zerai/PyPSA-JO
+repo_name: Mousa-Zerai/PyPSA-JO
 edit_uri: edit/main/docs/
 copyright: PyPSA-JO contributors, MIT licence
 

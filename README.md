@@ -4,7 +4,7 @@
 
 > **Status: early development (v0.1).** The 2024 base year matches NEPCO's total generation to within 0.2%; future scenarios for 2030-2050 run end to end. Built from public data with many marked assumptions: do not use results for decisions without checking them.
 >
-> **Documentation: <https://mousa-zerai.github.io/pypsa-jo/>**
+> **Documentation: <https://mousa-zerai.github.io/PyPSA-JO/>**
 
 ## Aims
 

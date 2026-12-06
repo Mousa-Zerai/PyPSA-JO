@@ -5,7 +5,7 @@ type: software
 license: MIT
 version: 0.1.0
 date-released: 2026-12-06
-repository-code: "https://github.com/Mousa-Zerai/pypsa-jo"
+repository-code: "https://github.com/Mousa-Zerai/PyPSA-JO"
 authors:
   - family-names: "Zerai"
     given-names: "Mousa"
@@ -36,4 +36,4 @@ references:
     volume: 53
     year: 2024
     doi: "10.1016/j.esr.2024.101375"
-url: "https://mousa-zerai.github.io/pypsa-jo/"
+url: "https://mousa-zerai.github.io/PyPSA-JO/"

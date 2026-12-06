@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 # Build the documentation site with MkDocs and publish it on GitHub Pages
-# (https://mousa-zerai.github.io/pypsa-jo/) on every push to main.
+# (https://mousa-zerai.github.io/PyPSA-JO/) on every push to main.
 name: docs
 
 on:

@@ -32,7 +32,7 @@ First complete version, built from public data only.
 - `scripts/run_jo.sh`: the whole workflow in one command.
 - Tests (pytest) for data files, scenario files and every scenario on a tiny
   network; GitHub Actions for tests and the documentation site.
-- Documentation site (MkDocs): <https://mousa-zerai.github.io/pypsa-jo/>,
+- Documentation site (MkDocs): <https://mousa-zerai.github.io/PyPSA-JO/>,
   including installation on a Mac and a guide for contributing data.
 
 ### Known limitations

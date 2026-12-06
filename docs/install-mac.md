@@ -14,7 +14,7 @@ Linux lock file. Allow about an hour, most of it downloads.
 
 ```bash
 mkdir -p ~/Developer && cd ~/Developer
-git clone https://github.com/Mousa-Zerai/pypsa-jo.git
+git clone https://github.com/Mousa-Zerai/PyPSA-JO.git pypsa-jo
 git clone https://github.com/pypsa-meets-earth/pypsa-earth.git
 ```
 
