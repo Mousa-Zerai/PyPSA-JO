@@ -4,6 +4,7 @@ title: "PyPSA-JO: an open-source power system model of Jordan"
 type: software
 license: MIT
 version: 0.1.0
+doi: 10.5281/zenodo.24889703
 date-released: 2026-12-06
 repository-code: "https://github.com/Mousa-Zerai/PyPSA-JO"
 authors:

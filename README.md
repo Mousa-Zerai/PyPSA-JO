@@ -1,5 +1,7 @@
 # PyPSA-JO
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889703.svg)](https://doi.org/10.5281/zenodo.24889703)
+
 **An open-source power system model of Jordan, built on PyPSA-Earth.**
 
 > **Status: early development (v0.1).** The 2024 base year matches NEPCO's total generation to within 0.2%; future scenarios for 2030-2050 run end to end. Built from public data with many marked assumptions: do not use results for decisions without checking them.
