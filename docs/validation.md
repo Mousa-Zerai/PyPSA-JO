@@ -8,6 +8,8 @@ compared with **NEPCO's Annual Report 2024** (plant-level energy, Tables
 Network: 15 named zones, 3-hourly, HiGHS. Made with
 `python scripts/compare_base_year.py` (writes `results/JO/validation/base_year_2024.md`).
 
+![Base year 2024: model vs NEPCO by technology](images/validation_2024.png)
+
 | Item | Model | NEPCO / MEMR | Difference |
 |---|---|---|---|
 | Combined-cycle gas (Samra, Zarqa, IPP1, IPP2) | 14,942 GWh | 14,082 GWh | +6.1% |

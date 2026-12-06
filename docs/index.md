@@ -10,6 +10,8 @@ future scenarios in the style of [PyPSA-GB](https://github.com/andrewlyden/PyPSA
     generation to within 0.2%, but results are not forecasts. Do not use them
     for decisions without checking the assumptions.
 
+![PyPSA-JO network: Jordan's 400/132 kV grid in 15 named zones](images/network_map_15zones.png)
+
 ## What it does
 
 - **2024 base year**: Jordan's 400/132 kV grid from OpenStreetMap, grouped into
@@ -32,6 +34,8 @@ future scenarios in the style of [PyPSA-GB](https://github.com/andrewlyden/PyPSA
 | Renewables share, current policy (JESS basis) | about 40% | about 60% | about 70% |
 | Renewables share, high renewables | about 60% | about 75% | about 90% |
 | Green hydrogen cost, off-grid / grid-connected (EUR/kg) | 5.7 / 3.2 | 4.5 / 3.6 | 3.7 / 3.3 |
+
+![Renewables share by scenario, 2030-2050](images/renewables_share.png)
 
 The main finding so far: **how fast solar and wind can be built, not the
 policy target, sets Jordan's renewables share** in the model. Details and

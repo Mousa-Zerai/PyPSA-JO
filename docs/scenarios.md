@@ -276,6 +276,10 @@ use them to see directions and trade-offs, not as forecasts.
 | CO2 (Mt/yr) | 15.4 | 15.7 | 10.2 |
 
 
+![Renewables share by scenario, 2030-2050](images/renewables_share.png)
+
+![Capacity and generation mix, all scenarios](images/scenario_comparison.png)
+
 ### What the results say
 
 1. **Building speed, not the target, sets the renewables share.** In every

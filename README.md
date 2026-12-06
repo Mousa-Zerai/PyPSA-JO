@@ -8,6 +8,11 @@
 >
 > **Documentation: <https://mousa-zerai.github.io/PyPSA-JO/>**
 
+<p align="center">
+  <img src="docs/images/network_map_15zones.png" alt="PyPSA-JO network: Jordan's 400/132 kV grid in 15 named zones" width="48%">
+  <img src="docs/images/renewables_share.png" alt="Renewables share by scenario, 2030-2050" width="48%">
+</p>
+
 ## Aims
 
 PyPSA-JO aims to be a transparent, reproducible model of Jordan's electricity system that anyone can run, check and improve. It will:

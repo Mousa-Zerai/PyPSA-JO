@@ -14,3 +14,5 @@ These scripts are MIT-licensed. Do **not** paste PyPSA-Earth code here, because 
 | `run_scenario.py` | future scenarios: `python scripts/run_scenario.py <scenario> <year>` (see `docs/scenarios.md`) |
 | `run_all_scenarios.sh` | all scenarios x 2030/2040/2050, skipping finished runs (`caffeinate -i` on a Mac) |
 | `compare_scenarios.py` | side-by-side tables and chart of the solved scenarios |
+| `make_figures.py` | headline figures for the README and docs (`docs/images/`) |
+| `plot_network_map.py` | presentation map: grid, 15 zones, plants by type and size, interconnectors |
