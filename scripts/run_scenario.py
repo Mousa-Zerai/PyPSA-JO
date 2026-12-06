@@ -661,6 +661,22 @@ def summarise(m, info):
     return df, totals
 
 
+def build_model(n, cfg, year, costs):
+    """Apply every scenario step to base network `n`. Returns (model, extra_functionality, info)."""
+    m = Model(n, cfg, year, costs)
+    set_lines(m)
+    scale_demand(m)
+    add_water_conveyance(m)
+    update_fleet(m)
+    add_extendable_generators(m)
+    add_storage(m)
+    add_interconnectors(m)
+    add_hydrogen(m)
+    add_load_shedding(m)
+    extra, info = policy_constraints(m)
+    return m, extra, info
+
+
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("scenario", help="file name in config/scenarios/ without .yaml")
@@ -707,18 +723,7 @@ def main():
         n.set_snapshots(n.snapshots[:a.quick])
         a.out = str(Path(a.out) / "quick-test")
     print(f"\n=== {a.scenario} {a.year}: {cfg.get('description', '')} ===")
-    m = Model(n, cfg, a.year, costs)
-
-    set_lines(m)
-    scale_demand(m)
-    add_water_conveyance(m)
-    update_fleet(m)
-    add_extendable_generators(m)
-    add_storage(m)
-    add_interconnectors(m)
-    add_hydrogen(m)
-    add_load_shedding(m)
-    extra, info = policy_constraints(m)
+    m, extra, info = build_model(n, cfg, a.year, costs)
 
     out = Path(a.out) / a.scenario
     out.mkdir(parents=True, exist_ok=True)

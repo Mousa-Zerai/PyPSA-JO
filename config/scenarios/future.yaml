@@ -132,12 +132,14 @@ policy:
   # 2035. ASSUMPTION: no published target after 2035, so 40% stays as a floor;
   # the model may go higher where that is cheaper.
   re_share_min: {2030: 0.30, 2035: 0.40, 2050: 0.40}
-  # Distribution-level solar in 2024, GWh. ASSUMPTION, derived: JESS/MEMR say
-  # 27% renewables in 2024; our grid solar + wind was 3,743 GWh of 22,723 GWh
-  # bought by NEPCO (16.5%). Solving (3,743 + X) / (22,723 + X) = 0.27 gives
-  # X = about 3,280 GWh. It grows with demand (ASSUMPTION). The script converts
-  # the JESS target into the share grid solar and wind must reach.
-  distribution_solar_GWh_2024: 3280
+  # Distribution-level renewables in 2024, GWh. ASSUMPTION, derived (Phase 4
+  # check): MEMR says renewables were 26.9% of total output of "over 25,000
+  # GWh" in 2024 (Jordan Times, Sep 2025), i.e. about 6,725 GWh. Grid solar +
+  # wind (NEPCO) were 4,075 GWh, which leaves about 2,650 GWh for customer-owned
+  # systems (1,320.8 MW) and small biogas/hydro. Grows with demand (ASSUMPTION).
+  # (Phase 3 used 3,280 GWh, derived with NEPCO's 22,723 GWh purchases as the
+  # total; corrected Dec 2026.)
+  distribution_solar_GWh_2024: 2650
   # Stability limit: grid solar + wind may supply at most this share of demand
   # (plus storage charging) at any time step, like Ireland's SNSP limit (75%
   # today). ASSUMPTION: NEPCO's real limits come from its stability studies.

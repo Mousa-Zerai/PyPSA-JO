@@ -2,7 +2,9 @@
 
 **An open-source power system model of Jordan, built on PyPSA-Earth.**
 
-> **Status: early development.** Nothing here is validated yet. Do not use results for decisions.
+> **Status: early development (v0.1).** The 2024 base year matches NEPCO's total generation to within 0.2%; future scenarios for 2030-2050 run end to end. Built from public data with many marked assumptions: do not use results for decisions without checking them.
+>
+> **Documentation: <https://mousa-zerai.github.io/pypsa-jo/>**
 
 ## Aims
 
@@ -27,15 +29,33 @@ It uses **public data only** for now. Collaborators in Jordan will later add bet
 
 ```
 config/      Configuration for Jordan and scenario files (config/scenarios/*.yaml)
-scripts/     PyPSA-JO's own scripts (data overrides, validation, plots)
+scripts/     PyPSA-JO's own scripts (run_jo.sh, scenarios, validation, plots)
+tests/       Quick checks of the data and scenarios (pytest; also run on GitHub)
 data/        Downloaded data (ignored by git) — except data/jordan/, the tracked CSV overrides
 notebooks/   Exploratory notebooks
-docs/        Documentation: setup notes, data sources, limitations, how to contribute data
+docs/        Documentation (MkDocs site): install, running, validation, scenarios, data
 ```
 
 ## Getting started
 
-Installation and run instructions will be added in Phase 1 (`docs/setup-notes.md`). The model targets macOS on Apple Silicon first, then Linux.
+```bash
+conda activate pypsa-earth
+cd ~/Developer/pypsa-jo
+./scripts/run_jo.sh all        # base year, costs, all scenarios (several hours)
+python -m pytest -q            # quick checks, about 30 seconds
+```
+
+Full instructions: [Installation (Mac)](docs/install-mac.md) and [Running the model](docs/running.md).
+
+## Documentation
+
+| Page | |
+|---|---|
+| [Validation](docs/validation.md) | 2024 base year vs NEPCO |
+| [Scenarios](docs/scenarios.md) | five named scenarios for 2030, 2040, 2050: assumptions, results, findings |
+| [Data sources](docs/data-sources.md) | every dataset, its licence and use |
+| [Known limitations](docs/limitations.md) | what the model cannot do yet |
+| [Contributing data](docs/contributing-data.md) | for collaborators in Jordan |
 
 ## Licence
 

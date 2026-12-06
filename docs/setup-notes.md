@@ -1,4 +1,11 @@
-# Setup notes (Phase 1)
+# Setup notes and fixes
+
+!!! note
+    This page is the record of how PyPSA-Earth was first set up for Jordan
+    (Phase 1, Dec 2026) and every problem met on the way. For a clean install
+    follow [Installation (Mac)](install-mac.md). The "Assumptions" table at the
+    end describes the first test run (6 clusters, 2013 weather); the current
+    settings are in `config/config.jordan.yaml` and [Data sources](data-sources.md).
 
 This page records how PyPSA-Earth was set up for Jordan, every problem we hit, and how each one was fixed. Add to it whenever something new comes up.
 

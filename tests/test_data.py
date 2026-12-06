@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: MIT
+"""Checks on the CSVs collaborators edit (data/jordan/). Fast, no downloads.
+
+If one of these fails after you edit a CSV, the message says which row and
+what is wrong.
+"""
+import csv
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+DATA = Path("data/jordan")
+# Jordan's bounding box, with a small margin (degrees).
+LAT, LON = (29.0, 33.5), (34.8, 39.5)
+
+
+def in_jordan(lat, lon):
+    return LAT[0] <= lat <= LAT[1] and LON[0] <= lon <= LON[1]
+
+
+@pytest.mark.parametrize("path", sorted(Path("data/jordan").rglob("*.csv"))
+                         if Path("data/jordan").exists() else [],
+                         ids=lambda p: str(p))
+def test_every_csv_has_a_constant_number_of_columns(path):
+    if "build" in path.parts:
+        pytest.skip("generated file")
+    rows = list(csv.reader(path.open(encoding="utf-8")))
+    width = len(rows[0])
+    bad = [i + 1 for i, r in enumerate(rows) if r and len(r) != width]
+    assert not bad, f"{path}: lines {bad} do not have {width} columns (a comma not in quotes?)"
+
+
+def test_powerplants():
+    p = pd.read_csv(DATA / "powerplants.csv")
+    need = {"Name", "Fueltype", "Technology", "Capacity", "DateIn", "DateOut", "lat", "lon",
+            "grid_level", "source"}
+    assert need <= set(p.columns), f"missing columns: {need - set(p.columns)}"
+    assert p.Name.is_unique, f"duplicate names: {p.Name[p.Name.duplicated()].tolist()}"
+    assert (p.Capacity > 0).all(), p.loc[p.Capacity <= 0, "Name"].tolist()
+    outside = p[[not in_jordan(a, b) for a, b in zip(p.lat, p.lon)]]
+    assert outside.empty, f"plants outside Jordan: {outside.Name.tolist()}"
+    both = p.dropna(subset=["DateIn", "DateOut"])
+    wrong = both[both.DateOut < both.DateIn]
+    assert wrong.empty, f"DateOut before DateIn: {wrong.Name.tolist()}"
+    assert set(p.grid_level.dropna()) <= {"transmission", "distribution"}
+    assert p.source.notna().all(), "every plant needs a source"
+
+
+def test_pipeline_plants():
+    p = pd.read_csv(DATA / "powerplants_pipeline.csv")
+    assert {"Name", "Fueltype", "Capacity", "DateIn", "lat", "lon"} <= set(p.columns)
+    assert all(in_jordan(a, b) for a, b in zip(p.lat, p.lon))
+
+
+def test_zones():
+    z = pd.read_csv(DATA / "zones.csv")
+    assert z.zone.is_unique
+    assert all(in_jordan(a, b) for a, b in zip(z.lat, z.lon))
+
+
+def test_interconnectors():
+    ic = pd.read_csv(DATA / "interconnectors.csv")
+    assert ic.name.is_unique
+    assert (ic.capacity_MW > 0).all()
+    assert all(in_jordan(a, b) for a, b in zip(ic.jordan_lat, ic.jordan_lon))
+
+
+def test_nepco_reference_has_the_validation_rows():
+    r = pd.read_csv(DATA / "reference" / "nepco_2024_energy.csv")
+    r24 = r[r.year == 2024]
+    for group in ["CCGT", "OCGT", "lignite", "onwind", "solar", "import", "export", "peak"]:
+        assert group in set(r24.model_group), f"no 2024 row for {group}"

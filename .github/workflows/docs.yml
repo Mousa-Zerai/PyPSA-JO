@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Build the documentation site with MkDocs and publish it on GitHub Pages
+# (https://mousa-zerai.github.io/pypsa-jo/) on every push to main.
+name: docs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "mkdocs<2" "mkdocs-material<10"   # MkDocs 2.0 breaks themes and plugins
+      - run: mkdocs gh-deploy --force

@@ -21,6 +21,9 @@ Notes
   hourly peak.
 * Imports/exports appear only for networks made by add_interconnectors.py
   (fixed flows, so they match NEPCO by construction).
+* Curtailment: NEPCO publishes no annual figure, so only the model value is
+  shown. The base year has no stability limit (it is dispatch only), so model
+  curtailment comes from line limits and must-run plants only.
 """
 
 import argparse
@@ -92,6 +95,23 @@ def main():
         sh_m = 100 * gen.get(g, 0.0) / total_m
         sh_r = 100 * nepco.get(g, float("nan")) / total_r
         rows.append({"item": f"Share: {g}", "model": sh_m, "nepco": sh_r, "unit": "%"})
+    # Renewables share on MEMR's basis (all output incl. distribution-level
+    # systems). ASSUMPTION: distribution-level renewables = the value in
+    # config/scenarios/future.yaml (derived, about 2,650 GWh in 2024).
+    import yaml
+    dist = yaml.safe_load(Path("config/scenarios/future.yaml").read_text())[
+        "policy"]["distribution_solar_GWh_2024"]
+    re_m = gen.get("solar", 0.0) + gen.get("onwind", 0.0)
+    re_r = ref.loc[ref.model_group == "re_share", "value"]
+    rows.append({"item": "Renewables share, MEMR basis (incl. distribution solar)",
+                 "model": 100 * (re_m + dist) / (total_m + dist),
+                 "nepco": float(re_r.iloc[0]) if len(re_r) else float("nan"), "unit": "%"})
+    # Curtailment: available solar/wind output not used. NEPCO publishes no figure.
+    ren = n.generators.index[n.generators.carrier.isin(["solar", "onwind"])]
+    avail = n.generators_t.p_max_pu.reindex(columns=ren).fillna(1.0).mul(n.generators.loc[ren, "p_nom"])
+    curt = (avail - n.generators_t.p[ren]).clip(lower=0).mul(w, axis=0).sum().sum() / 1e3
+    rows.append({"item": "Curtailment, solar + wind (NEPCO: not published)", "model": curt,
+                 "nepco": float("nan"), "unit": "GWh"})
     rows.append({"item": "Load shedding", "model": shed, "nepco": 0.0, "unit": "GWh"})
 
     t = pd.DataFrame(rows)

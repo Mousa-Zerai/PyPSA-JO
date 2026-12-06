@@ -33,3 +33,6 @@ year,item,model_group,value,unit,source,notes
 2024,Available capacity renewable,capacity,1617,MW,NEPCO Annual Report 2024,wind 621; solar 992; hydro 3.6
 2024,400 kV lines,lines,1916,km-circuit,NEPCO Annual Report 2024,
 2024,132 kV lines,lines,3956,km-circuit,NEPCO Annual Report 2024,
+2024,Renewables share of total output (MEMR),re_share,26.9,%,"MEMR via Jordan Times, Sep 2025",https://jordantimes.com/news/local/jordans-electricity-generation-from-natural-gas-declines-to-58-in-2024-ministry ; total output over 25000 GWh incl. distribution-level systems
+2024,Customer-owned renewable capacity (MEMR),capacity_distributed,1320.8,MW,"MEMR via Jordan Times, Sep 2025",distribution-level; not in the model
+2024,Renewable curtailment,curtailment,,GWh,not published,NEPCO acknowledges curtailing renewables at times (MEMR study via Jordan Times/Petra 2025); no annual figure found

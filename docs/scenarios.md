@@ -143,13 +143,17 @@ reality is not in a cost model, so we add it as constraints (PyPSA
 
 **1. Renewables-share minimum, on JESS's basis.** JESS counts all generation,
 including distribution-level and rooftop solar. Our model only sees the
-high-voltage grid (2024: grid solar + wind = 3,743 of 22,723 GWh = 16.5%,
-against JESS's 27%). ASSUMPTION, derived: about 3,280 GWh of
-distribution-level solar in 2024 explains the difference
-((3,743 + X) / (22,723 + X) = 0.27), growing with demand. The script turns the
-JESS target into the share grid solar and wind must reach (about 19% for 30%
-in 2030). If the target cannot be met (e.g. because of the build cap), the
-shortfall costs 1,000 EUR/MWh and is reported instead of the solve failing.
+high-voltage grid. MEMR reports 26.9% renewables in 2024 out of more than
+25,000 GWh of total output (about 6,725 GWh). Grid solar + wind were 4,075 GWh
+(NEPCO), so ASSUMPTION, derived: about 2,650 GWh of distribution-level
+renewables (1,320.8 MW of customer-owned systems), growing with demand. The
+script turns the JESS target into the share grid solar and wind must reach.
+If the target cannot be met (e.g. because of the build cap), the shortfall
+costs 1,000 EUR/MWh and is reported instead of the solve failing.
+(Correction, Dec 2026: Phase 3 runs used 3,280 GWh, derived with NEPCO's
+purchases as the total. The target never bound, so capacities and costs are
+unchanged; only the reported JESS-basis shares fall by about 1-2 points.
+Recomputed with `--summarise-only`.)
 
 | JESS basis | 2030 | 2035 | 2040 | 2050 |
 |---|---|---|---|---|
@@ -228,6 +232,12 @@ minimum offtake is not public.
 
 ## Results (first full run, December 2026)
 
+Renewables shares on the JESS basis use the corrected distribution-level
+solar (about 2,650 GWh in 2024; see step 1 above). The runs were solved with
+the earlier 3,280 GWh; the target never bound (shortfall 0), so only the
+reported shares changed (by 1-2 points; high renewables 2050 reads 89.8%
+against its 90% floor for this reason).
+
 All 15 runs: 5 scenarios x 2030 / 2040 / 2050, PyPSA-JO 15-zone network,
 2024 weather, HiGHS. No load shedding and no missed renewables targets in any
 run. Full tables: `python scripts/compare_scenarios.py`. These are first
@@ -238,7 +248,7 @@ use them to see directions and trade-offs, not as forecasts.
 |---|---|---|---|
 | **Current policy** | | | |
 | Grid demand (TWh) | 30.1 | 37.5 | 46.8 |
-| Renewables share, JESS basis | 41% | 61% | 70% |
+| Renewables share, JESS basis | 40% | 60% | 69% |
 | New grid solar + wind (GW, = build cap) | 2.4 | 6.4 | 10.4 |
 | Batteries (GW, 4 h) | 0 | 0.2 | 3.1 |
 | Curtailment (TWh) | 0.4 | 1.5 | 0.9 |
@@ -246,7 +256,7 @@ use them to see directions and trade-offs, not as forecasts.
 | CO2 (Mt/yr) | 10.0 | 8.8 | 8.8 |
 | **High renewables** | | | |
 | Grid demand (TWh) | 38.9 | 63.1 | 83.9 |
-| Renewables share, JESS basis | 60% | 75% | 90% |
+| Renewables share, JESS basis | 59% | 75% | 90% |
 | New grid solar + wind (GW) | 6.0 | 15.9 | 26.0 |
 | Batteries (GW, 4 h) | 0.6 | 2.2 | 14.7 |
 | Curtailment (TWh) | 0.9 | 3.6 | 5.1 |
@@ -270,7 +280,7 @@ use them to see directions and trade-offs, not as forecasts.
 
 1. **Building speed, not the target, sets the renewables share.** In every
    current-policy year the model builds exactly the 400 MW/yr cap, and the
-   share (41% in 2030) is well above JESS's >30%. Without the cap, a 2030
+   share (40% in 2030) is well above JESS's >30%. Without the cap, a 2030
    test built 5.4 GW. At technology-data costs, new tracking solar (about
    EUR 19/MWh) is cheaper than gas fuel alone. The cap is therefore the most
    important assumption to check with Jordanian partners.
@@ -304,7 +314,7 @@ use them to see directions and trade-offs, not as forecasts.
    (about 1 GW in 2030). Grid CO2 falls by 0.3 to 1.0 Mt/yr against current
    policy. The grid builds more batteries (2.5 GW in 2040, 6.2 GW in 2050) to
    handle the exchange. The grid's own renewables share in 2050 looks lower
-   (66% against 70%) because the hub's sales are not counted as grid
+   (65% against 69%) because the hub's sales are not counted as grid
    renewables (conservative), and grid solar is curtailed to make room for
    them. Caveat: matching is yearly; EU rules require hourly matching from
    2030, which would narrow the gap.
@@ -332,7 +342,7 @@ In order of how much they would change the results:
 3. **Contract terms**: Attarat's minimum offtake, end dates and take-or-pay
    terms of the gas IPP PPAs (we assume 35-year lives).
 4. **Distribution-level and rooftop solar** in 2024 and its growth (we
-   derive about 3.3 TWh from the 27% figure).
+   derive about 2.65 TWh from MEMR's 26.9% of over 25,000 GWh).
 5. **Neighbour prices or agreed trade volumes** for Egypt, Saudi Arabia,
    Iraq, Syria/Lebanon and Palestine.
 6. **Hydrogen project details** for Aqaba: sites, sizes, start dates, land

@@ -1,0 +1,49 @@
+site_name: PyPSA-JO
+site_description: An open-source power system model of Jordan, built on PyPSA-Earth
+site_url: https://mousa-zerai.github.io/pypsa-jo/
+repo_url: https://github.com/Mousa-Zerai/pypsa-jo
+repo_name: Mousa-Zerai/pypsa-jo
+edit_uri: edit/main/docs/
+copyright: PyPSA-JO contributors, MIT licence
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: teal
+      toggle: {icon: material/brightness-7, name: Dark mode}
+    - scheme: slate
+      primary: teal
+      toggle: {icon: material/brightness-4, name: Light mode}
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation (Mac): install-mac.md
+      - Running the model: running.md
+      - Setup notes and fixes: setup-notes.md
+  - Model:
+      - Validation (2024): validation.md
+      - Scenarios: scenarios.md
+      - Data sources: data-sources.md
+      - Known limitations: limitations.md
+  - Community:
+      - Contributing data: contributing-data.md
+      - PyPSA ecosystem: pypsa-ecosystem.md
+
+# Phase result files stay in docs/ but are not in the menu.
+not_in_nav: |
+  /phase1/
+  /phase2/
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.superfences
+  - pymdownx.details
