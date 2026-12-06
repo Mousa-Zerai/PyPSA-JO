@@ -54,3 +54,9 @@ PyPSA-JO's own code is MIT-licensed. PyPSA-Earth (AGPL-3.0) is used as a
 separate, unmodified checkout. Built on PyPSA, PyPSA-Earth, Atlite, Linopy and
 HiGHS; scenario structure inspired by PyPSA-GB. Data licences:
 [Data sources](data-sources.md). How to cite: `CITATION.cff` in the repository.
+
+## How to cite
+
+Zerai, M. (2026). *PyPSA-JO: an open-source power system model of Jordan* (v0.1.0). Zenodo. <https://doi.org/10.5281/zenodo.24889703>
+
+Please also cite PyPSA-Earth and PyPSA-GB (see `CITATION.cff`).
