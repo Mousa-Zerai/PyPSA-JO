@@ -17,6 +17,10 @@ Every dataset PyPSA-JO uses, where it comes from, and what it is used for. **Pub
 | NEPCO annual reports (2018, 2022, 2023, 2024) | https://www.nepco.com.jo | 2018-24 | public report | peak load, purchased energy, line km by voltage, capacities | `data/jordan/reference/nepco_system_totals.csv` |
 | NEPCO Annual Report 2024 (energy by company, peak, imports and exports) | https://nepco.com.jo/store/DOCS/web/2024_EN.pdf | 2023-24 | public report | **base-year validation targets** | `data/jordan/reference/nepco_2024_energy.csv` |
 | DemandCast (Steijn, Goli & Antonini 2025), via PyPSA-Earth | https://arxiv.org/abs/2510.08000, https://zenodo.org/records/23924756 | hourly to 2024 | see Zenodo record | hourly demand profile, 2024 | downloaded by PyPSA-Earth (`load_options: demcast`) |
+| NEPCO annual reports 2021, 2022, 2024 (multi-year tables) | https://www.nepco.com.jo/store/DOCS/web/2024_EN.pdf (and 2021_EN, 2022_EN) | 2017-24 | public report | energy by plant and by type, peak and minimum load, available capacity by type, line km, exports; back-cast targets (v0.2 step 6) | `data/jordan/reference/nepco_multiyear_2017_2024.csv` |
+| JICA (2017) Data Collection Survey on Power Sector in Jordan | https://openjicareport.jica.go.jp/pdf/12283693_01.pdf, https://openjicareport.jica.go.jp/pdf/12283693_02.pdf | 2014 data, 2017 forecast | public report | conductor and transformer standards, 2014 line km and MVA, 132 kV radial operation; demand forecast 2030-40 (low/medium/high) | `data/jordan/reference/jica_grid_standards.csv`, `data/jordan/reference/demand_forecasts.csv` |
+| JICA (2023) preparatory survey on power system stability | https://openjicareport.jica.go.jp/pdf/12348934.pdf | 2017-22 | public report | outage minutes per customer (26 → 209), May 2021 blackout | `data/jordan/reference/reliability_outages.csv` |
+| HodgeLab jordan-model thermal parameters | https://github.com/HodgeLab/jordan-model (src/annual_pcm_v2.py, commit 016359b) | 2018 | **MIT** | heat rates, Pmin, min up/down times (engineering estimates, not NEPCO data) | `data/jordan/reference/hodgelab_thermal_parameters_2018.csv` |
 | MEMR annual report 2024 (as reported by Jordan Times and Zawya) | https://www.memr.gov.jo | 2024 | public report | generation mix, renewable capacities | `data/jordan/reference/nepco_system_totals.csv` |
 | Interconnector capacities and status (NEPCO interconnection page; MEMR 2024 report via Zawya; Jordan Times; Med-TSO JOSYTR project sheet; Arab News) | https://nepco.com.jo/en/Interconnection.aspx | 2022-25 | public reports | interconnector list (capacities, voltages, status, plans) | `data/jordan/interconnectors.csv` |
 | Attarat plant dates (Power Magazine, Wikipedia, Enefit) | see `powerplants.csv` notes | 2017-24 | public | Attarat units: 2 x 235 MW net, COD Oct 2022 and May 2023 | `data/jordan/powerplants.csv` |
@@ -93,3 +97,14 @@ The model uses **15 named zones** (`data/jordan/zones.csv`, PyPSA-GB style) inst
 ## How to cite GEM data
 
 > Global Energy Monitor, Global Oil and Gas Plant Tracker / Global Solar Power Tracker / Global Wind Power Tracker, 2026 releases, CC BY 4.0.
+
+## v0.2 step 1: public reference data (Dec 2026)
+
+Gathered without collaborators. Every row in the reference CSVs gives its source table and link.
+
+- **Capacity cross-check 2024** (`data/jordan/reference/crosscheck_capacity_2024.csv`): the model fleet matches NEPCO Table 4 for wind and engines. It is 240 MW low on combined cycle and 139 MW low on transmission solar. It is missing the 60 MW gas turbines and 3.6 MW hydro. These are fixed in step 3.
+- **Old forecasts run high:** the JICA 2017 medium forecast for 2024 (25,588 GWh) is 12.6% above the actual 22,723 GWh. **ASSUMPTION:** use older forecasts as upper bounds only.
+- **Minimum load** is 1,040 to 1,350 MW (2017-24). This sets how much wind and solar can run at night and midday, so it matters for the stability limit.
+- **132 kV is run radially** (JICA 2017) to limit short-circuit levels. A meshed 132 kV model overstates transfer capacity.
+- **Reliability is getting worse:** outage minutes per customer rose from 26 (2017) to 209 (2022).
+- **Not verified yet:** the NEPCO 2021 forecast (28.2 TWh in 2030, 38.3 TWh in 2040) is quoted from Salah et al. (2023); the original NEPCO document is still to be found.

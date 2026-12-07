@@ -1,0 +1,268 @@
+year,group,item,value,unit,source,url
+2017,purchases by plant,CEGCO,4096.6,GWh,"NEPCO Annual Report 2021, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,purchases by plant,CEGCO,1707.8,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2019,purchases by plant,CEGCO,453.3,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2020,purchases by plant,CEGCO,522.0,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by plant,CEGCO,782.6,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by plant,CEGCO,609.4,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by plant,CEGCO,47.1,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by plant,CEGCO,25.2,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,purchases by plant,SEPGCO (Samra),7478.0,GWh,"NEPCO Annual Report 2021, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,purchases by plant,SEPGCO (Samra),7568.0,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2019,purchases by plant,SEPGCO (Samra),6475.4,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2020,purchases by plant,SEPGCO (Samra),6372.2,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by plant,SEPGCO (Samra),6392.4,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by plant,SEPGCO (Samra),6587.9,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by plant,SEPGCO (Samra),6179.9,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by plant,SEPGCO (Samra),6728.3,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,purchases by plant,"AES Jordan PSC (IPP1, Amman East)",2576.0,GWh,"NEPCO Annual Report 2021, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,purchases by plant,"AES Jordan PSC (IPP1, Amman East)",2739.8,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2019,purchases by plant,"AES Jordan PSC (IPP1, Amman East)",2840.4,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2020,purchases by plant,"AES Jordan PSC (IPP1, Amman East)",2610.9,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by plant,"AES Jordan PSC (IPP1, Amman East)",2457.1,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by plant,"AES Jordan PSC (IPP1, Amman East)",2188.6,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by plant,"AES Jordan PSC (IPP1, Amman East)",2225.5,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by plant,"AES Jordan PSC (IPP1, Amman East)",2115.1,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,purchases by plant,"QEPCO (IPP2, Qatrana)",2989.7,GWh,"NEPCO Annual Report 2021, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,purchases by plant,"QEPCO (IPP2, Qatrana)",2713.1,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2019,purchases by plant,"QEPCO (IPP2, Qatrana)",2778.7,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2020,purchases by plant,"QEPCO (IPP2, Qatrana)",2658.0,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by plant,"QEPCO (IPP2, Qatrana)",2308.5,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by plant,"QEPCO (IPP2, Qatrana)",2144.6,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by plant,"QEPCO (IPP2, Qatrana)",2241.7,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by plant,"QEPCO (IPP2, Qatrana)",2042.3,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,purchases by plant,AAEPCO (IPP3),280.1,GWh,"NEPCO Annual Report 2021, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,purchases by plant,AAEPCO (IPP3),485.5,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2019,purchases by plant,AAEPCO (IPP3),397.5,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2020,purchases by plant,AAEPCO (IPP3),297.1,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by plant,AAEPCO (IPP3),226.2,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by plant,AAEPCO (IPP3),463.7,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by plant,AAEPCO (IPP3),190.5,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by plant,AAEPCO (IPP3),199.9,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,purchases by plant,AES Levant Holding (IPP4),755.7,GWh,"NEPCO Annual Report 2021, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,purchases by plant,AES Levant Holding (IPP4),752.1,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2019,purchases by plant,AES Levant Holding (IPP4),632.0,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2020,purchases by plant,AES Levant Holding (IPP4),406.1,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by plant,AES Levant Holding (IPP4),465.9,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by plant,AES Levant Holding (IPP4),643.8,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by plant,AES Levant Holding (IPP4),345.1,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by plant,AES Levant Holding (IPP4),382.4,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2018,purchases by plant,Zarqa Power Station (ACWA),1197.7,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2019,purchases by plant,Zarqa Power Station (ACWA),3216.6,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2020,purchases by plant,Zarqa Power Station (ACWA),2901.7,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by plant,Zarqa Power Station (ACWA),2628.4,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by plant,Zarqa Power Station (ACWA),2880.0,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by plant,Zarqa Power Station (ACWA),3175.0,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by plant,Zarqa Power Station (ACWA),3196.4,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by plant,Attarat oil shale,183.5,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by plant,Attarat oil shale,993.0,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by plant,Attarat oil shale,2989.1,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by plant,Attarat oil shale,3671.9,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,purchases by plant,Wind energy,447.5,GWh,"NEPCO Annual Report 2021, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,purchases by plant,Wind energy,705.4,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2019,purchases by plant,Wind energy,874.5,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2020,purchases by plant,Wind energy,1378.8,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by plant,Wind energy,1595.5,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by plant,Wind energy,1748.2,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by plant,Wind energy,1647.1,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by plant,Wind energy,1796.7,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,purchases by plant,Solar energy,591.3,GWh,"NEPCO Annual Report 2021, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,purchases by plant,Solar energy,836.2,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2019,purchases by plant,Solar energy,1341.2,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2020,purchases by plant,Solar energy,1645.2,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by plant,Solar energy,2162.6,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by plant,Solar energy,2222.3,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by plant,Solar energy,2143.0,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by plant,Solar energy,2278.6,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,purchases by plant,King Talal Dam (hydro),17.0,GWh,"NEPCO Annual Report 2021, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,purchases by plant,King Talal Dam (hydro),14.1,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2019,purchases by plant,King Talal Dam (hydro),18.4,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2020,purchases by plant,King Talal Dam (hydro),18.3,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by plant,King Talal Dam (hydro),18.7,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by plant,King Talal Dam (hydro),19.1,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by plant,King Talal Dam (hydro),22.4,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by plant,King Talal Dam (hydro),20.7,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,purchases by plant,Indo-Jordan Chemical Co.,4.0,GWh,"NEPCO Annual Report 2021, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,purchases by plant,Indo-Jordan Chemical Co.,4.7,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2019,purchases by plant,Indo-Jordan Chemical Co.,5.4,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2020,purchases by plant,Indo-Jordan Chemical Co.,3.3,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by plant,Indo-Jordan Chemical Co.,2.6,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by plant,Indo-Jordan Chemical Co.,0.1,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by plant,Indo-Jordan Chemical Co.,0.6,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by plant,Indo-Jordan Chemical Co.,1.5,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,purchases by plant,Imported energy (Egypt),51.3,GWh,"NEPCO Annual Report 2021, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,purchases by plant,Imported energy (Egypt),188.3,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2019,purchases by plant,Imported energy (Egypt),239.3,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2020,purchases by plant,Imported energy (Egypt),380.6,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by plant,Imported energy (Egypt),394.8,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by plant,Imported energy (Egypt),262.5,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by plant,Imported energy (Egypt),266.4,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by plant,Imported energy (Egypt),264.0,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,purchases by plant,Total energy purchased,19287.2,GWh,"NEPCO Annual Report 2021, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,purchases by plant,Total energy purchased,18912.7,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2019,purchases by plant,Total energy purchased,19272.7,GWh,"NEPCO Annual Report 2022, Table (11)",https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf
+2020,purchases by plant,Total energy purchased,19194.2,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by plant,Total energy purchased,19618.8,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by plant,Total energy purchased,20763.2,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by plant,Total energy purchased,21473.4,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by plant,Total energy purchased,22723.0,GWh,"NEPCO Annual Report 2024, Table (11)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,purchases by generation type,Steam units,1909.3,GWh,"NEPCO Annual Report 2021, Table (12)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,purchases by generation type,Steam units,792.1,GWh,"NEPCO Annual Report 2021, Table (12)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,purchases by generation type,Steam units,140.4,GWh,"NEPCO Annual Report 2021, Table (12)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,purchases by generation type,Steam units,71.6,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by generation type,Steam units,323.3,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by generation type,Steam units,1232.5,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by generation type,Steam units,3036.2,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by generation type,Steam units,3697.1,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,purchases by generation type,Combined cycle,14868.4,GWh,"NEPCO Annual Report 2021, Table (12)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,purchases by generation type,Combined cycle,14811.9,GWh,"NEPCO Annual Report 2021, Table (12)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,purchases by generation type,Combined cycle,15313.3,GWh,"NEPCO Annual Report 2021, Table (12)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,purchases by generation type,Combined cycle,14585.4,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by generation type,Combined cycle,13924.8,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by generation type,Combined cycle,13672.5,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by generation type,Combined cycle,13322.4,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by generation type,Combined cycle,13498.2,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,purchases by generation type,Simple cycle (gas turbines),349.5,GWh,"NEPCO Annual Report 2021, Table (12)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,purchases by generation type,Simple cycle (gas turbines),315.6,GWh,"NEPCO Annual Report 2021, Table (12)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,purchases by generation type,Simple cycle (gas turbines),313.2,GWh,"NEPCO Annual Report 2021, Table (12)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,purchases by generation type,Simple cycle (gas turbines),413.0,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by generation type,Simple cycle (gas turbines),514.9,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by generation type,Simple cycle (gas turbines),498.5,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by generation type,Simple cycle (gas turbines),499.7,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by generation type,Simple cycle (gas turbines),583.9,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,purchases by generation type,Diesel engines,1026.3,GWh,"NEPCO Annual Report 2021, Table (12)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,purchases by generation type,Diesel engines,1234.2,GWh,"NEPCO Annual Report 2021, Table (12)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,purchases by generation type,Diesel engines,1026.6,GWh,"NEPCO Annual Report 2021, Table (12)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,purchases by generation type,Diesel engines,698.0,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by generation type,Diesel engines,681.6,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by generation type,Diesel engines,1107.5,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by generation type,Diesel engines,535.6,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by generation type,Diesel engines,582.3,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,purchases by generation type,Hydro units,38.0,GWh,"NEPCO Annual Report 2021, Table (12)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,purchases by generation type,Hydro units,22.7,GWh,"NEPCO Annual Report 2021, Table (12)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,purchases by generation type,Hydro units,18.4,GWh,"NEPCO Annual Report 2021, Table (12)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,purchases by generation type,Hydro units,18.3,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,purchases by generation type,Hydro units,18.7,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,purchases by generation type,Hydro units,19.1,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,purchases by generation type,Hydro units,22.4,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,purchases by generation type,Hydro units,20.7,GWh,"NEPCO Annual Report 2024, Table (12)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,system load,"Peak load, morning",3320.0,MW,"NEPCO Annual Report 2021, Table (9)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,system load,"Peak load, morning",3100.0,MW,"NEPCO Annual Report 2021, Table (9)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,system load,"Peak load, morning",3260.0,MW,"NEPCO Annual Report 2021, Table (9)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,system load,"Peak load, morning",3530.0,MW,"NEPCO Annual Report 2024, Table (9)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,system load,"Peak load, morning",3540.0,MW,"NEPCO Annual Report 2024, Table (9)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,system load,"Peak load, morning",3900.0,MW,"NEPCO Annual Report 2024, Table (9)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,system load,"Peak load, morning",4240.0,MW,"NEPCO Annual Report 2024, Table (9)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,system load,"Peak load, morning",3715.0,MW,"NEPCO Annual Report 2024, Table (9)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,system load,"Peak load, evening",3220.0,MW,"NEPCO Annual Report 2021, Table (9)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,system load,"Peak load, evening",3205.0,MW,"NEPCO Annual Report 2021, Table (9)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,system load,"Peak load, evening",3380.0,MW,"NEPCO Annual Report 2021, Table (9)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,system load,"Peak load, evening",3630.0,MW,"NEPCO Annual Report 2024, Table (9)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,system load,"Peak load, evening",3770.0,MW,"NEPCO Annual Report 2024, Table (9)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,system load,"Peak load, evening",4010.0,MW,"NEPCO Annual Report 2024, Table (9)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,system load,"Peak load, evening",4220.0,MW,"NEPCO Annual Report 2024, Table (9)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,system load,"Peak load, evening",4100.0,MW,"NEPCO Annual Report 2024, Table (9)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,system load,Minimum load,1350.0,MW,"NEPCO Annual Report 2021, Table (9)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,system load,Minimum load,1290.0,MW,"NEPCO Annual Report 2021, Table (9)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,system load,Minimum load,1195.0,MW,"NEPCO Annual Report 2021, Table (9)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,system load,Minimum load,1040.0,MW,"NEPCO Annual Report 2024, Table (9)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,system load,Minimum load,1090.0,MW,"NEPCO Annual Report 2024, Table (9)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,system load,Minimum load,1115.0,MW,"NEPCO Annual Report 2024, Table (9)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,system load,Minimum load,1130.0,MW,"NEPCO Annual Report 2024, Table (9)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,system load,Minimum load,1130.0,MW,"NEPCO Annual Report 2024, Table (9)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,available capacity (transmission network),Steam,605.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,available capacity (transmission network),Steam,605.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,available capacity (transmission network),Steam,605.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,available capacity (transmission network),Steam,360.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,available capacity (transmission network),Steam,360.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,available capacity (transmission network),Steam,595.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,available capacity (transmission network),Steam,830.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,available capacity (transmission network),Steam,830.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,available capacity (transmission network),Gas turbines (natural gas),228.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,available capacity (transmission network),Gas turbines (natural gas),83.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,available capacity (transmission network),Gas turbines (natural gas),83.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,available capacity (transmission network),Gas turbines (natural gas),83.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,available capacity (transmission network),Gas turbines (natural gas),60.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,available capacity (transmission network),Gas turbines (natural gas),60.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,available capacity (transmission network),Gas turbines (natural gas),60.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,available capacity (transmission network),Gas turbines (natural gas),60.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,available capacity (transmission network),Combined cycle,2044.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,available capacity (transmission network),Combined cycle,2740.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,available capacity (transmission network),Combined cycle,2740.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,available capacity (transmission network),Combined cycle,2739.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,available capacity (transmission network),Combined cycle,2739.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,available capacity (transmission network),Combined cycle,2739.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,available capacity (transmission network),Combined cycle,2739.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,available capacity (transmission network),Combined cycle,2739.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,available capacity (transmission network),"Diesel (HFO, diesel, NG)",814.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,available capacity (transmission network),"Diesel (HFO, diesel, NG)",814.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,available capacity (transmission network),"Diesel (HFO, diesel, NG)",814.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,available capacity (transmission network),"Diesel (HFO, diesel, NG)",814.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,available capacity (transmission network),"Diesel (HFO, diesel, NG)",814.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,available capacity (transmission network),"Diesel (HFO, diesel, NG)",814.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,available capacity (transmission network),"Diesel (HFO, diesel, NG)",814.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,available capacity (transmission network),"Diesel (HFO, diesel, NG)",814.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,available capacity (transmission network),Hydro,6.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,available capacity (transmission network),Hydro,6.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,available capacity (transmission network),Hydro,6.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,available capacity (transmission network),Hydro,6.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,available capacity (transmission network),Hydro,3.6,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,available capacity (transmission network),Hydro,3.6,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,available capacity (transmission network),Hydro,3.6,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,available capacity (transmission network),Hydro,3.6,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,available capacity (transmission network),Wind,198.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,available capacity (transmission network),Wind,280.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,available capacity (transmission network),Wind,369.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,available capacity (transmission network),Wind,518.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,available capacity (transmission network),Wind,622.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,available capacity (transmission network),Wind,621.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,available capacity (transmission network),Wind,621.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,available capacity (transmission network),Wind,621.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,available capacity (transmission network),Solar,204.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,available capacity (transmission network),Solar,449.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,available capacity (transmission network),Solar,637.0,MW,"NEPCO Annual Report 2021, Table (4)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,available capacity (transmission network),Solar,887.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,available capacity (transmission network),Solar,938.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,available capacity (transmission network),Solar,958.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,available capacity (transmission network),Solar,992.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,available capacity (transmission network),Solar,992.0,MW,"NEPCO Annual Report 2024, Table (4)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,transmission network length,400 kV lines,924.0,km-circuit,"NEPCO Annual Report 2021, Table (6)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,transmission network length,400 kV lines,1164.0,km-circuit,"NEPCO Annual Report 2021, Table (6)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,transmission network length,400 kV lines,1376.0,km-circuit,"NEPCO Annual Report 2021, Table (6)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,transmission network length,400 kV lines,1540.0,km-circuit,"NEPCO Annual Report 2024, Table (6)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,transmission network length,400 kV lines,1906.0,km-circuit,"NEPCO Annual Report 2024, Table (6)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,transmission network length,400 kV lines,1906.0,km-circuit,"NEPCO Annual Report 2024, Table (6)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,transmission network length,400 kV lines,1906.0,km-circuit,"NEPCO Annual Report 2024, Table (6)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,transmission network length,400 kV lines,1916.0,km-circuit,"NEPCO Annual Report 2024, Table (6)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,transmission network length,132 kV overhead lines,3555.0,km-circuit,"NEPCO Annual Report 2021, Table (6)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,transmission network length,132 kV overhead lines,3564.0,km-circuit,"NEPCO Annual Report 2021, Table (6)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,transmission network length,132 kV overhead lines,3752.0,km-circuit,"NEPCO Annual Report 2021, Table (6)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,transmission network length,132 kV overhead lines,3828.0,km-circuit,"NEPCO Annual Report 2024, Table (6)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,transmission network length,132 kV overhead lines,3889.0,km-circuit,"NEPCO Annual Report 2024, Table (6)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,transmission network length,132 kV overhead lines,3894.0,km-circuit,"NEPCO Annual Report 2024, Table (6)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,transmission network length,132 kV overhead lines,3894.0,km-circuit,"NEPCO Annual Report 2024, Table (6)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,transmission network length,132 kV overhead lines,3894.0,km-circuit,"NEPCO Annual Report 2024, Table (6)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2017,transmission network length,132 kV underground cables,62.0,km-circuit,"NEPCO Annual Report 2021, Table (6)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2018,transmission network length,132 kV underground cables,62.0,km-circuit,"NEPCO Annual Report 2021, Table (6)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2019,transmission network length,132 kV underground cables,62.0,km-circuit,"NEPCO Annual Report 2021, Table (6)",https://www.nepco.com.jo/store/DOCS/web/2021_EN.pdf
+2020,transmission network length,132 kV underground cables,62.0,km-circuit,"NEPCO Annual Report 2024, Table (6)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,transmission network length,132 kV underground cables,62.0,km-circuit,"NEPCO Annual Report 2024, Table (6)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,transmission network length,132 kV underground cables,62.0,km-circuit,"NEPCO Annual Report 2024, Table (6)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,transmission network length,132 kV underground cables,62.0,km-circuit,"NEPCO Annual Report 2024, Table (6)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,transmission network length,132 kV underground cables,62.0,km-circuit,"NEPCO Annual Report 2024, Table (6)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2020,exports,"Exports, Palestine (Jericho)",184.0,GWh,"NEPCO Annual Report 2024, Table (14)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,exports,"Exports, Palestine (Jericho)",167.0,GWh,"NEPCO Annual Report 2024, Table (14)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,exports,"Exports, Palestine (Jericho)",184.9,GWh,"NEPCO Annual Report 2024, Table (14)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,exports,"Exports, Palestine (Jericho)",194.0,GWh,"NEPCO Annual Report 2024, Table (14)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,exports,"Exports, Palestine (Jericho)",90.5,GWh,"NEPCO Annual Report 2024, Table (14)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2020,exports,"Exports, Iraq border (Trabeel)",6.0,GWh,"NEPCO Annual Report 2024, Table (14)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,exports,"Exports, Iraq border (Trabeel)",6.0,GWh,"NEPCO Annual Report 2024, Table (14)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,exports,"Exports, Iraq border (Trabeel)",6.6,GWh,"NEPCO Annual Report 2024, Table (14)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,exports,"Exports, Iraq border (Trabeel)",6.4,GWh,"NEPCO Annual Report 2024, Table (14)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,exports,"Exports, Iraq border (Trabeel)",7.2,GWh,"NEPCO Annual Report 2024, Table (14)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,exports,"Exports, Iraq (GECT, Risha-Rutba)",168.1,GWh,"NEPCO Annual Report 2024, Table (14)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2020,exports,"Exports, total",190.0,GWh,"NEPCO Annual Report 2024, Table (14)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2021,exports,"Exports, total",173.0,GWh,"NEPCO Annual Report 2024, Table (14)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2022,exports,"Exports, total",191.5,GWh,"NEPCO Annual Report 2024, Table (14)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2023,exports,"Exports, total",200.4,GWh,"NEPCO Annual Report 2024, Table (14)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf
+2024,exports,"Exports, total",265.8,GWh,"NEPCO Annual Report 2024, Table (14)",https://nepco.com.jo/store/DOCS/web/2024_EN.pdf

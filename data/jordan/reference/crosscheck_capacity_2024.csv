@@ -1,0 +1,8 @@
+type,nepco_2024_MW,model_2024_MW,comment,diff_pct,source
+Steam (Aqaba 3x130 + Attarat 2x235),830.0,860.0,Close; Aqaba PPA ends 2025,3.6,"NEPCO Annual Report 2024, Table (4) available capacity; model = data/jordan/powerplants.csv operating in 2024"
+Combined cycle,2739.0,2499.0,"Model 240 MW low: GEM Samra 1,241 MW; NEPCO likely counts Samra/other CC blocks higher. Fix in v0.2 step 3",-8.8,"NEPCO Annual Report 2024, Table (4) available capacity; model = data/jordan/powerplants.csv operating in 2024"
+Diesel engines (IPP3 + IPP4),814.0,813.8,Match,-0.0,"NEPCO Annual Report 2024, Table (4) available capacity; model = data/jordan/powerplants.csv operating in 2024"
+Gas turbines (simple cycle),60.0,0.0,Missing 60 MW GT (likely CEGCO/Samra GT). Add in step 3,-100.0,"NEPCO Annual Report 2024, Table (4) available capacity; model = data/jordan/powerplants.csv operating in 2024"
+Hydro,3.6,0.0,Missing King Talal (+ Aqaba hydro); add in step 3,-100.0,"NEPCO Annual Report 2024, Table (4) available capacity; model = data/jordan/powerplants.csv operating in 2024"
+Wind,621.0,621.0,Match,0.0,"NEPCO Annual Report 2024, Table (4) available capacity; model = data/jordan/powerplants.csv operating in 2024"
+"Solar, transmission-connected",992.0,853.0,Model 139 MW low on transmission; part sits in model 'distribution' (550 MW). Reconcile in step 3,-14.0,"NEPCO Annual Report 2024, Table (4) available capacity; model = data/jordan/powerplants.csv operating in 2024"

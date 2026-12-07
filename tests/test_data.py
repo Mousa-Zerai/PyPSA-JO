@@ -71,3 +71,12 @@ def test_nepco_reference_has_the_validation_rows():
     r24 = r[r.year == 2024]
     for group in ["CCGT", "OCGT", "lignite", "onwind", "solar", "import", "export", "peak"]:
         assert group in set(r24.model_group), f"no 2024 row for {group}"
+
+
+def test_nepco_multiyear_plants_add_up_to_total():
+    r = pd.read_csv(DATA / "reference" / "nepco_multiyear_2017_2024.csv")
+    p = r[r.group == "purchases by plant"]
+    for year, g in p.groupby("year"):
+        total = g.loc[g.item == "Total energy purchased", "value"].iloc[0]
+        parts = g.loc[g.item != "Total energy purchased", "value"].sum()
+        assert abs(parts - total) < 1.0, year
