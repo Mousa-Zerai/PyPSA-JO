@@ -144,6 +144,22 @@ lines:
   # 10-cluster run. Future scenarios (config/scenarios/) set 0.7 again.
   s_max_pu: 1.0
 
+  # v0.2 step 2 (scripts/check_grid.py, docs/grid-check.md): conductor types
+  # from JICA (2017) Table 6.1-3, NEPCO standard conductors.
+  # PyPSA-Earth's 'default' mapping is kept for other countries.
+  use_country_specific_types: true
+  ac_types:
+    JO:
+      # ASSUMPTION: NEPCO's 132 kV standard is ACSR Zebra 480 mm2. The closest
+      # PyPSA type is 490-AL1/64-ST1A (960 A, 219 MVA per circuit). PyPSA-Earth's
+      # default 243-AL1/39-ST1A (645 A, 147 MVA) understates 132 kV ratings by a
+      # third. 960 A is a nominal rating; hot-summer derating is not modelled here.
+      132.: "490-AL1/64-ST1A 110.0"
+      # 400 kV standard is ACSR/ACS 560 mm2 in 2- or 3-bundles (roughly 1.9 to
+      # 2.9 kA). PyPSA has no such type; the default 240/40 4-bundle (2.58 kA,
+      # 1,787 MVA per circuit) lies inside that range, so it is kept.
+      400.: "Al/St 240/40 4-bundle 380.0"
+
 # --------------------------------------------- renewables (calibrated, 2024)
 # Site check (scripts/calibrate_renewables.py, docs/phase2/renewables_2024.md)
 # against NEPCO 2024: wind CF 32.9%, transmission solar CF 26.2%.

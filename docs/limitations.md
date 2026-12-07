@@ -12,7 +12,9 @@ in the code and YAML files they are marked `ASSUMPTION`.
 | One weather year (2024) | Dry/calm or very sunny years not tested | Run more ERA5 years |
 | 3-hourly time steps | Short peaks and ramps smoothed; model peak 9.5% below NEPCO's hourly peak | Hourly runs (slower) |
 | No reserves or unit commitment | Peaking plants (IPP3, IPP4, Aqaba) almost never run in the model (-93% against NEPCO) | Add reserve constraints |
-| Transmission grid from OpenStreetMap | Some 132 kV lines missing or approximate (total km within 4% of NEPCO) | NEPCO line data, OSM mapping |
+| Transmission grid from OpenStreetMap | Some 132 kV lines missing or approximate (km-circuit 3% below NEPCO at 132 kV, 5% below at 400 kV; see [Grid check](grid-check.md)) | NEPCO line data, OSM mapping |
+| 132 kV operated radially by NEPCO (JICA 2017) | The model treats the 132 kV grid as meshed, so it can move more power between zones than NEPCO's real open-point operation allows | NEPCO normal open points |
+| Line ratings from standard conductor types | 132 kV uses a 960 A nominal rating (ACSR Zebra class); summer derating in Jordan's heat is not modelled | NEPCO seasonal line ratings |
 | 15 zones | Congestion inside a zone is not seen | More zones in `data/jordan/zones.csv` |
 | Demand shape from DemandCast | Not NEPCO's measured load shape | NEPCO hourly load |
 | Distribution-level solar not in the network | Only enters the renewables target (about 2.65 TWh, derived) | Model it as negative load per zone |

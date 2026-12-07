@@ -29,6 +29,7 @@ nav:
       - Setup notes and fixes: setup-notes.md
   - Model:
       - Validation (2024): validation.md
+      - Grid check: grid-check.md
       - Scenarios: scenarios.md
       - Data sources: data-sources.md
       - Known limitations: limitations.md
