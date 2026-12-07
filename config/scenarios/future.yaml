@@ -95,7 +95,7 @@ operations:
   # Spinning reserve per MW of grid solar + wind: JICA (2017) Table 5.5-2,
   # 245 MW for 1,694 MW of renewables in 2024 = 0.145. 0 turns it off.
   reserve_per_MW_vre: 0.145
-  in_scenarios: false
+  in_scenarios: true
 
 # ------------------------------------------- Aqaba-Amman water conveyance
 # Data: data/jordan/future_demand_and_targets.csv (category "water").
