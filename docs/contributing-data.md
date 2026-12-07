@@ -14,7 +14,7 @@ In order of how much it would change the results:
 | 1 | How fast solar and wind can really be built (MW/yr), grid-connection plans | `config/scenarios/future.yaml` → `max_new_re_MW_per_year` | ASSUMPTION 400 MW/yr |
 | 2 | NEPCO's stability limits (largest instantaneous solar + wind share, inertia studies) | `future.yaml` → `max_instant_vre_share` | ASSUMPTION 65/75/85% |
 | 3 | Contract terms: Attarat minimum offtake, PPA end dates of Samra, Zarqa, IPP1-4 | `future.yaml` → `lignite_p_min_pu`; `data/jordan/powerplants.csv` → `DateOut` | ASSUMPTION 85%, 35-year lives |
-| 4 | Distribution-level and rooftop solar output (GWh/yr) | `future.yaml` → `distribution_solar_GWh_2024` | derived, about 2,650 GWh |
+| 4 | Distribution-level and rooftop solar: output (GWh/yr), growth plans, hourly shape | `future.yaml` → `distribution_solar` | 1,320.8 MW (NEPCO); output derived, about 2,650 GWh |
 | 5 | Neighbour prices or agreed trade volumes | `config/scenarios/regional_integration.yaml` | placeholders |
 | 6 | Aqaba hydrogen projects: sizes, sites, dates, grid connection | `config/scenarios/green_hydrogen.yaml` | strategy targets |
 | 7 | Jordan costs: solar, wind, battery tender prices; cost of capital | cost overrides (planned) | European technology data, 7.1% |

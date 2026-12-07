@@ -148,6 +148,8 @@ high-voltage grid. MEMR reports 26.9% renewables in 2024 out of more than
 (NEPCO), so ASSUMPTION, derived: about 2,650 GWh of distribution-level
 renewables (1,320.8 MW of customer-owned systems), growing with demand. The
 script turns the JESS target into the share grid solar and wind must reach.
+Since v0.2 this distribution solar is in the network as a fixed hourly output
+(see *Distribution solar* below), and the target counts its actual output.
 If the target cannot be met (e.g. because of the build cap), the shortfall
 costs 1,000 EUR/MWh and is reported instead of the solve failing.
 (Correction, Dec 2026: Phase 3 runs used 3,280 GWh, derived with NEPCO's
@@ -175,8 +177,10 @@ running: the reason new renewable approvals were frozen in 2019.
 | High renewables (grid-forming batteries assumed) | 75% | 90% | no limit |
 
 ASSUMPTION: NEPCO's stability studies would give the real numbers.
-Limitation: distribution-level solar also lowers system strength but is not
-counted here.
+Since v0.2 the limit counts distribution solar too, against gross demand
+(`distribution_solar: in_stability_limit: true`), because it also lowers
+system strength. This is stricter than v0.1 at midday; `false` gives the v0.1
+rule (grid solar and wind against grid demand).
 
 **3. Build cap.** New grid solar + wind chosen by the model is limited to
 400 MW per year from 2025 in current policy (2.4 GW by 2030, 6.4 GW by 2040,
@@ -229,6 +233,37 @@ minimum offtake is not public.
   compared with current policy in the same year, divided by the hydrogen
   delivered. It includes the hub's solar, wind, electrolysers and tank, and
   for the grid variant the extra cost on the national grid.
+
+## Distribution solar (v0.2)
+
+Distribution-level and rooftop solar (1,320.8 MW in 2024) is modelled as a
+fixed hourly output at every bus, set in the `distribution_solar` section of
+`config/scenarios/future.yaml`. Demand is grossed up by the same energy, so
+the grid sees the midday dip NEPCO sees (`scripts/distribution_solar.py`).
+
+- **Capacity:** by default it grows with the demand path (ASSUMPTION, as in
+  v0.1). Give a year map in MW to test faster rooftop growth.
+- **Shape:** the average of the grid solar profiles, scaled to a 23%
+  capacity factor (2,650 GWh / 1,320.8 MW).
+- **Location:** spread over buses in proportion to demand (ASSUMPTION).
+
+## Demand paths (v0.2)
+
+`demand: path:` in `future.yaml` picks one of the growth paths. All are
+relative to 2024, and the sources are in
+`data/jordan/reference/demand_forecasts.csv`.
+
+| Path | Source | 2030 | 2040 | 2050 | Use |
+|---|---|---|---|---|---|
+| `reference` (default) | JESS 2025-2035 reference | x1.23 | x1.56 | x1.98 | central |
+| `nepco_ltlf` | NEPCO long-term load forecast, medium case (Momani & Alhmoud 2023, Table 4) | x1.15 | x1.39 | x1.63 | low |
+| `jica_2017` | JICA (2017) master plan, medium case | x1.27 | x1.88 | x2.79 | high |
+| `optimistic` | JESS optimistic (strong electrification) | x1.62 | x2.70 | x3.63 | very high |
+
+Two cautions on the forecasts:
+
+- Actual 2024 demand was 5% above NEPCO's forecast for 2024, and 11% below JICA's.
+- NEPCO expects the peak to grow faster than energy (7,642 MW in 2050). The model keeps the 2024 demand shape, so its peak grows only with energy (ASSUMPTION).
 
 ## Results (first full run, December 2026)
 

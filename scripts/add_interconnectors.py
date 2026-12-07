@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # PyPSA-JO: add Jordan's interconnectors to a prepared PyPSA-Earth network and solve.
 """
-Add interconnectors (data/jordan/interconnectors.csv) and solve.
+Add interconnectors (data/jordan/interconnectors.csv) and distribution solar, then solve.
 
     python scripts/add_interconnectors.py            # base year: fixed 2024 flows
 
@@ -21,6 +21,10 @@ ASSUMPTIONS
 * Flat flows: NEPCO publishes annual totals only, so we spread them evenly.
 * Iraq phase 1 started on 30 March 2024; its 175.3 GWh is spread over the
   whole year anyway (ASSUMPTION; small).
+* Distribution solar (v0.2 step 4): demand is grossed up and distribution /
+  rooftop solar added as fixed output, with the 2024 values in the
+  `distribution_solar` section of config/scenarios/future.yaml. See
+  scripts/distribution_solar.py. Turn off with --no-distribution-solar.
 * The solve uses PyPSA's own optimise with HiGHS. For this dispatch-only base
   year (nothing extendable, no CO2 cap) that matches PyPSA-Earth's solve_network.
 """
@@ -32,6 +36,9 @@ import numpy as np
 import pandas as pd
 import pypsa
 
+import yaml
+
+import distribution_solar as dsol
 from _jo import network_name
 
 
@@ -41,6 +48,8 @@ def parse_args():
     p.add_argument("--run", default="JO")
     p.add_argument("--network", default=None, help="default: from config/config.jordan.yaml")
     p.add_argument("--year", type=int, default=2024)
+    p.add_argument("--no-distribution-solar", action="store_true",
+                   help="v0.1 behaviour: no gross-up, no distribution solar")
     return p.parse_args()
 
 
@@ -49,6 +58,14 @@ def main():
     pe = Path(a.pypsa_earth).expanduser()
     a.network = a.network or network_name()
     n = pypsa.Network(pe / "networks" / a.run / f"{a.network}.nc")
+
+    ds = yaml.safe_load(Path("config/scenarios/future.yaml").read_text()).get("distribution_solar", {})
+    if ds.get("enabled") and not a.no_distribution_solar:
+        r = dsol.add_distribution_solar(n, n.loads.index.tolist(), ds["capacity_MW_2024"],
+                                        ds["energy_GWh_2024"],
+                                        hours_per_year=float(n.snapshot_weightings.generators.sum()))
+        print(f"Distribution solar: {r['capacity_MW']:,.1f} MW, {r['energy_GWh']:,.0f} GWh fixed "
+              f"output (CF {r['capacity_factor']:.1%}); demand grossed up x{r['gross_up_factor']:.3f}")
 
     ic = pd.read_csv("data/jordan/interconnectors.csv")
     col = f"flow_{a.year}_GWh"

@@ -42,6 +42,7 @@ import xarray as xr
 import yaml
 
 from _jo import network_name
+import distribution_solar as dsol
 
 SCEN_DIR = Path("config/scenarios")
 DATA = Path("data/jordan")
@@ -211,6 +212,25 @@ def scale_demand(m):
     peak = n.loads_t.p_set[m.domestic_loads].sum(axis=1).max()
     m.note(f"Demand: {c['path']} path, x{factor:.3f} of 2024 -> {twh:.1f} TWh, "
            f"peak {peak:,.0f} MW (3-h average)")
+
+
+def add_distribution_solar(m):
+    """Gross demand + fixed distribution/rooftop solar (v0.2 step 4).
+
+    Runs after scale_demand: the loads already include demand growth, so the
+    2024 distribution-solar energy is grossed up by the same growth index.
+    """
+    c = m.cfg.get("distribution_solar", {})
+    if not c.get("enabled"):
+        return
+    idx = at_year(m.cfg["demand"]["growth_index"][m.cfg["demand"]["path"]], m.year)
+    cap24, e24 = c["capacity_MW_2024"], c["energy_GWh_2024"]
+    cap = cap24 * idx if c.get("capacity_MW", "demand") == "demand" else at_year(c["capacity_MW"], m.year)
+    r = dsol.add_distribution_solar(m.n, m.domestic_loads, capacity_mw=cap,
+                                    energy_gwh=e24 * cap / cap24, gross_up_gwh=e24 * idx,
+                                    hours_per_year=HOURS_PER_YEAR)
+    m.note(f"Distribution solar: {cap:,.0f} MW, {r['energy_GWh']:,.0f} GWh/yr fixed output; "
+           f"demand grossed up x{r['gross_up_factor']:.3f}")
 
 
 def add_water_conveyance(m):
@@ -468,17 +488,21 @@ def policy_constraints(m):
     re_gens = g.index[g.carrier.isin(RE_CARRIERS) & g.bus.isin(m.grid_buses)].tolist()
     new_re = g.index[g.carrier.isin(RE_CARRIERS) & g.bus.isin(m.grid_buses)
                      & g.p_nom_extendable].tolist()
-    demand_t = n.loads_t.p_set[m.domestic_loads].sum(axis=1)
+    gross_t = n.loads_t.p_set[m.domestic_loads].sum(axis=1)
+    roof_t = dsol.output(n)                    # fixed distribution solar, MW
+    demand_t = gross_t - roof_t                # what the grid supplies
     demand_mwh = float((demand_t * w).sum())
-
-    info = {}
-    share = at_year(pol.get("re_share_min"), year)
-    dist_mwh = 0.0
-    if share:
-        info["share"] = share
+    dist_mwh = float((roof_t * w).sum())
+    ds_cfg = m.cfg.get("distribution_solar", {})
+    snsp_gross = bool(ds_cfg.get("enabled") and ds_cfg.get("in_stability_limit", True))
+    if not ds_cfg.get("enabled") and ds_cfg.get("energy_GWh_2024"):
+        # v0.1 method: distribution solar only as energy in the renewables share.
         growth = at_year(m.cfg["demand"]["growth_index"][m.cfg["demand"]["path"]], year)
-        dist_mwh = pol.get("distribution_solar_GWh_2024", 0) * 1e3 * growth \
-            * w.sum() / HOURS_PER_YEAR
+        dist_mwh = ds_cfg["energy_GWh_2024"] * 1e3 * growth * w.sum() / HOURS_PER_YEAR
+
+    info = {"dist_mwh": dist_mwh, "snsp_gross": snsp_gross}
+    share = at_year(pol.get("re_share_min"), year)
+    if share:
         info["share"] = share
         info["dist_mwh"] = dist_mwh
         grid_needed = share * (demand_mwh + dist_mwh) - dist_mwh
@@ -525,8 +549,14 @@ def policy_constraints(m):
             # In GWh (divided by 1,000) so the numbers stay well scaled.
             model.add_constraints(lhs / 1e3 + short >= rhs / 1e3, name="re_share_min")
         if snsp:
-            limit = xr.DataArray(snsp * demand_t.loc[snapshots].values,
-                                 coords={"snapshot": snapshots}, dims="snapshot")
+            if snsp_gross:
+                # All solar + wind, incl. fixed distribution solar, at most
+                # snsp x gross demand. Clipped at 0: where distribution solar
+                # alone exceeds the limit, grid solar + wind must be 0.
+                rhs = (snsp * gross_t - roof_t).loc[snapshots].clip(lower=0)
+            else:
+                rhs = snsp * demand_t.loc[snapshots]
+            limit = xr.DataArray(rhs.values, coords={"snapshot": snapshots}, dims="snapshot")
             lhs = re_p
             if su_charge:
                 ps = model["StorageUnit-p_store"]
@@ -580,7 +610,9 @@ def summarise(m, info):
     df = pd.DataFrame(rows)
 
     re_e = df[(df.kind == "generator") & df.carrier.isin(RE_CARRIERS) & (df["where"] == "grid")].energy_GWh.sum()
-    dom = float((n.loads_t.p_set[m.domestic_loads].sum(axis=1) * w).sum()) / 1e3
+    roof_t = dsol.output(n)
+    gross_t = n.loads_t.p_set[m.domestic_loads].sum(axis=1)
+    dom = float(((gross_t - roof_t) * w).sum()) / 1e3   # grid demand
     shed = df[df.carrier == "load shedding"].energy_GWh.sum()
     co2 = 0.0
     if "co2_emissions" in n.carriers:
@@ -595,11 +627,14 @@ def summarise(m, info):
         return (avail - n.generators_t.p[idx]).clip(lower=0).mul(w, axis=0).sum().sum() / 1e3
 
     curtail = curtailment(re_grid)
-    demand_t = n.loads_t.p_set[m.domestic_loads].sum(axis=1)
     # Same basis as the stability limit: demand + storage charging + grid power for H2.
     charging = n.storage_units_t.p_store.sum(axis=1) if not n.storage_units.empty else 0
     h2_grid_t = n.links_t.p0[m.grid_to_h2_links].sum(axis=1) if m.grid_to_h2_links else 0
-    inst = ((n.generators_t.p[re_grid].sum(axis=1) - h2_grid_t) / (demand_t + charging)).max()
+    re_t = n.generators_t.p[re_grid].sum(axis=1) - h2_grid_t
+    if info.get("snsp_gross"):
+        inst = ((re_t + roof_t) / (gross_t + charging)).max()
+    else:
+        inst = (re_t / (gross_t - roof_t + charging)).max()
     # Gross power the hub bought from the grid; its net exchange is <= 0.
     h2_grid = float((np.clip(h2_grid_t, 0, None) * w).sum()) / 1e3 if m.grid_to_h2_links else 0.0
     h2_net = float((h2_grid_t * w).sum()) / 1e3 if m.grid_to_h2_links else 0.0
@@ -637,6 +672,7 @@ def summarise(m, info):
         "net trade income (million EUR/yr)": trade_income,
         "system cost excluding trade (million EUR/yr)": cost + trade_income,
         "grid demand (GWh)": dom,
+        "distribution solar (GWh)": dist,
         # Hub exchange is net zero or net export; its surplus sold to the grid is
         # not counted as grid renewables (conservative).
         "renewables share, JESS basis (%)": 100 * (re_e + dist) / (dom + dist),
@@ -645,6 +681,7 @@ def summarise(m, info):
         else m.shortfall_override,
         "renewables share of grid demand (%)": 100 * re_e / dom,
         "highest solar+wind share in a time step (%)": 100 * inst,
+        # basis of the line above: gross demand incl. distribution solar (v0.2) or grid only (v0.1)
         "stability limit (%)": 100 * info.get("snsp", 0),
         "new grid solar + wind (MW)": new_re,
         "build cap (MW)": info.get("build_cap", 0),
@@ -666,6 +703,7 @@ def build_model(n, cfg, year, costs):
     m = Model(n, cfg, year, costs)
     set_lines(m)
     scale_demand(m)
+    add_distribution_solar(m)
     add_water_conveyance(m)
     update_fleet(m)
     add_extendable_generators(m)

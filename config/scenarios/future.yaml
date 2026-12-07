@@ -24,7 +24,9 @@ years: [2030, 2040, 2050]
 
 # ------------------------------------------------------------------ demand
 demand:
-  # Which growth path from `growth_index` to use.
+  # Which growth path from `growth_index` to use: reference (JESS, default),
+  # optimistic (JESS), nepco_ltlf (low), jica_2017 (high).
+  # data/jordan/reference/demand_forecasts.csv holds the source numbers.
   path: reference
   # Demand relative to 2024 (1.0 = the 22.5 TWh base year). The profile shape
   # stays the 2024 DemandCast shape (ASSUMPTION: peak grows with energy).
@@ -38,6 +40,43 @@ demand:
     # 4,574 ktoe in 2030 / 2035 (Section 6.1). It excludes hydrogen for export.
     # ASSUMPTION: after 2035 growth slows to 3%/yr.
     optimistic: {2024: 1.0, 2030: 1.621, 2035: 2.330, 2040: 2.701, 2050: 3.630}
+    # NEPCO long-term load forecast, medium case (Momani & Alhmoud 2023,
+    # Open Engineering, Table 4): 24,760 / 27,389 / 30,018 / 35,276 GWh in
+    # 2030 / 2035 / 2040 / 2050 (straight-line growth of about 526 GWh/yr).
+    # Index = forecast / its own 2024 value (21,606 GWh, between 2023 and 2025).
+    # ASSUMPTION: its growth is applied to actual 2024 demand, which was already
+    # 5% above the forecast. Use as the LOW path. NEPCO's peak grows faster
+    # (7,642 MW in 2050); the model keeps the 2024 shape, so peak grows with energy.
+    nepco_ltlf: {2024: 1.0, 2030: 1.146, 2035: 1.268, 2040: 1.389, 2050: 1.633}
+    # JICA (2017) master plan, medium case: 25,588 (2024) / 32,524 (2030) /
+    # 39,603 (2035) / 48,170 (2040) GWh. Index on its own 2024 value. It
+    # overshot actual 2024 by 12.6%; use as the HIGH path. ASSUMPTION: after
+    # 2040 growth continues at its 2035-2040 rate (4.0%/yr).
+    jica_2017: {2024: 1.0, 2030: 1.271, 2035: 1.548, 2040: 1.883, 2050: 2.785}
+
+# ------------------------------------------------- distribution solar
+# Distribution-level and rooftop solar (v0.2 step 4; scripts/distribution_solar.py).
+# Demand in the network is GROSS (what customers use), and this solar is a
+# fixed hourly output at each bus, so the grid sees the midday dip NEPCO sees.
+# The base year (scripts/add_interconnectors.py) uses the 2024 values here too.
+distribution_solar:
+  enabled: true
+  # NEPCO Annual Report 2024: 1,320.8 MW of distribution-connected renewables
+  # (data/jordan/reference/nepco_2024_energy.csv).
+  capacity_MW_2024: 1320.8
+  # ASSUMPTION, derived (Phase 4 check): MEMR says renewables were 26.9% of
+  # total output of "over 25,000 GWh" in 2024 (Jordan Times, Sep 2025), i.e.
+  # about 6,725 GWh. Grid solar + wind (NEPCO) were 4,075 GWh, which leaves
+  # about 2,650 GWh for customer-owned systems and small biogas/hydro
+  # (capacity factor about 23%). Phase 3 used 3,280 GWh; corrected Dec 2026.
+  energy_GWh_2024: 2650
+  # Capacity in future years: "demand" = grows with the demand path
+  # (ASSUMPTION, as in v0.1), or a year map in MW, e.g. {2030: 2500, 2050: 5000}.
+  capacity_MW: demand
+  # Count it in the stability limit (max_instant_vre_share). It is
+  # non-synchronous, so it lowers system strength like grid solar does. true
+  # is the physically right choice; false reproduces v0.1 (grid solar + wind only).
+  in_stability_limit: true
 
 # ------------------------------------------- Aqaba-Amman water conveyance
 # Data: data/jordan/future_demand_and_targets.csv (category "water").
@@ -127,21 +166,14 @@ interconnectors:
 # ---------------------------------------------------------- policy targets
 policy:
   # Minimum renewables share, ON JESS'S BASIS: JESS counts all generation,
-  # including distribution-level and rooftop solar, which our model does not
-  # see (its demand is the high-voltage grid's). JESS: >30% by 2030, 40% by
+  # including distribution-level and rooftop solar (the distribution_solar
+  # section above; v0.1 used a fixed GWh value instead). JESS: >30% by 2030, 40% by
   # 2035. ASSUMPTION: no published target after 2035, so 40% stays as a floor;
   # the model may go higher where that is cheaper.
   re_share_min: {2030: 0.30, 2035: 0.40, 2050: 0.40}
-  # Distribution-level renewables in 2024, GWh. ASSUMPTION, derived (Phase 4
-  # check): MEMR says renewables were 26.9% of total output of "over 25,000
-  # GWh" in 2024 (Jordan Times, Sep 2025), i.e. about 6,725 GWh. Grid solar +
-  # wind (NEPCO) were 4,075 GWh, which leaves about 2,650 GWh for customer-owned
-  # systems (1,320.8 MW) and small biogas/hydro. Grows with demand (ASSUMPTION).
-  # (Phase 3 used 3,280 GWh, derived with NEPCO's 22,723 GWh purchases as the
-  # total; corrected Dec 2026.)
-  distribution_solar_GWh_2024: 2650
-  # Stability limit: grid solar + wind may supply at most this share of demand
-  # (plus storage charging) at any time step, like Ireland's SNSP limit (75%
+  # Stability limit: solar + wind (grid, and distribution solar if
+  # distribution_solar: in_stability_limit) may supply at most this share of
+  # demand (gross, plus storage charging) at any time step, like Ireland's SNSP limit (75%
   # today). ASSUMPTION: NEPCO's real limits come from its stability studies.
   # null = no limit.
   max_instant_vre_share: {2030: 0.65, 2040: 0.75, 2050: 0.85}

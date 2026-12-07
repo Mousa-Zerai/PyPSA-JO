@@ -108,3 +108,22 @@ def test_regional_trade_is_reported():
     _, _, df, totals, _ = solve("regional_integration", 2040)
     assert (df.kind == "trade").any()
     assert "net trade income (million EUR/yr)" in totals
+
+
+def test_distribution_solar_keeps_grid_energy_and_is_fixed():
+    """v0.2 step 4: gross demand + fixed distribution solar; grid energy unchanged."""
+    n, m, df, totals, info = solve("current_policy", 2030)
+    cfg = rs.load_scenario("current_policy")
+    cfg["distribution_solar"]["enabled"] = False
+    n0 = tiny_network()
+    m0, extra0, info0 = rs.build_model(n0, cfg, 2030, COSTS)
+    grid0 = float((n0.loads_t.p_set[m0.domestic_loads].sum(axis=1)
+                   * n0.snapshot_weightings.generators).sum()) / 1e3
+    assert abs(totals["grid demand (GWh)"] - grid0) < 1e-6 * grid0
+    roof = n.generators.index[n.generators.carrier == "solar rooftop"]
+    assert len(roof) > 0
+    fixed = n.generators_t.p_max_pu[roof].mul(n.generators.loc[roof, "p_nom"])
+    assert (n.generators_t.p[roof] - fixed).abs().max().max() < 1e-3
+    assert totals["distribution solar (GWh)"] > 0
+    # The renewables share counts it, as before (same energy as the v0.1 method).
+    assert abs(info["dist_mwh"] - info0["dist_mwh"]) < 1e-3 * info0["dist_mwh"]

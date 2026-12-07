@@ -136,3 +136,15 @@ Gathered without collaborators. Every row in the reference CSVs gives its source
 - **132 kV is run radially** (JICA 2017) to limit short-circuit levels. A meshed 132 kV model overstates transfer capacity.
 - **Reliability is getting worse:** outage minutes per customer rose from 26 (2017) to 209 (2022).
 - **Not verified yet:** the NEPCO 2021 forecast (28.2 TWh in 2030, 38.3 TWh in 2040) is quoted from Salah et al. (2023); the original NEPCO document is still to be found.
+
+## v0.2 step 4: demand
+
+- **Demand paths:** NEPCO's long-term load forecast (medium case, Momani & Alhmoud 2023, Table 4, CC BY) and JICA (2017) are added as `nepco_ltlf` (low) and `jica_2017` (high) next to the JESS paths. The source numbers are in `data/jordan/reference/demand_forecasts.csv`. **ASSUMPTION:** each forecast's growth relative to its own 2024 value is applied to actual 2024 demand.
+- **Distribution solar as an hourly profile** (`scripts/distribution_solar.py`). NEPCO's demand is net of 1,320.8 MW of distribution-level solar, but PyPSA-Earth's demand profile has a gross shape: it has no rooftop dip. In v0.1 this put the model's 2024 peak at noon in July, while NEPCO's peak was a winter evening. Now demand is grossed up by 2,650 GWh, and distribution solar is a fixed output at every bus.
+
+  **ASSUMPTIONS:**
+  - PyPSA-Earth's profile is a gross shape.
+  - Distribution solar is spread in proportion to demand.
+  - Its shape is the national average of the grid solar profiles, scaled to a 23% capacity factor.
+
+  NEPCO's hourly load, and distribution-company data on rooftop output, would replace these assumptions.

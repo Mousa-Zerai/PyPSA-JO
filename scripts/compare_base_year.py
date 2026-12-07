@@ -32,6 +32,8 @@ from pathlib import Path
 import pandas as pd
 import pypsa
 
+import distribution_solar as dsol
+
 from _jo import network_name
 
 REF = Path("data/jordan/reference/nepco_2024_energy.csv")
@@ -62,10 +64,15 @@ def main():
 
     w = n.snapshot_weightings.generators
     gen = n.generators_t.p.multiply(w, axis=0).sum().groupby(n.generators.carrier).sum() / 1e3  # GWh
+    # Distribution solar (v0.2 step 4) is behind NEPCO's meters: not in its
+    # purchases, so it is left out of grid generation and taken off demand.
+    roof_t = dsol.output(n)
+    roof_gwh = float((roof_t * w).sum()) / 1e3
+    gen = gen.drop(dsol.CARRIER, errors="ignore")
     lp = n.loads_t.p if not n.loads_t.p.empty else n.loads_t.p_set
     carrier = n.loads.carrier.reindex(lp.columns).fillna("")
     is_ic = carrier == "interconnector"  # added by scripts/add_interconnectors.py
-    load_t = lp.loc[:, ~is_ic].sum(axis=1)
+    load_t = lp.loc[:, ~is_ic].sum(axis=1) - roof_t   # grid (net) demand
     demand = (load_t * w).sum() / 1e3
     ic_gwh = lp.loc[:, is_ic].multiply(w, axis=0).sum() / 1e3
     exports, imports = ic_gwh[ic_gwh > 0].sum(), -ic_gwh[ic_gwh < 0].sum()
@@ -96,11 +103,11 @@ def main():
         sh_r = 100 * nepco.get(g, float("nan")) / total_r
         rows.append({"item": f"Share: {g}", "model": sh_m, "nepco": sh_r, "unit": "%"})
     # Renewables share on MEMR's basis (all output incl. distribution-level
-    # systems). ASSUMPTION: distribution-level renewables = the value in
-    # config/scenarios/future.yaml (derived, about 2,650 GWh in 2024).
+    # systems). Distribution solar = its output in the network (v0.2), or the
+    # 2024 value in config/scenarios/future.yaml (derived, about 2,650 GWh).
     import yaml
-    dist = yaml.safe_load(Path("config/scenarios/future.yaml").read_text())[
-        "policy"]["distribution_solar_GWh_2024"]
+    dist = roof_gwh or yaml.safe_load(Path("config/scenarios/future.yaml").read_text())[
+        "distribution_solar"]["energy_GWh_2024"]
     re_m = gen.get("solar", 0.0) + gen.get("onwind", 0.0)
     re_r = ref.loc[ref.model_group == "re_share", "value"]
     rows.append({"item": "Renewables share, MEMR basis (incl. distribution solar)",
@@ -113,7 +120,12 @@ def main():
     rows.append({"item": "Curtailment, solar + wind (NEPCO: not published)", "model": curt,
                  "nepco": float("nan"), "unit": "GWh"})
     rows.append({"item": "Load shedding", "model": shed, "nepco": 0.0, "unit": "GWh"})
+    if roof_gwh:
+        rows.append({"item": "Distribution solar, fixed (behind NEPCO's meters)", "model": roof_gwh,
+                     "nepco": float("nan"), "unit": "GWh"})
 
+    print(f"Model peak (3-h average, grid demand): {load_t.max():,.0f} MW at {load_t.idxmax()}; "
+          f"NEPCO 2024 peak: 4,100 MW on 31 Dec 2024 (evening)")
     t = pd.DataFrame(rows)
     t["difference_%"] = 100 * (t["model"] / t["nepco"] - 1)
     t.loc[t.unit == "%", "difference_%"] = t["model"] - t["nepco"]  # percentage points for shares

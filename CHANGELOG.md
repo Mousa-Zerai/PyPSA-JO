@@ -19,6 +19,11 @@ All notable changes to PyPSA-JO. Versions follow [semantic versioning](https://s
 - Aqaba steam 3 x 120 MW; Baynouna 200 MWac; two wheeling solar projects added (Madaba 40 MW, Zarqa WAJ 50 MW); Al Ward Al Kabir (66 MW) moved to 2025.
 - Attarat efficiency 38% (Alshwawra et al. 2023), was 35% assumed.
 
+### Demand (step 4)
+- Demand paths `nepco_ltlf` (NEPCO long-term load forecast, low) and `jica_2017` (high), next to the JESS paths; sources in `data/jordan/reference/demand_forecasts.csv`.
+- Distribution and rooftop solar (1,320.8 MW) is now a fixed hourly output, and demand is gross (`scripts/distribution_solar.py`), in both the base year and the scenarios. The grid sees the midday dip, the renewables share counts actual output, and the stability limit counts it too (`distribution_solar: in_stability_limit`).
+- Config: `policy: distribution_solar_GWh_2024` moved to a new `distribution_solar` section in `future.yaml`.
+
 ## v0.1.0 (6 December 2026): first public version
 
 First complete version, built from public data only.
