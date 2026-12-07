@@ -10,6 +10,7 @@ All notable changes to PyPSA-JO. Versions follow [semantic versioning](https://s
 ### Grid (step 2)
 - `scripts/check_grid.py` extended: NEPCO 2024 line km (multi-year table), named line lengths (JICA/HodgeLab), Green Corridor, line types vs JICA conductor standards ([Grid check](docs/grid-check.md)).
 - 132 kV line type changed to `490-AL1/64-ST1A` (ACSR Zebra class, 219 MVA per circuit) from PyPSA-Earth's 147 MVA default. ASSUMPTION documented in the config.
+- Base year now uses the 70% line loading limit (s_max_pu 0.7), like the future scenarios; v0.1 needed 1.0. Validation unchanged.
 - Known limitation added: NEPCO runs 132 kV radially, but the model treats it as meshed.
 
 ## v0.1.0 (6 December 2026): first public version

@@ -88,7 +88,9 @@ So the Green Corridor counts as **existing grid**, not a future project.
 
 **ASSUMPTION:** 960 A is a nominal rating. Jordan's summer heat lowers real line ratings, and that is not modelled.
 
-This change matters for the base year. With the old 132 kV rating, the corridors into Irbid congested at PyPSA-Earth's usual 70% loading limit. The base year therefore uses a 100% limit (see the `lines` section of the config).
+**Result (7 December 2026):** with the new rating, the base year runs at PyPSA-Earth's usual 70% line loading limit without load shedding. That is the same limit the future scenarios use. With the old rating, the corridors into Irbid congested at 70% and 160 GWh of load had to be shed, so v0.1 used a 100% limit instead.
+
+The 2024 validation results did not change: total generation is −0.2% and system cost is €771 m either way.
 
 ## 6. 132 kV is operated radially (not modelled yet)
 
