@@ -148,3 +148,24 @@ Gathered without collaborators. Every row in the reference CSVs gives its source
   - Its shape is the national average of the grid solar profiles, scaled to a 23% capacity factor.
 
   NEPCO's hourly load, and distribution-company data on rooftop output, would replace these assumptions.
+
+## v0.2 step 5: operations
+
+`scripts/operations.py` sets how existing thermal plants are run. The settings are in `future.yaml` under `operations`, and the plant parameters are in `data/jordan/plant_operations.csv`.
+
+- **Per-plant fuel cost.** PyPSA-Earth gives every plant of a carrier one marginal cost, based on the carrier's default efficiency. In v0.1, Rehab (30% efficient) therefore cost the same as Samra (52%) and produced 1.2 TWh in 2024. In reality CEGCO sold 25 GWh. Now each plant's cost is fuel ÷ its own efficiency + VOM.
+- **Outages,** from JICA (2017) Table 5.4-1 (2014 data). Combined cycle uses Samra's rate (6.4% planned + forced), and steam uses Aqaba's (9.3%).
+  - **ASSUMPTION:** engines are 94% available; there is no public outage data for them.
+- **Linearized unit commitment.** The minimum output, minimum up and down times, and start-up costs come from the HodgeLab SPEC (2018, MIT).
+  - **ASSUMPTION:** the start-up cost unit is not stated in the source; it is read as USD per MW per start.
+  - Plants are matched to a type in the table by carrier and efficiency, because the clustered network has one generator per zone and carrier.
+- **Spinning reserve.** Committed plants must keep headroom of 0.145 × grid solar + wind capacity (232 MW in 2024). This follows JICA (2017) Table 5.5-2, which gives 245 MW of operating reserve for 1,694 MW of renewables.
+- **Result, 2024 base year:**
+
+  | Type | v0.2 step 4 | v0.2 step 5 |
+  |---|---|---|
+  | Engines and other peaking plants (NEPCO 607.5 GWh) | 55 GWh | 570 GWh (−6%) |
+  | Combined cycle | +5.2% | +1.9% |
+  | Attarat | −0.2% | −1.9% |
+
+  The base-year solve takes about 15 seconds.

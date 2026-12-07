@@ -1,0 +1,6 @@
+type,carrier,efficiency_min,efficiency_max,examples,p_min_pu,min_up_h,min_down_h,start_up_cost_EUR_per_MW,availability,source,notes
+combined_cycle,CCGT,0.45,1.0,"Samra, Zarqa, Amman East (IPP1), Qatrana (IPP2)",0.45,4,3,55,0.936,"Pmin, up/down, start-up: HodgeLab jordan-model SPEC (2018, MIT; 60 USD/MW x 0.924). Availability: JICA (2017) Table 5.4-1, Samra 2014 (forced 2.3% + planned 4.1%)",ASSUMPTION: Samra's outage rates used for all combined-cycle plants
+old_combined_cycle,CCGT,0.0,0.45,Rehab,0.25,1,1,28,0.936,HodgeLab jordan-model SPEC (Rehab); availability as combined_cycle,
+engines,OCGT,0.42,1.0,"IPP3 (Amman Asia, 38 x 15 MW), IPP4 (Levant, 16 x 15 MW)",0.25,1,1,28,0.94,"Pmin, up/down, start-up: HodgeLab SPEC (IPP3). Availability: ASSUMPTION, multi-unit Wartsila engine plants (no public outage data)","Aggregated engine plants: Pmin 0.25 of the whole plant stands for a few modules running"
+steam,OCGT,0.32,0.42,Aqaba thermal (3 x 120 MW),0.40,8,6,92,0.907,"Pmin, up/down, start-up: HodgeLab SPEC (Aqaba steam). Availability: JICA (2017) Table 5.4-1, Aqaba 2014 (forced 3.2% + planned 6.11%)",
+gas_turbines,OCGT,0.0,0.32,Risha,0.25,6,6,28,0.936,"HodgeLab SPEC (Risha; long up/down times reflect gas supply at Risha). Availability as combined_cycle",

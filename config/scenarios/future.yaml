@@ -78,6 +78,25 @@ distribution_solar:
   # is the physically right choice; false reproduces v0.1 (grid solar + wind only).
   in_stability_limit: true
 
+# ---------------------------------------------------------------- operations
+# How existing thermal plants are run (v0.2 step 5; scripts/operations.py).
+# Plant parameters: data/jordan/plant_operations.csv (editable).
+operations:
+  # Fuel cost from each plant's own efficiency. PyPSA-Earth uses one cost per
+  # carrier, so in v0.1 Rehab (30%) cost the same as Samra (52%).
+  per_plant_marginal_cost: true
+  # Planned + forced outages as a flat cap (JICA 2017, Table 5.4-1).
+  availability: true
+  # Linearized unit commitment: minimum output, up/down times, start-up costs
+  # (HodgeLab). Still an LP. The base year always uses it when true; the
+  # scenarios only with in_scenarios: true (slower, and new plants are not
+  # committed).
+  unit_commitment: true
+  # Spinning reserve per MW of grid solar + wind: JICA (2017) Table 5.5-2,
+  # 245 MW for 1,694 MW of renewables in 2024 = 0.145. 0 turns it off.
+  reserve_per_MW_vre: 0.145
+  in_scenarios: false
+
 # ------------------------------------------- Aqaba-Amman water conveyance
 # Data: data/jordan/future_demand_and_targets.csv (category "water").
 water_conveyance:

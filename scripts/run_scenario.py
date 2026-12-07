@@ -43,6 +43,7 @@ import yaml
 
 from _jo import network_name
 import distribution_solar as dsol
+import operations as ops
 
 SCEN_DIR = Path("config/scenarios")
 DATA = Path("data/jordan")
@@ -231,6 +232,27 @@ def add_distribution_solar(m):
                                     hours_per_year=HOURS_PER_YEAR)
     m.note(f"Distribution solar: {cap:,.0f} MW, {r['energy_GWh']:,.0f} GWh/yr fixed output; "
            f"demand grossed up x{r['gross_up_factor']:.3f}")
+
+
+def set_operations(m):
+    """Per-plant fuel costs and outages for existing thermal plants; optionally
+    linearized unit commitment + spinning reserve (v0.2 step 5, scripts/operations.py)."""
+    oc = m.cfg.get("operations", {})
+    m.optimize_kwargs, m.reserve_per_mw = {}, 0
+    if oc.get("per_plant_marginal_cost"):
+        ch = ops.per_plant_marginal_cost(m.n, m.costs)
+        if ch:
+            m.note("Per-plant marginal cost: " + ", ".join(f"{k} {v:.0f}" for k, (_, v) in ch.items()) + " EUR/MWh")
+    types = ops.classify(m.n)
+    if oc.get("availability"):
+        ops.apply_availability(m.n, types)
+    if oc.get("unit_commitment") and oc.get("in_scenarios"):
+        step = float(m.n.snapshot_weightings.generators.iloc[0])
+        ops.apply_commitment(m.n, types, step)
+        m.optimize_kwargs["linearized_unit_commitment"] = True
+        m.reserve_per_mw = oc.get("reserve_per_MW_vre", 0)
+        m.note(f"Linearized unit commitment for {len(types)} existing plants; "
+               f"spinning reserve {m.reserve_per_mw} x solar + wind capacity")
 
 
 def add_water_conveyance(m):
@@ -706,12 +728,21 @@ def build_model(n, cfg, year, costs):
     add_distribution_solar(m)
     add_water_conveyance(m)
     update_fleet(m)
+    set_operations(m)
     add_extendable_generators(m)
     add_storage(m)
     add_interconnectors(m)
     add_hydrogen(m)
     add_load_shedding(m)
     extra, info = policy_constraints(m)
+    if getattr(m, "reserve_per_mw", 0):
+        policy = extra
+
+        def extra(n, snapshots):
+            if policy is not None:
+                policy(n, snapshots)
+            info["reserve_MW_fixed_part"] = ops.add_reserve_constraint(
+                n, snapshots, ops.committed_providers(n), m.reserve_per_mw)
     return m, extra, info
 
 
@@ -771,7 +802,7 @@ def main():
 
     s = cfg["solving"]
     status, condition = n.optimize(solver_name=s["solver"], solver_options=s["solver_options"],
-                                   extra_functionality=extra)
+                                   extra_functionality=extra, **getattr(m, "optimize_kwargs", {}))
     if status != "ok":
         raise SystemExit(f"Solve failed ({status}, {condition}); nothing saved.")
 

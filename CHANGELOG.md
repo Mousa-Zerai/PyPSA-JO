@@ -24,6 +24,14 @@ All notable changes to PyPSA-JO. Versions follow [semantic versioning](https://s
 - Distribution and rooftop solar (1,320.8 MW) is now a fixed hourly output, and demand is gross (`scripts/distribution_solar.py`), in both the base year and the scenarios. The grid sees the midday dip, the renewables share counts actual output, and the stability limit counts it too (`distribution_solar: in_stability_limit`).
 - Config: `policy: distribution_solar_GWh_2024` moved to a new `distribution_solar` section in `future.yaml`.
 
+### Operations (step 5)
+- `scripts/operations.py` and `data/jordan/plant_operations.csv`:
+  - per-plant marginal cost (fuel ÷ plant efficiency + VOM; PyPSA-Earth uses one cost per carrier);
+  - outages (JICA 2017);
+  - linearized unit commitment (HodgeLab);
+  - spinning reserve of 0.145 × solar + wind capacity (JICA 2017).
+- Base year: engines and peaking plants 55 → 570 GWh (NEPCO 608), CCGT +5.2% → +1.9%. Scenarios use per-plant costs and outages; unit commitment and reserve in scenarios are optional (`operations: in_scenarios`).
+
 ## v0.1.0 (6 December 2026): first public version
 
 First complete version, built from public data only.

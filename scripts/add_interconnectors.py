@@ -39,6 +39,7 @@ import pypsa
 import yaml
 
 import distribution_solar as dsol
+import operations as ops
 from _jo import network_name
 
 
@@ -50,6 +51,8 @@ def parse_args():
     p.add_argument("--year", type=int, default=2024)
     p.add_argument("--no-distribution-solar", action="store_true",
                    help="v0.1 behaviour: no gross-up, no distribution solar")
+    p.add_argument("--no-operations", action="store_true",
+                   help="v0.1 behaviour: carrier-level costs, no outages, no unit commitment or reserve")
     return p.parse_args()
 
 
@@ -59,7 +62,8 @@ def main():
     a.network = a.network or network_name()
     n = pypsa.Network(pe / "networks" / a.run / f"{a.network}.nc")
 
-    ds = yaml.safe_load(Path("config/scenarios/future.yaml").read_text()).get("distribution_solar", {})
+    future = yaml.safe_load(Path("config/scenarios/future.yaml").read_text())
+    ds = future.get("distribution_solar", {})
     if ds.get("enabled") and not a.no_distribution_solar:
         r = dsol.add_distribution_solar(n, n.loads.index.tolist(), ds["capacity_MW_2024"],
                                         ds["energy_GWh_2024"],
@@ -96,7 +100,33 @@ def main():
         n.add("Generator", ac.index, suffix=" load shedding", bus=ac.index,
               carrier="load shedding", p_nom=1e5, marginal_cost=1e5)
 
-    status, condition = n.optimize(solver_name="highs")
+    # v0.2 step 5: per-plant costs, outages, unit commitment, spinning reserve
+    # (scripts/operations.py; settings in the `operations` section of future.yaml).
+    oc = future.get("operations", {})
+    kw, extra = {}, None
+    if not a.no_operations:
+        horizon = a.network.rsplit("_", 1)[-1]
+        cost_file = pe / "resources" / a.run / f"costs_{horizon}_elec.csv"
+        if oc.get("per_plant_marginal_cost") and cost_file.exists():
+            ch = ops.per_plant_marginal_cost(n, pd.read_csv(cost_file, index_col=0))
+            print("Per-plant marginal cost (EUR/MWh): " +
+                  ", ".join(f"{k} {o:.1f}->{v:.1f}" for k, (o, v) in ch.items()))
+        elif oc.get("per_plant_marginal_cost"):
+            print(f"WARNING: {cost_file} not found; carrier-level marginal costs kept.")
+        types = ops.classify(n)
+        if oc.get("availability"):
+            ops.apply_availability(n, types)
+        if oc.get("unit_commitment"):
+            step = float(n.snapshot_weightings.generators.iloc[0])
+            ops.apply_commitment(n, types, step)
+            kw["linearized_unit_commitment"] = True
+            per = oc.get("reserve_per_MW_vre", 0)
+            if per:
+                print(f"Unit commitment (linearized) for {len(types)} plants; spinning reserve "
+                      f"{ops.reserve_requirement(n, per):,.0f} MW")
+                extra = lambda n, sns: ops.add_reserve_constraint(n, sns, ops.committed_providers(n), per)
+
+    status, condition = n.optimize(solver_name="highs", extra_functionality=extra, **kw)
     if status != "ok":
         raise SystemExit(f"Solve failed ({status}, {condition}); nothing saved.")
     out = pe / "results" / a.run / "networks" / f"{a.network}_ic.nc"

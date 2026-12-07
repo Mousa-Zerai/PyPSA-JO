@@ -21,6 +21,7 @@ In order of how much it would change the results:
 | 8 | Hourly load data, NEPCO's demand forecast | `config/scenarios/future.yaml` → `growth_index`; load profile (planned CSV) | DemandCast profile, JESS growth |
 | 9 | Substations, line ratings, line routes | `data/jordan/zones.csv`; OpenStreetMap | OSM + HodgeLab 2018 checks |
 | 10 | Power plant details (capacity, efficiency, dates, coordinates) | `data/jordan/powerplants.csv` | GEM + CEGCO |
+| 11 | How plants are run: minimum output, start-up times and costs, outage rates, NEPCO's reserve rule | `data/jordan/plant_operations.csv`; `future.yaml` → `operations` | HodgeLab 2018, JICA 2017 |
 
 ## How to change a number
 
