@@ -13,6 +13,12 @@ All notable changes to PyPSA-JO. Versions follow [semantic versioning](https://s
 - Base year now uses the 70% line loading limit (s_max_pu 0.7), like the future scenarios; v0.1 needed 1.0. Validation unchanged.
 - Known limitation added: NEPCO runs 132 kV radially, but the model treats it as meshed.
 
+### Plants (step 3)
+- `scripts/check_capacity.py`: plant list vs NEPCO 2024 Table 4; all types now within 2% (hydro left out). Test added.
+- Rehab (240 MW CC) and Risha (60 MW GT) kept in 2024, as NEPCO lists them (CEGCO reports them retired; DateOut 2025).
+- Aqaba steam 3 x 120 MW; Baynouna 200 MWac; two wheeling solar projects added (Madaba 40 MW, Zarqa WAJ 50 MW); Al Ward Al Kabir (66 MW) moved to 2025.
+- Attarat efficiency 38% (Alshwawra et al. 2023), was 35% assumed.
+
 ## v0.1.0 (6 December 2026): first public version
 
 First complete version, built from public data only.

@@ -80,3 +80,14 @@ def test_nepco_multiyear_plants_add_up_to_total():
         total = g.loc[g.item == "Total energy purchased", "value"].iloc[0]
         parts = g.loc[g.item != "Total energy purchased", "value"].sum()
         assert abs(parts - total) < 1.0, year
+
+
+def test_2024_capacity_matches_nepco_table_4():
+    """v0.2 step 3: every NEPCO type within 5% (hydro is left out on purpose)."""
+    import sys
+    sys.path.insert(0, str(DATA.parents[1] / "scripts"))
+    from check_capacity import compare
+    c = compare(2024).set_index("type")
+    c = c.drop("Hydro")
+    bad = c[c.diff_pct.abs() > 5]
+    assert bad.empty, bad[["nepco_MW", "model_MW", "diff_pct"]]

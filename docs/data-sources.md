@@ -39,17 +39,45 @@ Every dataset PyPSA-JO uses, where it comes from, and what it is used for. **Pub
 | 5 | Grid: islands, Risha line lost, coarse clusters | Phase 1: island JO1 0 with about 2% of demand; 6 nodes | **Grid check (5 Dec 2026): OSM is good.** 132 kV 3,843 km vs NEPCO 3,983 (-4%); 400 kV 1,826 vs 1,906 (-4%). 11 of 16 high-confidence HodgeLab substations within 5 km; the other 5 are within 5-14 km (coordinate differences, e.g. HodgeLab's Risha point is about 14 km from the real station). The two islands are single substations next to the South Amman and Muaqqar solar farms with their connecting lines missing in OSM | `s_threshold_fetch_isolated: 0.05` merges the islands into the main grid; clusters raised to 10. The proper fix is mapping the two short lines in OSM | **done (to test)** |
 | 6 | No interconnectors | none | NEPCO 2024: import from Egypt 264 GWh; exports 265.8 GWh (Iraq 175.3, Palestine 90.5, Syria 0) | `data/jordan/interconnectors.csv` (6 links: Egypt 550 MW, Iraq phase 1 40 MW and phase 2 200 MW, Palestine 80 MW, Syria 800 MW idle, Saudi 1,000 MW planned). Base year: fixed flat flows added by `scripts/add_interconnectors.py`. Phase 3: real links with capacities | **done (base year)** |
 | 7 | GEM lists West Bank and Israeli projects under "Jordan" | n/a | n/a | removed 56 projects (211.6 MW) by name | done |
-| 8 | Distributed solar | n/a | NEPCO 2024 transmission solar 992 MW; GEM ≥1 MW in Jordan about 1,470 MWac | **Decision: follow NEPCO's accounts.** Base year uses transmission-connected plants only (`grid_level` column; 22 solar plants = 919 MWac, -7% vs 992) and demand net of distribution solar. `--grid-level all` keeps the full list for later | **done** |
+| 8 | Distributed solar | n/a | NEPCO 2024 transmission solar 992 MW; GEM ≥1 MW in Jordan about 1,470 MWac | **Decision: follow NEPCO's accounts.** Base year uses transmission-connected plants only (`grid_level` column; v0.1: 919 MWac, −7% vs 992; v0.2 step 3: 976 MWac, −1.6%) and demand net of distribution solar. `--grid-level all` keeps the full list for later | **done** |
 
 ## Assumptions in `data/jordan/powerplants.csv`
 
 - **Engines (IPP3, IPP4)** use the `OCGT` carrier, with engine efficiencies of 44-45.5%.
 - **Aqaba steam units** use the `OCGT` carrier with a steam efficiency of 33.5%. They burn gas or HFO; PyPSA-Earth has no gas-steam carrier.
-- **Attarat oil shale** uses the `lignite` carrier with a net efficiency of 35%. Lignite costs and emissions are a placeholder until oil-shale values are added.
+- **Attarat oil shale** uses the `lignite` carrier with an efficiency of 38% (Alshwawra et al. 2023; v0.1 assumed 35%). Lignite costs and emissions are a placeholder until oil-shale values are added.
 - **Efficiencies** come from the heat-rate ranges in Za'ter & Hodge (2026): CCGT 6,400-6,700 Btu/kWh, engines 7,500-8,000, steam 10,200, old GTs 11,000-11,500.
 - **Solar capacities** given in MWp were converted to MWac with a DC/AC ratio of 1.2 (same as HodgeLab).
 - **IPP3** is placed at the Al Manakher site; GEM's point is in central Amman.
 - **Samra** uses GEM unit capacities (1,241 MW total). HodgeLab's 2018 model used 1,150 MW available.
+
+### v0.2 step 3: plant list matched to NEPCO 2024 available capacity
+
+`python scripts/check_capacity.py` compares the plant list with NEPCO Annual Report 2024, Table (4). It writes `data/jordan/reference/crosscheck_capacity_2024.csv`, and a test keeps every type within 5%.
+
+| Type | NEPCO 2024 (MW) | v0.1 (MW) | v0.2 (MW) | Change |
+|---|---|---|---|---|
+| Steam | 830 | 860 | 830 | Aqaba units 130 → 120 MW (NEPCO available steam 360 MW when Aqaba was the only steam plant) |
+| Gas turbines | 60 | 0 | 60 | Risha 60 MW kept in 2024 |
+| Combined cycle | 2,739 | 2,499 | 2,739 | Rehab 240 MW kept in 2024 |
+| Diesel engines | 814 | 814 | 814 | none |
+| Wind | 621 | 621 | 621 | none |
+| Solar (transmission) | 992 | 919 | 976 | see the list below |
+| Hydro | 3.6 | 0 | 0 | left out on purpose (see below) |
+
+- **CONFLICT, Rehab and Risha.** CEGCO reports both as retired (Rehab at the end of 2021, Risha in October 2022). NEPCO 2024 still counts them in available capacity, and Table (10) names both among the units supplying the 2024 peak.
+  - **ASSUMPTION:** follow NEPCO for the 2024 base year. Both get `DateOut 2025`, so they are not in the future scenarios.
+  - Rehab has an efficiency of 0.30 (HodgeLab heat rate), so it runs rarely, as it did in reality: CEGCO sold 25 GWh in 2024.
+- **Solar:**
+  - Baynouna is 200 MWac (Salah et al. 2023, Table 1), up from 167 MW. GEM's 200 MW was already the AC rating.
+  - Two wheeling projects from Salah Table 1 were added: Madaba (Invest Bank, 40 MW) and Zarqa (WAJ, 50 MW), both from 2022. **ASSUMPTION:** they are placed at the town centres, because the exact sites are not public.
+  - Al Ward Al Kabir (66 MW) now has `DateIn 2025`. GEM gives no start year and the plant is not in Salah's list of projects of 40 MW or more up to 2022. **ASSUMPTION:** not operating in 2024.
+- **Left out on purpose:**
+  - hydro: King Talal 3.6 MW, about 21 GWh or 0.1% of supply;
+  - Ghabawi landfill biogas, 3.5-7 MW;
+  - the 23 MW / 12.6 MWh battery from 2019.
+
+  All three are too small to change results. Hydro would need PyPSA-Earth's inflow data.
 - **Excluded:** Qatrana Cement 50 MW (captive industrial plant); hydro and biogas (about 24 MW in total, e.g. King Talal, Khirbet Samra). These are to add later.
 - **Gas price** is set to 22.1 EUR/MWh (thermal), from about 7 USD/MMBtu landed (2024). Oil shale keeps PyPSA-Earth's lignite fuel cost. Attarat is a take-or-pay contract (about 0.14-0.17 USD/kWh), so in practice it runs whenever available; the model gets the same result through its low fuel cost and the 89% availability cap.
 
