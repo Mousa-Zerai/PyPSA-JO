@@ -244,7 +244,7 @@ PyPSA-JO can answer two different questions.
 | Fleet | Today's plants, minus retirements, plus whatever the optimiser builds | Fixed to a plan in `data/jordan/planned_fleet.csv` |
 | Optimised | Investment and operation | Operation only (unit commitment, reserve, storage, flows) |
 | Renewables target | A rule (with a penalised shortfall) | An outcome, reported |
-| Scenarios | `current_policy`, `high_renewables`, `green_hydrogen`, `green_hydrogen_grid`, `regional_integration` | `jess_reference_plan`, `jess_optimistic_plan` |
+| Scenarios | `current_policy`, `high_renewables`, `green_hydrogen`, `green_hydrogen_grid`, `regional_integration` | `jess_reference_plan`, `jess_optimistic_plan` (grid may be reinforced), `..._fixed_grid` (today's grid) |
 
 The plans are the installed capacities of the JESS 2025-2035 Final Report: Reference (Figure 67, p. 125) and Optimistic (Figure 90), for every year from 2025 to 2035, taken from the data tables under the figures.
 
@@ -259,12 +259,21 @@ How a plan is put on the network:
 - The plan's solar total includes distribution-level solar, so that part is subtracted first.
 - Batteries are split over the four battery zones (4 h). Mujib pumped hydro must match the plan year.
 - Committed projects from `powerplants_pipeline.csv` are not added, because the plan defines the fleet.
-- Lines stay at today's grid (`dispatch_lines: fixed`), which shows where a plan congests the grid; `dispatch_lines: optimise` adds the cheapest reinforcement instead.
+- The plan scenarios let the model add the cheapest line reinforcement (`dispatch_lines: optimise`), because JESS also invests in the grid. The `_fixed_grid` variants keep today's lines (`dispatch_lines: fixed`) and show where the plan would congest the grid.
 - Load shedding stays available, so any shortfall in the plan shows up.
 - The hydrogen hub is not covered yet.
 - Plan years without a costs file (2035) use the nearest year's fuel and running costs (**ASSUMPTION**; dispatch needs no investment costs).
 
-**First test (January only, 8 Dec 2026):** the JESS Reference plan with today's lines shed 2 GWh (2030) and 6 GWh (2035) of load in one zone (JO0 11), at winter evening peaks, with lines at their limit. Whether the full year shows the same is for the full runs to tell.
+**First full-year results (8 Dec 2026):**
+
+- **With today's grid, both plans leave demand unmet.** The unmet demand is concentrated in one zone (JO0 11), at all hours of the day.
+  - The Reference plan sheds 19 GWh in 2030 and 79 GWh in 2035.
+  - The Optimistic plan, with much faster demand growth, sheds 443 GWh in 2030 and 2,889 GWh in 2035.
+- **The plants are not the problem.** At the worst hour of Optimistic 2030, about 500 MW of gas capacity was available but unused, while the lines into the zone were at their limit.
+- **With grid reinforcement allowed, the shortfall disappears.**
+  - Optimistic 2030: 0.9 GWh unmet, with 33.9 GW·km of lines added.
+  - Optimistic 2035: no unmet demand, with 141.9 GW·km added.
+- **Conclusion:** the JESS fleets are adequate, but they depend on grid reinforcement, especially into JO0 11.
 
 ## Distribution solar (v0.2)
 

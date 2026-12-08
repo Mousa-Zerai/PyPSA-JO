@@ -1,0 +1,9 @@
+# PyPSA-JO scenario: JESS OPTIMISTIC PLAN, TODAY'S GRID (dispatch mode)
+# SPDX-License-Identifier: CC0-1.0
+#
+# As jess_optimistic_plan, but lines stay at today's capacity: shows where the plan's
+# fleet cannot reach demand without grid reinforcement (load shedding).
+
+inherit: jess_optimistic_plan
+description: "JESS optimistic plan, fleet fixed, today's grid (dispatch mode)"
+dispatch_lines: fixed

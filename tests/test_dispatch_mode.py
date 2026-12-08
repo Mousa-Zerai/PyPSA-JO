@@ -24,7 +24,8 @@ def test_dispatch_mode_fixes_the_fleet_to_the_plan():
     m, extra, info = rs.build_model(n, cfg, 2030, COSTS)
     g, su = n.generators, n.storage_units
     assert not g.p_nom_extendable.any() and not su.p_nom_extendable.any()
-    assert not n.lines.s_nom_extendable.any()
+    # the plan scenarios may reinforce lines; nothing else can be built
+    assert cfg["dispatch_lines"] == "optimise"
     target = PLAN[(PLAN.plan == "jess_reference") & (PLAN.year == 2030)].groupby("model_carrier").capacity_MW.sum()
     grid = g.bus.isin(m.grid_buses)
     solar = g.loc[grid & g.carrier.isin(["solar", dsol.CARRIER]), "p_nom"].sum()
@@ -38,3 +39,11 @@ def test_dispatch_mode_fixes_the_fleet_to_the_plan():
     assert status == "ok"
     df, totals = rs.summarise(m, info)
     assert "load shedding (GWh)" in totals
+
+
+def test_fixed_grid_variant_keeps_todays_lines():
+    cfg = rs.load_scenario("jess_reference_plan_fixed_grid")
+    n = tiny_network()
+    rs.build_model(n, cfg, 2030, COSTS)
+    assert not n.lines.s_nom_extendable.any()
+    assert not n.generators.p_nom_extendable.any()

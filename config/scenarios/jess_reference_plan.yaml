@@ -4,7 +4,9 @@
 # The fleet is fixed to the JESS 2025-2035 Reference pathway capacities
 # (data/jordan/planned_fleet.csv, JESS Final Report Figure 67, p. 125); only operation
 # is optimised. Shows whether the plan meets demand, what it curtails and what
-# it costs. Compare with current_policy (expansion mode, same demand).
+# it costs. Lines may be reinforced (dispatch_lines: optimise), because the
+# JESS plan also invests in the grid; the _fixed_grid variant keeps today's
+# grid and shows where the plan would congest it. Compare with current_policy (expansion mode, same demand).
 # Years with plan values: every year 2025-2035.
 
 inherit: current_policy
@@ -14,3 +16,5 @@ plan: jess_reference
 
 mujib_pumped_hydro:
   from_year: 2030   # JESS Figure 67 has 450 MW in 2030
+
+dispatch_lines: optimise

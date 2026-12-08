@@ -3,10 +3,14 @@
 #
 # The fleet is fixed to the JESS 2025-2035 Optimistic pathway capacities
 # (data/jordan/planned_fleet.csv, JESS Final Report Figure 90); only operation
-# is optimised. Compare with high_renewables (expansion mode, same demand).
+# is optimised. Lines may be reinforced (dispatch_lines: optimise), because the
+# JESS plan also invests in the grid; the _fixed_grid variant keeps today's
+# grid and shows where the plan would congest it. Compare with high_renewables (expansion mode, same demand).
 # Years with plan values: every year 2025-2035.
 
 inherit: high_renewables
 description: "JESS optimistic plan, fleet fixed (dispatch mode)"
 mode: dispatch
 plan: jess_optimistic
+
+dispatch_lines: optimise
