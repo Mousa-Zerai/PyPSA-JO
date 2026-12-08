@@ -264,16 +264,33 @@ How a plan is put on the network:
 - The hydrogen hub is not covered yet.
 - Plan years without a costs file (2035) use the nearest year's fuel and running costs (**ASSUMPTION**; dispatch needs no investment costs).
 
-**First full-year results (8 Dec 2026):**
+**Results: JESS plans in dispatch mode (8 Dec 2026)**
 
-- **With today's grid, both plans leave demand unmet.** The unmet demand is concentrated in one zone (JO0 11), at all hours of the day.
-  - The Reference plan sheds 19 GWh in 2030 and 79 GWh in 2035.
-  - The Optimistic plan, with much faster demand growth, sheds 443 GWh in 2030 and 2,889 GWh in 2035.
-- **The plants are not the problem.** At the worst hour of Optimistic 2030, about 500 MW of gas capacity was available but unused, while the lines into the zone were at their limit.
-- **With grid reinforcement allowed, the shortfall disappears.**
-  - Optimistic 2030: 0.9 GWh unmet, with 33.9 GW·km of lines added.
-  - Optimistic 2035: no unmet demand, with 141.9 GW·km added.
-- **Conclusion:** the JESS fleets are adequate, but they depend on grid reinforcement, especially into JO0 11.
+| JESS plan | Year | Grid | Unmet demand (GWh) | Lines added (GW·km) | Curtailment (GWh) | RE share, model (%) | JESS target (%) | CO₂ (Mt) |
+|---|---|---|---|---|---|---|---|---|
+| Reference | 2030 | today's | 19 | 0 | 126 | 30.7 | 33 | 11.2 |
+| Reference | 2030 | reinforced | 0 | 13.4 | 74 | 30.8 | 33 | 11.2 |
+| Reference | 2035 | today's | 79 | 0 | 223 | 33.5 | 40 | 11.9 |
+| Reference | 2035 | reinforced | 0 | 20.5 | 65 | 33.9 | 40 | 11.7 |
+| Optimistic | 2030 | today's | 443 | 0 | 103 | 28.8 | 35 | 14.2 |
+| Optimistic | 2030 | reinforced | 0.9 | 33.9 | 0.4 | 29.0 | 35 | 14.0 |
+| Optimistic | 2035 | today's | 2,889 | 0 | 2,287 | 48.6 | 55 | 13.7 |
+| Optimistic | 2035 | reinforced | 0 | 141.9 | 481 | 51.5 | 55 | 13.6 |
+
+Findings:
+
+1. **The planned plants are adequate; today's grid is not.** With today's lines, almost all unmet demand is in **Irbid** (zone JO0 11), plus a little in Mafraq, at all hours. With the cheapest reinforcement added, the unmet demand disappears. At the worst hour (Optimistic 2030), gas capacity was available but unused while the lines into Irbid were at their limit. The corridors into Irbid were already the bottleneck in v0.1.
+2. **Reinforcement also cuts curtailment.** For the Optimistic plan in 2035 it falls from 2,287 to 481 GWh, so the grid matters for the renewables target too.
+3. **In our model, the JESS fleets fall short of JESS's own renewables targets:** by 2 to 6 points for the Reference plan and 3.5 to 6 points for the Optimistic plan. A rough check for Reference 2035 suggests two causes of about equal size:
+   - Our total demand (about 37 TWh including distribution solar) is about 7% above JESS's implied total (13,961 GWh of renewables ÷ 40% = about 34.9 TWh).
+   - Our renewables output (about 12.6 TWh) is about 9% below JESS's 13,961 GWh (Figure 8).
+
+   Possible reasons:
+   - Our demand path applies JESS growth to actual 2024 demand.
+   - Our capacity factors are calibrated to NEPCO 2024.
+   - The model applies the stability limit and curtailment.
+
+   **ASSUMPTION / to check:** these numbers are approximate. A like-for-like comparison needs JESS's own demand in GWh, which the report gives only in ktoe.
 
 ## Distribution solar (v0.2)
 
