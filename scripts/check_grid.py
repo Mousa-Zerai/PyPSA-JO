@@ -238,6 +238,16 @@ def main(argv=None):
     lt["JICA_standard"] = lt.vclass.map(JICA_STANDARD)
     lt.to_csv(out / "line_types.csv", index=False)
 
+    # ---- 8. NEPCO map substations: nearest model bus (v0.2)
+    nm = pd.read_csv(REF / "nepco_map_substations.csv")
+    loc = nm.dropna(subset=["lat", "lon"]).copy()
+    near = [nearest_bus(buses, r.lat, r.lon) for r in loc.itertuples()]
+    loc["model_bus"] = [b for b, _ in near]
+    loc["distance_km"] = [round(d, 1) for _, d in near]
+    loc.to_csv(out / "nepco_map_substations.csv", index=False)
+    nm_far = loc[loc.distance_km > a.radius]
+    nm_missing = nm[nm.match == "not in OSM"]
+
     # ---- print + save summary
     pd.set_option("display.width", 160)
     pd.set_option("display.max_columns", None)
@@ -262,6 +272,13 @@ def main(argv=None):
         print(f"   {p}: nearest 400 kV bus {b} at {d:.1f} km")
     print(f"   {gc_lines}")
     print(f"\n=== 7. Line types vs JICA (2017) standard conductors ===\n{lt.to_string(index=False)}")
+    print(f"\n=== 8. NEPCO map substations ({len(nm)} names) ===")
+    print(f"   located in OSM: {len(loc)} ({(loc.match == 'name').sum()} by name, "
+          f"{(loc.match == 'location').sum()} by location); model bus within {a.radius} km: "
+          f"{len(loc) - len(nm_far)}")
+    if len(nm_far):
+        print("   no model bus nearby:", ", ".join(f"{r.nepco_map_name} {r.distance_km} km" for r in nm_far.itertuples()))
+    print("   not in OSM:", ", ".join(nm_missing.nepco_map_name))
 
     md = [
         "# Grid check: OpenStreetMap vs HodgeLab 2018 vs NEPCO\n",
@@ -280,6 +297,9 @@ def main(argv=None):
         "\n".join(f"- {p}: nearest 400 kV bus {b} at {d:.1f} km" for p, (b, d) in gc.items()),
         f"- {gc_lines}", "",
         "## 7. Line types vs JICA standard conductors\n", lt.to_markdown(index=False), "",
+        f"## 8. NEPCO map substations\n\n{len(loc)} of {len(nm)} located in OSM; "
+        f"{len(loc) - len(nm_far)} within {a.radius} km of a model bus. Not in OSM: "
+        + ", ".join(nm_missing.nepco_map_name), "",
     ]
     (out / "summary.md").write_text("\n".join(md))
 

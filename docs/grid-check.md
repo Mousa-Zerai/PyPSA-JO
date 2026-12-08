@@ -59,7 +59,7 @@ We compared the 18 line lengths given by JICA (2016) and HodgeLab with the short
 - **There is an Amman West question.** HodgeLab places the Amman West 400/132 kV substation at 31.97 N, 35.80 E. OSM has no 400 kV bus there: its nearest 400 kV substation is at 31.95 N, 35.61 E, about 18 km to the west.
   - The two layouts are otherwise the same shape. OSM's Qatrana–(31.95 N, 35.61 E) line is 123 km, against 130 km for Qatrana–Amman West.
   - That substation falls in the *Jordan Valley* zone rather than *Amman*.
-  - **This needs checking by someone who knows the grid.**
+  - **Settled by NEPCO's map (section 7): OSM's location is right.**
 - **Some 132 kV paths look too long:** Amman West–Salt is 162 km against 15 km, and Fujeij–Ma'an is 74 km against 50 km. In OSM, Salt is a dead-end branch fed from the Jordan Valley side, and there is no direct Amman West–Salt line.
   - This may be a gap in OSM, or it may reflect NEPCO's radial 132 kV operation (see below).
 - Six lines could not be checked: they are wind-farm taps or connect to Rehab and Rajihi, which are not in HodgeLab's substation list.
@@ -102,7 +102,18 @@ The model treats the 132 kV grid as fully meshed, so it can move more power betw
 
 - normal open points on the 132 kV network;
 - seasonal line ratings;
-- the location of the Amman West 400 kV substation.
+- whether Azraq 400kV and Rashadiya 400kV (on NEPCO's map, not in OSM) are in service.
+
+## 7. NEPCO's transmission map: 90 named substations
+
+NEPCO publishes a *National Transmission Grid* map on its website. We read the 90 substation names and their voltages from it, then located 67 of them in OpenStreetMap: 55 by name and 12 by location. The table is `data/jordan/reference/nepco_map_substations.csv`. Only facts from the map are recorded; the image itself is NEPCO's and is not in the repo.
+
+- **Amman West is settled.** NEPCO's map shows Amman West in the west, near Al-Rama and Suweimeh, which is where OSM has it (31.96 N, 35.59 E). The model's grid was right, and HodgeLab's coordinate (section 3) is off.
+- **65 of the 67 located substations have a model bus within 5 km.** The exception is Ruwished, on the 132 kV line between Safawi and El Risha. OSM has the substation but gives it no voltage, so PyPSA-Earth drops it. It serves only a small load.
+- **Two 400 kV substations on NEPCO's map are not in OSM:** Azraq 400kV and Rashadiya 400kV. If they are in service, the model is missing two 400 kV nodes; the 400 kV lines through those areas are present. This is for a collaborator to check.
+- **The other 21 names not in OSM** are mostly 132 kV substations inside Amman, Zarqa and Sahab, plus a few plant connections (Masdar Solar, Nebras, Al-Fujeij Wind). They are within cities that the model already covers at 15 zones.
+
+`scripts/check_grid.py` reports this as section 8, and the names will label the substations on our maps.
 
 ## Sources
 
@@ -110,3 +121,4 @@ The model treats the 132 kV grid as fully meshed, so it can move more power betw
 - JICA (2017), Tables 6.1-1 to 6.1-4: `data/jordan/reference/jica_grid_standards.csv`
 - HodgeLab jordan-model (MIT): `data/jordan/reference/hodgelab_substations_2018.csv`, `data/jordan/reference/hodgelab_named_line_lengths.csv`
 - Salah, Shalby & Ismail (2023), Green Corridor description
+- NEPCO, *National Transmission Grid* map (nepco.com.jo): `data/jordan/reference/nepco_map_substations.csv`

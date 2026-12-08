@@ -91,3 +91,13 @@ def test_2024_capacity_matches_nepco_table_4():
     c = c.drop("Hydro")
     bad = c[c.diff_pct.abs() > 5]
     assert bad.empty, bad[["nepco_MW", "model_MW", "diff_pct"]]
+
+
+def test_nepco_map_substations():
+    """Names from NEPCO's map, located with OSM (v0.2)."""
+    d = pd.read_csv(DATA / "reference" / "nepco_map_substations.csv")
+    assert d.nepco_map_name.is_unique
+    loc = d.dropna(subset=["lat", "lon"])
+    assert loc.lat.between(29.0, 33.5).all() and loc.lon.between(34.8, 39.4).all()
+    assert set(d.match) <= {"name", "location", "not in OSM"}
+    assert (d.match == "not in OSM").eq(d.lat.isna()).all()

@@ -176,3 +176,7 @@ Gathered without collaborators. Every row in the reference CSVs gives its source
 - new gas plants and storage (batteries, pumped hydro) can also hold reserve.
 
 New gas plants are not committed, so this part is an **ASSUMPTION** and is optimistic. Regression tests are in `tests/test_operations.py`.
+
+## NEPCO transmission map (v0.2)
+
+`data/jordan/reference/nepco_map_substations.csv` holds the 90 substation names and voltages read from NEPCO's *National Transmission Grid* map (nepco.com.jo, read 8 December 2026). Coordinates come from OpenStreetMap (ODbL), using the PyPSA-Earth raw download, matched by name (55) or by location (12, marked ASSUMPTION). 23 names are not in OSM and have no coordinates. The map image is NEPCO's and is not redistributed. See [Grid check](grid-check.md) section 7.
