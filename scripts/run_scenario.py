@@ -689,10 +689,31 @@ def summarise(m, info):
 
     cost = (n.objective - shortfall * 1e3 * m.cfg["policy"].get("re_shortfall_penalty", 1000)) / 1e6 \
         if m.objective_override is None else m.objective_override
+    # Load shedding is priced at the value of lost load (100,000 EUR/MWh), so a
+    # little shedding dominates the cost: report it apart.
+    shed_idx = g.index[g.carrier == "load shedding"]
+    shed_cost = float((n.generators_t.p[shed_idx].mul(w, axis=0)
+                       * g.loc[shed_idx, "marginal_cost"]).sum().sum()) / 1e6
+    # Dispatch mode: the plan's new plants are fixed, so their investment is not
+    # in the objective. Add it (annualised, same cost data) to compare with the
+    # expansion runs, whose objective includes what they build.
+    plan_capex = 0.0
+    if m.cfg.get("mode") == "dispatch":
+        new_g = g.index[g.index.str.endswith(" new") & (g.p_nom > 0)]
+        plan_capex = float((g.loc[new_g, "p_nom"] * g.loc[new_g, "capital_cost"]).sum())
+        su = n.storage_units
+        bat = su.index[(su.carrier == "battery") & (su.p_nom > 0)]
+        plan_capex += float((su.loc[bat, "p_nom"] * su.loc[bat, "capital_cost"]).sum())
+        plan_capex /= 1e6
     totals = {
         "system cost (million EUR/yr)": cost,
         "net trade income (million EUR/yr)": trade_income,
         "system cost excluding trade (million EUR/yr)": cost + trade_income,
+        "load shedding cost (million EUR/yr)": shed_cost,
+        "plan's new capacity, annualised (million EUR/yr)": plan_capex,
+        # Comparable across modes: excludes trade income and load shedding,
+        # includes the plan's new capacity in dispatch mode.
+        "system cost, comparable (million EUR/yr)": cost + trade_income - shed_cost + plan_capex,
         "grid demand (GWh)": dom,
         "distribution solar (GWh)": dist,
         # Hub exchange is net zero or net export; its surplus sold to the grid is
