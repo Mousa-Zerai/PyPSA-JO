@@ -4,7 +4,7 @@
 [PyPSA-Earth](https://github.com/pypsa-meets-earth/pypsa-earth), with named
 future scenarios in the style of [PyPSA-GB](https://github.com/andrewlyden/PyPSA-GB).**
 
-!!! warning "Status: early development (v0.1)"
+!!! warning "Status: early development (v0.2 in progress; last release v0.1.0)"
     Built from public data only, with many assumptions that are marked in the
     code and in these pages. The 2024 base year matches NEPCO's published total
     generation to within 0.2%, but results are not forecasts. Do not use them

@@ -4,7 +4,7 @@
 
 **An open-source power system model of Jordan, built on PyPSA-Earth.**
 
-> **Status: early development (v0.1).** The 2024 base year matches NEPCO's total generation to within 0.2%; future scenarios for 2030-2050 run end to end. Built from public data with many marked assumptions: do not use results for decisions without checking them.
+> **Status: early development (v0.2 in progress; last release v0.1.0).** The 2024 base year matches NEPCO's total generation to within 0.2%; future scenarios for 2030-2050 run end to end. Built from public data with many marked assumptions: do not use results for decisions without checking them.
 >
 > **Documentation: <https://mousa-zerai.github.io/PyPSA-JO/>**
 

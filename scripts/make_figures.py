@@ -95,7 +95,7 @@ ax.set_yticklabels([f"{v}%" for v in range(0, 101, 20)])
 ax.yaxis.grid(True, color=GRID, linewidth=1)
 ax.set_axisbelow(True)
 style(ax)
-ax.legend(loc="upper left", frameon=False)
+ax.legend(loc="lower right", frameon=False, fontsize=9.5)
 fig.suptitle("Renewables share of electricity (JESS basis)", x=0.02, ha="left",
              fontsize=13, fontweight="bold")
 fig.text(0.02, 0.905, "Least-cost runs beat the JESS floor every year; the official JESS fleets reach less",
