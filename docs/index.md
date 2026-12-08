@@ -10,6 +10,10 @@ future scenarios in the style of [PyPSA-GB](https://github.com/andrewlyden/PyPSA
     generation to within 0.2%, but results are not forecasts. Do not use them
     for decisions without checking the assumptions.
 
+![Jordan's transmission grid with named substations, towns and interconnectors](images/grid_detail.png)
+
+*Jordan's 400 kV and 132 kV grid. Below: how PyPSA-JO groups it into 15 zones.*
+
 ![PyPSA-JO network: Jordan's 400/132 kV grid in 15 named zones](images/network_map_15zones.png)
 
 ## What it does
