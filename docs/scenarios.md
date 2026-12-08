@@ -323,110 +323,112 @@ Two cautions on the forecasts:
 - Actual 2024 demand was 5% above NEPCO's forecast for 2024, and 11% below JICA's.
 - NEPCO expects the peak to grow faster than energy (7,642 MW in 2050). The model keeps the 2024 demand shape, so its peak grows only with energy (ASSUMPTION).
 
-## Results (first full run, December 2026)
+## Results (v0.2, 8 December 2026)
 
-Renewables shares on the JESS basis use the corrected distribution-level
-solar (about 2,650 GWh in 2024; see step 1 above). The runs were solved with
-the earlier 3,280 GWh; the target never bound (shortfall 0), so only the
-reported shares changed (by 1-2 points; high renewables 2050 reads 89.8%
-against its 90% floor for this reason).
+All 15 expansion runs (5 scenarios × 2030 / 2040 / 2050) and the 8 plan runs (dispatch mode) were rerun with everything from v0.2:
 
-All 15 runs: 5 scenarios x 2030 / 2040 / 2050, PyPSA-JO 15-zone network,
-2024 weather, HiGHS. No load shedding and no missed renewables targets in any
-run. Full tables: `python scripts/compare_scenarios.py`. These are first
-results with public data and many placeholder assumptions (marked above):
-use them to see directions and trade-offs, not as forecasts.
+- the 132 kV line ratings;
+- the plant list matched to NEPCO;
+- distribution solar as an hourly profile;
+- per-plant fuel costs and outages;
+- linearized unit commitment and spinning reserve;
+- the reserve fix.
+
+Every run was checked: no load shedding in the expansion runs, no missed renewables targets, and no hidden caps. Use the results to see directions and trade-offs, not as forecasts: they rest on public data and marked assumptions. Full tables: `python scripts/compare_scenarios.py`.
 
 | | 2030 | 2040 | 2050 |
 |---|---|---|---|
 | **Current policy** | | | |
 | Grid demand (TWh) | 30.1 | 37.5 | 46.8 |
-| Renewables share, JESS basis | 40% | 60% | 69% |
+| Renewables share, JESS basis | 44% | 63% | 70% |
 | New grid solar + wind (GW, = build cap) | 2.4 | 6.4 | 10.4 |
-| Batteries (GW, 4 h) | 0 | 0.2 | 3.1 |
-| Curtailment (TWh) | 0.4 | 1.5 | 0.9 |
-| System cost (EUR bn/yr) | 0.98 | 1.15 | 1.52 |
-| CO2 (Mt/yr) | 10.0 | 8.8 | 8.8 |
+| Batteries (GW, 4 h) | 0.5 | 1.8 | 5.0 |
+| Curtailment (TWh) | 0.6 | 0.9 | 0.9 |
+| System cost (EUR bn/yr) | 1.07 | 1.24 | 1.64 |
+| CO2 (Mt/yr) | 9.3 | 8.3 | 8.6 |
 | **High renewables** | | | |
 | Grid demand (TWh) | 38.9 | 63.1 | 83.9 |
-| Renewables share, JESS basis | 59% | 75% | 90% |
-| New grid solar + wind (GW) | 6.0 | 15.9 | 26.0 |
-| Batteries (GW, 4 h) | 0.6 | 2.2 | 14.7 |
-| Curtailment (TWh) | 0.9 | 3.6 | 5.1 |
-| System cost (EUR bn/yr) | 1.26 | 2.12 | 3.32 |
-| CO2 (Mt/yr) | 9.4 | 9.5 | 7.6 |
+| Renewables share, JESS basis | 61% | 76% | 90% |
+| New grid solar + wind (GW, = build cap) | 6.0 | 16.0 | 26.0 |
+| Batteries (GW, 4 h) | 1.8 | 6.1 | 17.1 |
+| Curtailment (TWh) | 0.8 | 3.0 | 6.0 |
+| Lines added (GW·km) | 0 | 324 | 1,248 |
+| System cost (EUR bn/yr) | 1.46 | 2.35 | 3.53 |
+| CO2 (Mt/yr) | 8.9 | 9.2 | 7.6 |
 | **Green hydrogen, off-grid** | | | |
 | Hydrogen (kt/yr) | 50 | 1,060 | 2,300 |
 | Hub solar / electrolysers (GW) | 1.5 / 0.8 | 29.5 / 15.8 | 59.6 / 32.2 |
 | Hydrogen cost (EUR/kg) | 5.7 | 4.5 | 3.7 |
 | **Green hydrogen, grid-connected** | | | |
+| Hub solar / electrolysers (GW) | 1.8 / 0.3 | 23.6 / 12.6 | 53.8 / 29.8 |
 | Hydrogen cost (EUR/kg) | 3.2 | 3.6 | 3.3 |
-| Grid batteries (GW, 4 h) | 0 | 2.5 | 6.2 |
-| CO2 (Mt/yr) | 9.5 | 8.5 | 7.8 |
+| Grid batteries (GW, 4 h) | 0.5 | 2.7 | 8.0 |
+| CO2 (Mt/yr) | 9.3 | 8.1 | 7.6 |
 | **Regional integration** | | | |
-| Net exports (TWh) | 15.6 | 20.2 | 5.0 |
-| Net trade income (EUR bn/yr) | 0.96 | 1.44 | 0.69 |
-| CO2 (Mt/yr) | 15.4 | 15.7 | 10.2 |
+| Net exports (TWh) | 8.3 | 16.7 | 4.3 |
+| Net trade income (EUR bn/yr) | 0.62 | 1.27 | 0.65 |
+| CO2 (Mt/yr) | 12.4 | 14.2 | 9.5 |
 
+Hydrogen cost = (system cost − current-policy system cost) ÷ hydrogen output.
 
 ![Renewables share by scenario, 2030-2050](images/renewables_share.png)
 
 ![Capacity and generation mix, all scenarios](images/scenario_comparison.png)
 
+### Official plan vs least cost
+
+Dispatch mode runs the JESS 2025-2035 fleets (Figures 67 and 90), with the grid reinforced where needed. Expansion mode builds the least-cost fleet for the same demand. The cost is the *comparable* system cost: running costs plus the annualised investment in everything new, including the plan's new plants, using the same cost data for both modes.
+
+| 2030 | JESS Reference plan | Least cost (current policy) | JESS Optimistic plan | Least cost (high renewables) |
+|---|---|---|---|---|
+| Grid demand (TWh) | 30.1 | 30.1 | 38.9 | 38.9 |
+| Renewables share | 30.8% | 44.2% | 29.0% | 60.8% |
+| CO2 (Mt/yr) | 11.2 | 9.3 | 14.0 | 8.9 |
+| Comparable system cost (EUR bn/yr) | 1.29 | 1.07 | 1.77 | 1.46 |
+| What it adds | gas, solar, 450 MW pumped hydro, 100 MW batteries | 1.4 GW wind, 1.0 GW solar, 0.5 GW batteries | gas, solar, pumped hydro, 0.5 GW batteries | 2.2 GW wind, 3.8 GW solar, 1.8 GW batteries, 1.0 GW peaking gas |
+
+In 2035, the Reference plan reaches 33.9% renewables at €1.50 bn/yr, and the Optimistic plan 51.5% at €2.74 bn/yr.
+
+**Reading this:**
+
+- **In our model, the least-cost fleet is cleaner and cheaper than the official plan for the same demand.** In 2030 it reaches 13-32 points more renewables, with 2-5 Mt/yr less CO2 and about €0.2-0.3 bn/yr lower cost.
+- **The difference comes from what is built.** The JESS plans add gas and pumped hydro; the least-cost runs add wind, solar and batteries.
+- **This is a comparison under our assumptions, not a verdict on JESS.** In particular:
+  - the build cap allows 400 MW/yr of solar and wind (1,000 MW/yr in high renewables);
+  - our cost data comes from European technology data at 7.1%, not from JESS's own investment figures (Figure 68);
+  - the plan's new plants are placed where today's plants are;
+  - JESS may have reasons outside the model: security of gas supply, contracts and Mujib's water role.
+- **Checking costs against JESS's own investment figures** is planned for step 7.
+
+### What changed from v0.1
+
+| | v0.1 → v0.2 | Why |
+|---|---|---|
+| Renewables shares | within 0-3 points | the build cap sets them in almost every run |
+| System costs | mostly +0 to 16% | start-ups, spinning reserve, outages and real plant efficiencies |
+| CO2 | mostly a little lower; regional integration 2030: 15.4 → 12.4 Mt | efficient plants run first; old plants like Rehab no longer run |
+| Batteries | more, and earlier (current policy 2030: 0 → 0.5 GW) | batteries now also hold spinning reserve |
+| Hydrogen cost | unchanged (5.7 / 4.5 / 3.7 and 3.2 / 3.6 / 3.3 EUR/kg) | the hub is off the grid or matched yearly |
+| Grid reinforcement | appears from 2040 (current policy: 32 GW·km; high renewables 2050: 1,248 GW·km) | 132 kV lines are now NEPCO's conductor, and the 70% loading limit applies |
+
 ### What the results say
 
-1. **Building speed, not the target, sets the renewables share.** In every
-   current-policy year the model builds exactly the 400 MW/yr cap, and the
-   share (40% in 2030) is well above JESS's >30%. Without the cap, a 2030
-   test built 5.4 GW. At technology-data costs, new tracking solar (about
-   EUR 19/MWh) is cheaper than gas fuel alone. The cap is therefore the most
-   important assumption to check with Jordanian partners.
-2. **The real-world limits cost about EUR 86 million a year in 2030**
-   (EUR 977 m with the limits, EUR 891 m without; same demand).
-3. **The stability limit binds in every current-policy year** (exactly 65%,
-   75%, 85% at the busiest moment), and it is what causes most curtailment.
-   NEPCO's real limit and grid-forming storage are worth studying.
-4. **Storage arrives late in current policy and big in high renewables.**
-   Batteries are not worth building in 2030 at 41%. They reach 3 GW by 2050
-   in current policy and 15 GW (60 GWh) for 90% renewables. Mujib (450 MW)
-   is used in all scenarios once built.
-5. **CO2 stays near 9-10 Mt/yr in current policy** even as renewables rise,
-   because demand doubles and Attarat (about 3.5 Mt/yr, take-or-pay) runs
-   throughout. In 2050 Attarat is about 40% of the power sector's CO2. In
-   high renewables, CO2 per MWh halves (0.19 to 0.09 t/MWh in 2050), but
-   total CO2 falls only to 7.6 Mt because demand is 1.8 times larger.
-6. **Off-grid green hydrogen at Aqaba: about EUR 4.5/kg (2040) and 3.7/kg
-   (2050)**, falling with cheaper solar and electrolysers. The hub uses solar
-   only: Quweira-area wind (2024 weather, calibrated profile) is not worth
-   adding at these costs. The 2050 target (2.3 Mt H2, from 13 Mt ammonia)
-   needs about 60 GW of solar, which is more than the whole national grid's
-   capacity. Jordan's strategy assumes 47 GW of renewables for hydrogen by
-   2050; the difference comes from our assumptions (flat output, a hydrogen
-   tank, no land limit).
-7. **Connecting the hydrogen hub to the grid makes hydrogen cheaper and the
-   grid cleaner.** With a two-way link and a net-zero yearly exchange, hydrogen
-   costs EUR 3.2 / 3.6 / 3.3 per kg (2030 / 2040 / 2050): 44% / 20% / 11%
-   cheaper than off-grid. The hub sells midday solar when the grid would burn
-   gas and buys back when the grid has spare power, and it builds some wind
-   (about 1 GW in 2030). Grid CO2 falls by 0.3 to 1.0 Mt/yr against current
-   policy. The grid builds more batteries (2.5 GW in 2040, 6.2 GW in 2050) to
-   handle the exchange. The grid's own renewables share in 2050 looks lower
-   (65% against 69%) because the hub's sales are not counted as grid
-   renewables (conservative), and grid solar is curtailed to make room for
-   them. Caveat: matching is yearly; EU rules require hourly matching from
-   2030, which would narrow the gap.
-8. **Regional integration mostly shows the price assumptions.** With
-   placeholder neighbour prices above Jordan's gas cost, the model runs its
-   CCGTs flat out for export (up to 20 TWh/yr), earning EUR 1-1.4 bn/yr but
-   raising CO2 to about 16 Mt. Exports fall in 2050 as old CCGTs retire.
-   This needs real neighbour prices or trade limits before it means much.
+1. **Building speed, not the target, sets the renewables share.** Every expansion run builds exactly its cap. The share in 2030 (44%) is well above JESS's floor (>30%). New solar is cheaper than gas fuel alone at technology-data costs, so the cap is the most important assumption to check with Jordanian partners.
+2. **The official JESS fleets reach less than the least-cost fleets in our model**, and need grid reinforcement into Irbid (see *Two modes* above).
+3. **Batteries arrive earlier than in v0.1**, partly because they now hold spinning reserve: 0.5 GW in 2030 and 5 GW in 2050 under current policy; 17 GW for 90% renewables.
+4. **CO2 stays at 8-9 Mt/yr under current policy** even as renewables rise, because demand grows by half and Attarat (about 3.5 Mt/yr, take-or-pay) runs throughout.
+5. **Green hydrogen at Aqaba costs about EUR 4.5/kg (2040) and 3.7/kg (2050) off-grid**, or 3.3-3.6/kg if the hub is connected to the grid with a net-zero yearly exchange. The 2050 target needs about 54-60 GW of hub solar.
+6. **Regional integration mostly shows the price assumptions:** with placeholder neighbour prices the model exports up to 17 TWh/yr of gas power, earning about EUR 1.3 bn/yr, and CO2 rises to 14 Mt. It needs real prices or trade limits.
 
 ### Caveats on these results
 
-One weather year; overnight optimisation per year; no reserves or unit
-commitment; neighbour markets as flat prices; costs from European
-technology data at a 7.1% discount rate; build cap, stability limit and
-Attarat minimum are assumptions (see above).
+- one weather year (2024);
+- each year optimised separately from 2024, not as a connected pathway;
+- linearized unit commitment on aggregated plants;
+- new gas plants and storage hold reserve without commitment (optimistic);
+- neighbour markets as flat prices;
+- costs from European technology data at a 7.1% discount rate;
+- the build cap, stability limit and Attarat minimum are assumptions (see above).
 
 ### Where Jordanian collaborators could help most
 

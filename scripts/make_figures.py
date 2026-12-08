@@ -38,11 +38,11 @@ def style(ax):
 
 # ---------------------------------------------------------------- validation
 rows = [  # label, model GWh, NEPCO GWh   (2024)
-    ("Combined-cycle gas", 14942, 14082),
-    ("Attarat oil shale", 3664, 3672),
-    ("Solar (grid)", 2104, 2279),
+    ("Combined-cycle gas", 14356, 14082),     # v0.2 (8 Dec 2026)
+    ("Attarat oil shale", 3603, 3672),
+    ("Solar (grid)", 2226, 2279),
     ("Wind (grid)", 1639, 1797),
-    ("Peaking gas & steam", 44.3, 607.5),
+    ("Engines, gas turbines & steam", 570, 607.5),
 ]
 fig, ax = plt.subplots(figsize=(9, 4.6), dpi=150)
 h = 0.34
@@ -69,16 +69,24 @@ fig.savefig(OUT / "validation_2024.png", facecolor="white", bbox_inches="tight",
 
 # ---------------------------------------------------------- renewables share
 years = [2030, 2040, 2050]
-cp = [39.8, 60.4, 69.4]          # current policy, JESS basis
-hr = [58.6, 74.7, 89.8]          # high renewables
+cp = [44.2, 62.7, 70.0]          # current policy, JESS basis (v0.2, 8 Dec 2026)
+hr = [60.8, 75.8, 90.0]          # high renewables
+# Official JESS plans run in dispatch mode (same demand as the line of the same colour)
+plan_ref = ([2030, 2035], [30.8, 33.9])     # JESS Reference plan   (demand as current policy)
+plan_opt = ([2030, 2035], [29.0, 51.5])     # JESS Optimistic plan  (demand as high renewables)
 tgt_x, tgt_y = [2030, 2035, 2040, 2050], [30, 40, 40, 40]   # JESS floor (current policy)
 fig, ax = plt.subplots(figsize=(8, 4.6), dpi=150)
 ax.plot(tgt_x, tgt_y, color=GREY, linewidth=1.5, linestyle=(0, (4, 3)), zorder=2)
 ax.text(2050.6, 40, "JESS target\n(floor)", va="center", fontsize=9.5, color=TEXT2)
 for vals, col, name in [(hr, ORANGE, "High renewables"), (cp, BLUE, "Current policy")]:
-    ax.plot(years, vals, color=col, linewidth=2.2, solid_capstyle="round", zorder=3, label=name)
+    ax.plot(years, vals, color=col, linewidth=2.2, solid_capstyle="round", zorder=3,
+            label=f"{name} (least cost)")
     ax.scatter(years, vals, s=55, color=col, edgecolor="white", linewidth=2, zorder=4)
     ax.text(2050.6, vals[-1], f"{name}\n{vals[-1]:.0f}%", va="center", fontsize=9.5, color=TEXT)
+for (xs, ys), col, name in [(plan_opt, ORANGE, "JESS Optimistic plan"), (plan_ref, BLUE, "JESS Reference plan")]:
+    ax.plot(xs, ys, color=col, linewidth=1.4, linestyle=(0, (2, 2)), zorder=3)
+    ax.scatter(xs, ys, s=55, facecolor="white", edgecolor=col, linewidth=2, zorder=4,
+               label=f"{name} (fleet fixed)")
 ax.set_xticks(years)
 ax.set_xlim(2028.5, 2050.5)
 ax.set_ylim(0, 100)
@@ -90,7 +98,7 @@ style(ax)
 ax.legend(loc="upper left", frameon=False)
 fig.suptitle("Renewables share of electricity (JESS basis)", x=0.02, ha="left",
              fontsize=13, fontweight="bold")
-fig.text(0.02, 0.905, "Build rate, not the target, sets the share: current policy beats its floor every year",
+fig.text(0.02, 0.905, "Least-cost runs beat the JESS floor every year; the official JESS fleets reach less",
          fontsize=10, color=TEXT2)
 fig.subplots_adjust(left=0.08, right=0.80, top=0.83, bottom=0.08)
 fig.savefig(OUT / "renewables_share.png", facecolor="white", bbox_inches="tight", pad_inches=0.15)

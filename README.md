@@ -54,7 +54,11 @@ docs/        Documentation (MkDocs site): install, running, validation, scenario
   <img src="docs/images/renewables_share.png" alt="Renewables share by scenario, 2030-2050" width="80%">
 </p>
 
-The 2024 base year matches NEPCO's total generation to within 0.2%. In the future scenarios, **how fast solar and wind can be built, not the policy target, sets Jordan's renewables share**: under current policy the model reaches about 40% in 2030 and 69% in 2050, well above the strategy's 30-40% floor. Green hydrogen at Aqaba costs about EUR 3.3-4.5/kg in 2040-2050. Details, assumptions and caveats: [Validation](docs/validation.md) and [Scenarios](docs/scenarios.md).
+The 2024 base year matches NEPCO's total generation to within 0.2%, and every fuel type to within 10%; the peak is within 3%. In the future scenarios, **how fast solar and wind can be built, not the policy target, sets Jordan's renewables share**: under current policy the model reaches about 44% in 2030 and 70% in 2050, well above the strategy's floor.
+
+PyPSA-JO can also run an **official plan** with the fleet fixed (dispatch mode, like PyPSA-GB). With the JESS 2025-2035 fleets, our model reaches less renewables than the least-cost fleet for the same demand (31% against 44% in 2030), and needs grid reinforcement into Irbid. Green hydrogen at Aqaba costs about EUR 3.3-4.5/kg in 2040-2050.
+
+Details, assumptions and caveats: [Validation](docs/validation.md) and [Scenarios](docs/scenarios.md).
 
 ## Getting started
 
