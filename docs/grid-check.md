@@ -113,7 +113,17 @@ NEPCO publishes a *National Transmission Grid* map on its website. We read the 9
 - **Two 400 kV substations on NEPCO's map are not in OSM:** Azraq 400kV and Rashadiya 400kV. If they are in service, the model is missing two 400 kV nodes; the 400 kV lines through those areas are present. This is for a collaborator to check.
 - **The other 21 names not in OSM** are mostly 132 kV substations inside Amman, Zarqa and Sahab, plus a few plant connections (Masdar Solar, Nebras, Al-Fujeij Wind). They are within cities that the model already covers at 15 zones.
 
-`scripts/check_grid.py` reports this as section 8, and the names will label the substations on our maps.
+`scripts/check_grid.py` reports this as section 8. The names also label the substations on the detailed grid map:
+
+![Jordan's transmission grid in PyPSA-JO](images/grid_detail.png)
+
+The map is also saved as `docs/images/grid_detail.svg`, which stays sharp at any size and can go into a paper. To redraw it, download the place names (GeoNames, CC BY 4.0) and the borders and water (Natural Earth, public domain) once; the commands are at the top of `scripts/plot_grid_detail.py`. Then run:
+
+```bash
+python scripts/plot_grid_detail.py
+```
+
+The default shows towns of 5,000 people or more; `--min-population 3000` shows more villages.
 
 ## Sources
 

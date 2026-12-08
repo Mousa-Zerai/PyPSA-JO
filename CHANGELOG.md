@@ -40,6 +40,9 @@ All notable changes to PyPSA-JO. Versions follow [semantic versioning](https://s
 ### NEPCO map
 - `data/jordan/reference/nepco_map_substations.csv`: 90 substation names from NEPCO's transmission map, 67 located with OSM; grid check section 8; Amman West settled.
 
+### Maps
+- `scripts/plot_grid_detail.py`: a detailed grid map with 400/132 kV line routes, NEPCO substation names, towns from GeoNames (CC BY 4.0) and an Amman-Zarqa inset (`docs/images/grid_detail.png`).
+
 ## v0.1.0 (6 December 2026): first public version
 
 First complete version, built from public data only.

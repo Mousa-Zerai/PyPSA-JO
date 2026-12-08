@@ -180,3 +180,9 @@ New gas plants are not committed, so this part is an **ASSUMPTION** and is optim
 ## NEPCO transmission map (v0.2)
 
 `data/jordan/reference/nepco_map_substations.csv` holds the 90 substation names and voltages read from NEPCO's *National Transmission Grid* map (nepco.com.jo, read 8 December 2026). Coordinates come from OpenStreetMap (ODbL), using the PyPSA-Earth raw download, matched by name (55) or by location (12, marked ASSUMPTION). 23 names are not in OSM and have no coordinates. The map image is NEPCO's and is not redistributed. See [Grid check](grid-check.md) section 7.
+
+## Place names for maps (v0.2)
+
+GeoNames (www.geonames.org), the Jordan extract `JO.zip`, licensed **CC BY 4.0**. It gives the cities, towns and larger villages on `docs/images/grid_detail.png` (`scripts/plot_grid_detail.py`). It is downloaded to `data/external/` and not committed. Some names are changed from GeoNames' transliteration to the common English spelling (e.g. As Salt → Salt); the list is in the script.
+
+Borders, coastline, the Dead Sea and the Jordan River on the map come from Natural Earth 1:10m (public domain, naturalearthdata.com). They are downloaded to `data/external/` and not committed. Borders are shown for orientation only.
