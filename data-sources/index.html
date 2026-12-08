@@ -1,0 +1,1724 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An open-source power system model of Jordan, built on PyPSA-Earth">
+      
+      
+      
+        <link rel="canonical" href="https://mousa-zerai.github.io/PyPSA-JO/data-sources/">
+      
+      
+        <link rel="prev" href="../scenarios/">
+      
+      
+        <link rel="next" href="../limitations/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Data sources - PyPSA-JO</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#data-sources" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="PyPSA-JO" class="md-header__button md-logo" aria-label="PyPSA-JO" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyPSA-JO
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Data sources
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Mousa-Zerai/PyPSA-JO" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Mousa-Zerai/PyPSA-JO
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="PyPSA-JO" class="md-nav__button md-logo" aria-label="PyPSA-JO" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    PyPSA-JO
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Mousa-Zerai/PyPSA-JO" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Mousa-Zerai/PyPSA-JO
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install-mac/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation (Mac)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../running/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running the model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup notes and fixes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation (2024)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grid-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data sources
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gaps-found-phase-1-to-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gaps found (Phase 1 to 2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assumptions-in-datajordanpowerplantscsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assumptions in data/jordan/powerplants.csv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Assumptions in data/jordan/powerplants.csv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v02-step-3-plant-list-matched-to-nepco-2024-available-capacity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.2 step 3: plant list matched to NEPCO 2024 available capacity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#future-demand-and-targets-for-phase-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Future demand and targets (for Phase 3)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-limitations-of-the-2024-base-year" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limitations of the 2024 base year
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network-zones-phase-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network zones (Phase 3.1)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#base-year-2024-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Base-year (2024) assumptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-cite-gem-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to cite GEM data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v02-step-1-public-reference-data-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.2 step 1: public reference data (Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v02-step-4-demand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.2 step 4: demand
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v02-step-5-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.2 step 5: operations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nepco-transmission-map-v02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NEPCO transmission map (v0.2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#place-names-for-maps-v02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Place names for maps (v0.2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pypsa-ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyPSA ecosystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gaps-found-phase-1-to-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gaps found (Phase 1 to 2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assumptions-in-datajordanpowerplantscsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assumptions in data/jordan/powerplants.csv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Assumptions in data/jordan/powerplants.csv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v02-step-3-plant-list-matched-to-nepco-2024-available-capacity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.2 step 3: plant list matched to NEPCO 2024 available capacity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#future-demand-and-targets-for-phase-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Future demand and targets (for Phase 3)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-limitations-of-the-2024-base-year" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limitations of the 2024 base year
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network-zones-phase-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network zones (Phase 3.1)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#base-year-2024-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Base-year (2024) assumptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-cite-gem-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to cite GEM data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v02-step-1-public-reference-data-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.2 step 1: public reference data (Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v02-step-4-demand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.2 step 4: demand
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v02-step-5-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.2 step 5: operations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nepco-transmission-map-v02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NEPCO transmission map (v0.2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#place-names-for-maps-v02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Place names for maps (v0.2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="data-sources">Data sources<a class="headerlink" href="#data-sources" title="Permanent link">&para;</a></h1>
+<p>Every dataset PyPSA-JO uses, where it comes from, and what it is used for. <strong>Public data only.</strong> When you add or change data, add a row here.</p>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Link</th>
+<th>Year</th>
+<th>Licence</th>
+<th>Used for</th>
+<th>File(s) in PyPSA-JO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PyPSA-Earth default data bundles (land cover, elevation, protected areas, demand, cost data)</td>
+<td>https://github.com/pypsa-meets-earth/pypsa-earth</td>
+<td>2025-26</td>
+<td>various, see PyPSA-Earth docs</td>
+<td>whole workflow</td>
+<td>downloaded by PyPSA-Earth into <code>pypsa-earth/data/</code> (not committed)</td>
+</tr>
+<tr>
+<td>OpenStreetMap (via PyPSA-Earth)</td>
+<td>https://www.openstreetmap.org</td>
+<td>live</td>
+<td>ODbL 1.0</td>
+<td>grid: substations and line routes</td>
+<td><code>pypsa-earth/resources/JO/osm/</code> (not committed)</td>
+</tr>
+<tr>
+<td>ERA5 hourly single levels (Copernicus CDS)</td>
+<td>https://cds.climate.copernicus.eu</td>
+<td>2013 and 2024 weather</td>
+<td>CC-BY 4.0</td>
+<td>solar and wind profiles (Atlite cutout)</td>
+<td><code>pypsa-earth/cutouts/cutout-2013-era5.nc</code> (not committed)</td>
+</tr>
+<tr>
+<td>Za'ter &amp; Hodge (2026), <em>An Open Synthetic Test System for the Jordanian Transmission Grid</em> (HodgeLab jordan-model)</td>
+<td>https://arxiv.org/abs/2609.00388, https://github.com/HodgeLab/jordan-model</td>
+<td>2018 calibration</td>
+<td><strong>MIT</strong> (code and data); copyright notice kept in <code>data/jordan/reference/LICENSE-hodgelab</code></td>
+<td>reference substations and line lengths for the grid check; plant cross-check; validation benchmark</td>
+<td><code>data/jordan/reference/hodgelab_substations_2018.csv</code>, <code>data/jordan/reference/hodgelab_named_line_lengths.csv</code></td>
+</tr>
+<tr>
+<td>Global Energy Monitor: Global Oil and Gas Plant Tracker</td>
+<td>https://globalenergymonitor.org</td>
+<td>Jan 2026</td>
+<td>CC BY 4.0</td>
+<td>thermal plant units, capacities, coordinates, dates</td>
+<td><code>data/jordan/powerplants.csv</code></td>
+</tr>
+<tr>
+<td>Global Energy Monitor: Global Solar Power Tracker</td>
+<td>https://globalenergymonitor.org</td>
+<td>Feb 2026</td>
+<td>CC BY 4.0</td>
+<td>solar plants ≥1 MW</td>
+<td><code>data/jordan/powerplants.csv</code></td>
+</tr>
+<tr>
+<td>Global Energy Monitor: Global Wind Power Tracker</td>
+<td>https://globalenergymonitor.org</td>
+<td>Feb 2026</td>
+<td>CC BY 4.0</td>
+<td>wind farms</td>
+<td><code>data/jordan/powerplants.csv</code></td>
+</tr>
+<tr>
+<td>CEGCO website and annual reports</td>
+<td>https://cegco.com.jo</td>
+<td>2021-24</td>
+<td>public report</td>
+<td>retirement of Rehab (end 2021) and Risha (Oct 2022); Aqaba 3 x 130 MW, PPA ending late 2025</td>
+<td>notes in <code>data/jordan/powerplants.csv</code></td>
+</tr>
+<tr>
+<td>NEPCO annual reports (2018, 2022, 2023, 2024)</td>
+<td>https://www.nepco.com.jo</td>
+<td>2018-24</td>
+<td>public report</td>
+<td>peak load, purchased energy, line km by voltage, capacities</td>
+<td><code>data/jordan/reference/nepco_system_totals.csv</code></td>
+</tr>
+<tr>
+<td>NEPCO Annual Report 2024 (energy by company, peak, imports and exports)</td>
+<td>https://nepco.com.jo/store/DOCS/web/2024_EN.pdf</td>
+<td>2023-24</td>
+<td>public report</td>
+<td><strong>base-year validation targets</strong></td>
+<td><code>data/jordan/reference/nepco_2024_energy.csv</code></td>
+</tr>
+<tr>
+<td>DemandCast (Steijn, Goli &amp; Antonini 2025), via PyPSA-Earth</td>
+<td>https://arxiv.org/abs/2510.08000, https://zenodo.org/records/23924756</td>
+<td>hourly to 2024</td>
+<td>see Zenodo record</td>
+<td>hourly demand profile, 2024</td>
+<td>downloaded by PyPSA-Earth (<code>load_options: demcast</code>)</td>
+</tr>
+<tr>
+<td>NEPCO annual reports 2021, 2022, 2024 (multi-year tables)</td>
+<td>https://www.nepco.com.jo/store/DOCS/web/2024_EN.pdf (and 2021_EN, 2022_EN)</td>
+<td>2017-24</td>
+<td>public report</td>
+<td>energy by plant and by type, peak and minimum load, available capacity by type, line km, exports; back-cast targets (v0.2 step 6)</td>
+<td><code>data/jordan/reference/nepco_multiyear_2017_2024.csv</code></td>
+</tr>
+<tr>
+<td>JICA (2017) Data Collection Survey on Power Sector in Jordan</td>
+<td>https://openjicareport.jica.go.jp/pdf/12283693_01.pdf, https://openjicareport.jica.go.jp/pdf/12283693_02.pdf</td>
+<td>2014 data, 2017 forecast</td>
+<td>public report</td>
+<td>conductor and transformer standards, 2014 line km and MVA, 132 kV radial operation; demand forecast 2030-40 (low/medium/high)</td>
+<td><code>data/jordan/reference/jica_grid_standards.csv</code>, <code>data/jordan/reference/demand_forecasts.csv</code></td>
+</tr>
+<tr>
+<td>JICA (2023) preparatory survey on power system stability</td>
+<td>https://openjicareport.jica.go.jp/pdf/12348934.pdf</td>
+<td>2017-22</td>
+<td>public report</td>
+<td>outage minutes per customer (26 → 209), May 2021 blackout</td>
+<td><code>data/jordan/reference/reliability_outages.csv</code></td>
+</tr>
+<tr>
+<td>HodgeLab jordan-model thermal parameters</td>
+<td>https://github.com/HodgeLab/jordan-model (src/annual_pcm_v2.py, commit 016359b)</td>
+<td>2018</td>
+<td><strong>MIT</strong></td>
+<td>heat rates, Pmin, min up/down times (engineering estimates, not NEPCO data)</td>
+<td><code>data/jordan/reference/hodgelab_thermal_parameters_2018.csv</code></td>
+</tr>
+<tr>
+<td>MEMR annual report 2024 (as reported by Jordan Times and Zawya)</td>
+<td>https://www.memr.gov.jo</td>
+<td>2024</td>
+<td>public report</td>
+<td>generation mix, renewable capacities</td>
+<td><code>data/jordan/reference/nepco_system_totals.csv</code></td>
+</tr>
+<tr>
+<td>Interconnector capacities and status (NEPCO interconnection page; MEMR 2024 report via Zawya; Jordan Times; Med-TSO JOSYTR project sheet; Arab News)</td>
+<td>https://nepco.com.jo/en/Interconnection.aspx</td>
+<td>2022-25</td>
+<td>public reports</td>
+<td>interconnector list (capacities, voltages, status, plans)</td>
+<td><code>data/jordan/interconnectors.csv</code></td>
+</tr>
+<tr>
+<td>Attarat plant dates (Power Magazine, Wikipedia, Enefit)</td>
+<td>see <code>powerplants.csv</code> notes</td>
+<td>2017-24</td>
+<td>public</td>
+<td>Attarat units: 2 x 235 MW net, COD Oct 2022 and May 2023</td>
+<td><code>data/jordan/powerplants.csv</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="gaps-found-phase-1-to-2">Gaps found (Phase 1 to 2)<a class="headerlink" href="#gaps-found-phase-1-to-2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Gap</th>
+<th>PyPSA-Earth default</th>
+<th>Public figure</th>
+<th>Fix</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Conventional fleet too large</td>
+<td>CCGT 4,123 MW + oil 3,210 MW</td>
+<td>about 4.2 GW thermal in 2024 (our list); NEPCO 2022: 4,212 MW traditional available</td>
+<td><code>data/jordan/powerplants.csv</code> with <code>method: replace</code>; Rehab and Risha marked retired</td>
+<td><strong>done (to test)</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Attarat oil shale missing</td>
+<td>none</td>
+<td>470 MW net; about 15% of 2024 generation</td>
+<td>added as 'lignite' (ASSUMPTION)</td>
+<td><strong>done (to test)</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Demand is a 2030 projection</td>
+<td>29.2 TWh, 4,501 MW</td>
+<td>NEPCO 2024: purchased 22,723 GWh, exports 265.8 GWh, peak 4,100 MW. DemandCast 2024: 23,679 GWh, peak 4,035 MW</td>
+<td>DemandCast 2024 profile scaled by 0.948 to 22,457 GWh (purchases minus exports). Peak then about 3,830 MW (-7%)</td>
+<td><strong>done (to test)</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Wind output about half the real value</td>
+<td>2024 run: CF 16.1% (877 GWh)</td>
+<td>NEPCO 2024: 1,796.7 GWh from 621 MW (CF 32.9%)</td>
+<td>Site check: ERA5 at the farm cells gives only 4-10% for all turbines (ridge winds not resolved). Fix: wind speed x k in a copy of the cutout (<code>scripts/adjust_wind_cutout.py</code>); k = <strong>(fill in)</strong>. An output multiplier was rejected: about 2.1x would exceed rated power in 5.5% of hours</td>
+<td><strong>in progress</strong></td>
+</tr>
+<tr>
+<td>4b</td>
+<td>Solar output too low</td>
+<td>2024 run: CF 18.2% (1,405 GWh)</td>
+<td>NEPCO 2024: 2,278.6 GWh from 992 MW (CF 26.2%)</td>
+<td>Cause: PyPSA-Earth's European correction 0.854 on fixed panels. Fix: single-axis tracking + correction 0.957 (site check 27.3% → 26.2%)</td>
+<td><strong>done (to test)</strong></td>
+</tr>
+<tr>
+<td>4c</td>
+<td>Attarat runs all year</td>
+<td>2024 run: CF 100% (4,117 GWh)</td>
+<td>NEPCO 2024: 3,671.9 GWh (CF 89%)</td>
+<td><code>conventional: lignite: p_max_pu: 0.89</code></td>
+<td><strong>done (to test)</strong></td>
+</tr>
+<tr>
+<td>4d</td>
+<td>South Amman solar (38 MW) lost in the model</td>
+<td>model solar 880.7 MW vs list 919 MW</td>
+<td>n/a</td>
+<td><strong>Cause confirmed:</strong> the plant sits on OSM island bus 80, and PyPSA-Earth's default <code>p_threshold_drop_isolated: 20</code> deletes islands under 20 MW together with their generators (and load). Fix: <code>p_threshold_drop_isolated: false</code>, so the island is merged instead. The proper fix is still to map the missing line in OSM</td>
+<td><strong>done (to test)</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Grid: islands, Risha line lost, coarse clusters</td>
+<td>Phase 1: island JO1 0 with about 2% of demand; 6 nodes</td>
+<td><strong>Grid check (5 Dec 2026): OSM is good.</strong> 132 kV 3,843 km vs NEPCO 3,983 (-4%); 400 kV 1,826 vs 1,906 (-4%). 11 of 16 high-confidence HodgeLab substations within 5 km; the other 5 are within 5-14 km (coordinate differences, e.g. HodgeLab's Risha point is about 14 km from the real station). The two islands are single substations next to the South Amman and Muaqqar solar farms with their connecting lines missing in OSM</td>
+<td><code>s_threshold_fetch_isolated: 0.05</code> merges the islands into the main grid; clusters raised to 10. The proper fix is mapping the two short lines in OSM</td>
+<td><strong>done (to test)</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>No interconnectors</td>
+<td>none</td>
+<td>NEPCO 2024: import from Egypt 264 GWh; exports 265.8 GWh (Iraq 175.3, Palestine 90.5, Syria 0)</td>
+<td><code>data/jordan/interconnectors.csv</code> (6 links: Egypt 550 MW, Iraq phase 1 40 MW and phase 2 200 MW, Palestine 80 MW, Syria 800 MW idle, Saudi 1,000 MW planned). Base year: fixed flat flows added by <code>scripts/add_interconnectors.py</code>. Phase 3: real links with capacities</td>
+<td><strong>done (base year)</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>GEM lists West Bank and Israeli projects under "Jordan"</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>removed 56 projects (211.6 MW) by name</td>
+<td>done</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Distributed solar</td>
+<td>n/a</td>
+<td>NEPCO 2024 transmission solar 992 MW; GEM ≥1 MW in Jordan about 1,470 MWac</td>
+<td><strong>Decision: follow NEPCO's accounts.</strong> Base year uses transmission-connected plants only (<code>grid_level</code> column; v0.1: 919 MWac, −7% vs 992; v0.2 step 3: 976 MWac, −1.6%) and demand net of distribution solar. <code>--grid-level all</code> keeps the full list for later</td>
+<td><strong>done</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="assumptions-in-datajordanpowerplantscsv">Assumptions in <code>data/jordan/powerplants.csv</code><a class="headerlink" href="#assumptions-in-datajordanpowerplantscsv" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Engines (IPP3, IPP4)</strong> use the <code>OCGT</code> carrier, with engine efficiencies of 44-45.5%.</li>
+<li><strong>Aqaba steam units</strong> use the <code>OCGT</code> carrier with a steam efficiency of 33.5%. They burn gas or HFO; PyPSA-Earth has no gas-steam carrier.</li>
+<li><strong>Attarat oil shale</strong> uses the <code>lignite</code> carrier with an efficiency of 38% (Alshwawra et al. 2023; v0.1 assumed 35%). Lignite costs and emissions are a placeholder until oil-shale values are added.</li>
+<li><strong>Efficiencies</strong> come from the heat-rate ranges in Za'ter &amp; Hodge (2026): CCGT 6,400-6,700 Btu/kWh, engines 7,500-8,000, steam 10,200, old GTs 11,000-11,500.</li>
+<li><strong>Solar capacities</strong> given in MWp were converted to MWac with a DC/AC ratio of 1.2 (same as HodgeLab).</li>
+<li><strong>IPP3</strong> is placed at the Al Manakher site; GEM's point is in central Amman.</li>
+<li><strong>Samra</strong> uses GEM unit capacities (1,241 MW total). HodgeLab's 2018 model used 1,150 MW available.</li>
+</ul>
+<h3 id="v02-step-3-plant-list-matched-to-nepco-2024-available-capacity">v0.2 step 3: plant list matched to NEPCO 2024 available capacity<a class="headerlink" href="#v02-step-3-plant-list-matched-to-nepco-2024-available-capacity" title="Permanent link">&para;</a></h3>
+<p><code>python scripts/check_capacity.py</code> compares the plant list with NEPCO Annual Report 2024, Table (4). It writes <code>data/jordan/reference/crosscheck_capacity_2024.csv</code>, and a test keeps every type within 5%.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>NEPCO 2024 (MW)</th>
+<th>v0.1 (MW)</th>
+<th>v0.2 (MW)</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steam</td>
+<td>830</td>
+<td>860</td>
+<td>830</td>
+<td>Aqaba units 130 → 120 MW (NEPCO available steam 360 MW when Aqaba was the only steam plant)</td>
+</tr>
+<tr>
+<td>Gas turbines</td>
+<td>60</td>
+<td>0</td>
+<td>60</td>
+<td>Risha 60 MW kept in 2024</td>
+</tr>
+<tr>
+<td>Combined cycle</td>
+<td>2,739</td>
+<td>2,499</td>
+<td>2,739</td>
+<td>Rehab 240 MW kept in 2024</td>
+</tr>
+<tr>
+<td>Diesel engines</td>
+<td>814</td>
+<td>814</td>
+<td>814</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Wind</td>
+<td>621</td>
+<td>621</td>
+<td>621</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Solar (transmission)</td>
+<td>992</td>
+<td>919</td>
+<td>976</td>
+<td>see the list below</td>
+</tr>
+<tr>
+<td>Hydro</td>
+<td>3.6</td>
+<td>0</td>
+<td>0</td>
+<td>left out on purpose (see below)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>CONFLICT, Rehab and Risha.</strong> CEGCO reports both as retired (Rehab at the end of 2021, Risha in October 2022). NEPCO 2024 still counts them in available capacity, and Table (10) names both among the units supplying the 2024 peak.</li>
+<li><strong>ASSUMPTION:</strong> follow NEPCO for the 2024 base year. Both get <code>DateOut 2025</code>, so they are not in the future scenarios.</li>
+<li>Rehab has an efficiency of 0.30 (HodgeLab heat rate), so it runs rarely, as it did in reality: CEGCO sold 25 GWh in 2024.</li>
+<li><strong>Solar:</strong></li>
+<li>Baynouna is 200 MWac (Salah et al. 2023, Table 1), up from 167 MW. GEM's 200 MW was already the AC rating.</li>
+<li>Two wheeling projects from Salah Table 1 were added: Madaba (Invest Bank, 40 MW) and Zarqa (WAJ, 50 MW), both from 2022. <strong>ASSUMPTION:</strong> they are placed at the town centres, because the exact sites are not public.</li>
+<li>Al Ward Al Kabir (66 MW) now has <code>DateIn 2025</code>. GEM gives no start year and the plant is not in Salah's list of projects of 40 MW or more up to 2022. <strong>ASSUMPTION:</strong> not operating in 2024.</li>
+<li><strong>Left out on purpose:</strong></li>
+<li>hydro: King Talal 3.6 MW, about 21 GWh or 0.1% of supply;</li>
+<li>Ghabawi landfill biogas, 3.5-7 MW;</li>
+<li>the 23 MW / 12.6 MWh battery from 2019.</li>
+</ul>
+<p>All three are too small to change results. Hydro would need PyPSA-Earth's inflow data.
+- <strong>Excluded:</strong> Qatrana Cement 50 MW (captive industrial plant); hydro and biogas (about 24 MW in total, e.g. King Talal, Khirbet Samra). These are to add later.
+- <strong>Gas price</strong> is set to 22.1 EUR/MWh (thermal), from about 7 USD/MMBtu landed (2024). Oil shale keeps PyPSA-Earth's lignite fuel cost. Attarat is a take-or-pay contract (about 0.14-0.17 USD/kWh), so in practice it runs whenever available; the model gets the same result through its low fuel cost and the 89% availability cap.</p>
+<h2 id="future-demand-and-targets-for-phase-3">Future demand and targets (for Phase 3)<a class="headerlink" href="#future-demand-and-targets-for-phase-3" title="Permanent link">&para;</a></h2>
+<p><code>data/jordan/future_demand_and_targets.csv</code> collects, with sources:
+- <strong>Policy targets:</strong> renewables 27% (2024) → &gt;30% (2030) → 40% (2035, JESS reference) or 50% by 2033 (JESS optimistic); new CCGT 2027-30; losses 8% by 2035; time-of-use tariffs from Sept 2026; storage including pumped storage.
+- <strong>Green hydrogen:</strong> commercial from 2030; 500 kt H2/yr by 2035 (JESS); ammonia export 3 / 6 / 13 Mt/yr (2030 / 2040 / 2050); 8 / 22 / 47 GW of renewables for hydrogen; first $1bn green ammonia project in Aqaba (2030).
+- <strong>Water:</strong> the Aqaba-Amman project (300 MCM/yr, about 2029) uses <strong>2,606 GWh/yr</strong> (about 12% of 2024 demand), 28% of it from its own 281 MWp solar plant. Agriculture and water pumping used 2,900 GWh in 2024.
+- <strong>Fuel:</strong> landed gas about 7 USD/MMBtu (2024); domestic Risha gas offered at 3.6 USD/MMBtu; Attarat PPA about 0.14-0.17 USD/kWh.
+- <strong>Demand growth (added Phase 3.2):</strong> JESS final electricity consumption, reference 1,963 → 2,415 → 2,716 ktoe (2025 → 2030 → 2035) and optimistic 3,182 → 4,574 ktoe (2030 → 2035).
+- <strong>Storage (added Phase 3.2):</strong> Mujib pumped hydro 450 MW x 7 h, operation by 2032.</p>
+<p>How these are used, with every scenario assumption: <a href="../scenarios/">scenarios.md</a>.</p>
+<h2 id="known-limitations-of-the-2024-base-year">Known limitations of the 2024 base year<a class="headerlink" href="#known-limitations-of-the-2024-base-year" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Limitation</th>
+<th>Effect</th>
+<th>Possible fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engines (IPP3, IPP4) and Aqaba run much less than in reality (45 vs 608 GWh)</td>
+<td>Gas CCGT +6%</td>
+<td>NEPCO runs them for reserves, peaks and voltage support, which a cost-only dispatch ignores. Add a reserve requirement or must-run blocks; check the peak shape</td>
+</tr>
+<tr>
+<td>Peak 9.5% low (3-hour average vs hourly NEPCO peak; DemandCast shape)</td>
+<td>Less need for peaking plants</td>
+<td>Use NEPCO hourly load if a collaborator can share it</td>
+</tr>
+<tr>
+<td>Wind still 8.6% low with k = 1.26</td>
+<td>Gas a bit high</td>
+<td>Fine-tune k with farm-level output data</td>
+</tr>
+<tr>
+<td>Solar 8.3% low</td>
+<td>Capacity 919 vs 992 MW in NEPCO's figures</td>
+<td>Check which plants NEPCO counts as transmission-connected</td>
+</tr>
+<tr>
+<td>Flat interconnector flows</td>
+<td>No hourly trading</td>
+<td>Real links with prices in Phase 3</td>
+</tr>
+<tr>
+<td>2 OSM lines missing (South Amman, Muaqqar solar)</td>
+<td>Handled by merging the islands</td>
+<td>Map the lines in OSM</td>
+</tr>
+<tr>
+<td>~~Lines at 100% of rating in the base year~~ <strong>resolved in v0.2 step 2:</strong> with NEPCO's standard 132 kV conductor (219 MVA/circuit) the base year runs at the 0.7 planning margin with no load shedding</td>
+<td>Was: 132 kV corridors into Irbid congested (160 GWh load shedding) at 0.7 with the default 147 MVA conductor</td>
+<td>NEPCO seasonal line ratings and operating limits</td>
+</tr>
+<tr>
+<td>Demand spread by land area within each district (GADM level 2)</td>
+<td>Small desert zones get a little phantom demand</td>
+<td>A population-weighted method, or NEPCO substation loads</td>
+</tr>
+</tbody>
+</table>
+<h2 id="network-zones-phase-31">Network zones (Phase 3.1)<a class="headerlink" href="#network-zones-phase-31" title="Permanent link">&para;</a></h2>
+<p>The model uses <strong>15 named zones</strong> (<code>data/jordan/zones.csv</code>, PyPSA-GB style) instead of k-means clusters: Aqaba, Quweira, Ma'an, Tafila, Qatrana, Attarat, Amman South, Amman, East Amman, Zarqa, Mafraq, Irbid, Jordan Valley, Azraq, Risha. <code>scripts/make_busmap.py</code> assigns each substation to its nearest zone anchor. Three PyPSA-Earth settings were needed for this:
+- <code>remove_stubs: false</code>: otherwise dead-end substations (Risha, Attarat, Azraq) are folded into upstream nodes before the zones are applied.
+- <code>gadm_layer_id: 2</code> (districts): PyPSA-Earth spreads demand by land area, and governorates such as Amman and Zarqa reach far into the eastern desert.
+- <code>lines: s_max_pu: 0.7</code> for the base year, as in the future scenarios (v0.2 step 2; v0.1 used 1.0).</p>
+<h2 id="base-year-2024-assumptions">Base-year (2024) assumptions<a class="headerlink" href="#base-year-2024-assumptions" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Weather year = 2024</strong> (new ERA5 cutout), the same year as demand and the fleet.</li>
+<li><strong>Snapshots end on 2024-12-31 21:00 UTC</strong>, where DemandCast's 2024 series ends (2 hours short).</li>
+<li><strong>Demand</strong> is the DemandCast profile scaled to 22,457 GWh (NEPCO purchases minus exports). The profile shape and peak are DemandCast's.</li>
+<li><strong>Dispatch only:</strong> no new generators, storage or lines (<code>extendable_carriers</code> empty, <code>ll: v1.0</code>); costs from the 2025 technology-data file.</li>
+<li><strong>Interconnectors as fixed flat flows</strong> (2024 annual totals spread evenly). Import (264 GWh) and exports (266 GWh) roughly cancel out, so they barely change the generation mix.</li>
+<li><strong><code>grid_level</code></strong> (transmission or distribution) for solar is our classification of which plants are utility PPAs connected to NEPCO's grid. Please correct it if you know better.</li>
+</ul>
+<h2 id="how-to-cite-gem-data">How to cite GEM data<a class="headerlink" href="#how-to-cite-gem-data" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Global Energy Monitor, Global Oil and Gas Plant Tracker / Global Solar Power Tracker / Global Wind Power Tracker, 2026 releases, CC BY 4.0.</p>
+</blockquote>
+<h2 id="v02-step-1-public-reference-data-dec-2026">v0.2 step 1: public reference data (Dec 2026)<a class="headerlink" href="#v02-step-1-public-reference-data-dec-2026" title="Permanent link">&para;</a></h2>
+<p>Gathered without collaborators. Every row in the reference CSVs gives its source table and link.</p>
+<ul>
+<li><strong>Capacity cross-check 2024</strong> (<code>data/jordan/reference/crosscheck_capacity_2024.csv</code>): the model fleet matches NEPCO Table 4 for wind and engines. It is 240 MW low on combined cycle and 139 MW low on transmission solar. It is missing the 60 MW gas turbines and 3.6 MW hydro. These are fixed in step 3.</li>
+<li><strong>Old forecasts run high:</strong> the JICA 2017 medium forecast for 2024 (25,588 GWh) is 12.6% above the actual 22,723 GWh. <strong>ASSUMPTION:</strong> use older forecasts as upper bounds only.</li>
+<li><strong>Minimum load</strong> is 1,040 to 1,350 MW (2017-24). This sets how much wind and solar can run at night and midday, so it matters for the stability limit.</li>
+<li><strong>132 kV is run radially</strong> (JICA 2017) to limit short-circuit levels. A meshed 132 kV model overstates transfer capacity.</li>
+<li><strong>Reliability is getting worse:</strong> outage minutes per customer rose from 26 (2017) to 209 (2022).</li>
+<li><strong>Not verified yet:</strong> the NEPCO 2021 forecast (28.2 TWh in 2030, 38.3 TWh in 2040) is quoted from Salah et al. (2023); the original NEPCO document is still to be found.</li>
+</ul>
+<h2 id="v02-step-4-demand">v0.2 step 4: demand<a class="headerlink" href="#v02-step-4-demand" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Demand paths:</strong> NEPCO's long-term load forecast (medium case, Momani &amp; Alhmoud 2023, Table 4, CC BY) and JICA (2017) are added as <code>nepco_ltlf</code> (low) and <code>jica_2017</code> (high) next to the JESS paths. The source numbers are in <code>data/jordan/reference/demand_forecasts.csv</code>. <strong>ASSUMPTION:</strong> each forecast's growth relative to its own 2024 value is applied to actual 2024 demand.</li>
+<li><strong>Distribution solar as an hourly profile</strong> (<code>scripts/distribution_solar.py</code>). NEPCO's demand is net of 1,320.8 MW of distribution-level solar, but PyPSA-Earth's demand profile has a gross shape: it has no rooftop dip. In v0.1 this put the model's 2024 peak at noon in July, while NEPCO's peak was a winter evening. Now demand is grossed up by 2,650 GWh, and distribution solar is a fixed output at every bus.</li>
+</ul>
+<p><strong>ASSUMPTIONS:</strong>
+  - PyPSA-Earth's profile is a gross shape.
+  - Distribution solar is spread in proportion to demand.
+  - Its shape is the national average of the grid solar profiles, scaled to a 23% capacity factor.</p>
+<p>NEPCO's hourly load, and distribution-company data on rooftop output, would replace these assumptions.</p>
+<h2 id="v02-step-5-operations">v0.2 step 5: operations<a class="headerlink" href="#v02-step-5-operations" title="Permanent link">&para;</a></h2>
+<p><code>scripts/operations.py</code> sets how existing thermal plants are run. The settings are in <code>future.yaml</code> under <code>operations</code>, and the plant parameters are in <code>data/jordan/plant_operations.csv</code>.</p>
+<ul>
+<li><strong>Per-plant fuel cost.</strong> PyPSA-Earth gives every plant of a carrier one marginal cost, based on the carrier's default efficiency. In v0.1, Rehab (30% efficient) therefore cost the same as Samra (52%) and produced 1.2 TWh in 2024. In reality CEGCO sold 25 GWh. Now each plant's cost is fuel ÷ its own efficiency + VOM.</li>
+<li><strong>Outages,</strong> from JICA (2017) Table 5.4-1 (2014 data). Combined cycle uses Samra's rate (6.4% planned + forced), and steam uses Aqaba's (9.3%).</li>
+<li><strong>ASSUMPTION:</strong> engines are 94% available; there is no public outage data for them.</li>
+<li><strong>Linearized unit commitment.</strong> The minimum output, minimum up and down times, and start-up costs come from the HodgeLab SPEC (2018, MIT).</li>
+<li><strong>ASSUMPTION:</strong> the start-up cost unit is not stated in the source; it is read as USD per MW per start.</li>
+<li>Plants are matched to a type in the table by carrier and efficiency, because the clustered network has one generator per zone and carrier.</li>
+<li><strong>Spinning reserve.</strong> Committed plants must keep headroom of 0.145 × grid solar + wind capacity (232 MW in 2024). This follows JICA (2017) Table 5.5-2, which gives 245 MW of operating reserve for 1,694 MW of renewables.</li>
+<li><strong>Result, 2024 base year:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>v0.2 step 4</th>
+<th>v0.2 step 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engines and other peaking plants (NEPCO 607.5 GWh)</td>
+<td>55 GWh</td>
+<td>570 GWh (−6%)</td>
+</tr>
+<tr>
+<td>Combined cycle</td>
+<td>+5.2%</td>
+<td>+1.9%</td>
+</tr>
+<tr>
+<td>Attarat</td>
+<td>−0.2%</td>
+<td>−1.9%</td>
+</tr>
+</tbody>
+</table>
+<p>The base-year solve takes about 15 seconds.</p>
+<p><strong>Scenarios (8 Dec 2026).</strong> The scenarios use unit commitment and reserve too (<code>operations: in_scenarios: true</code>), at about 30% more CPU time. The first full run found a bug: only the existing plants could hold reserve, and the H2 hub's off-grid solar counted towards the need. That capped all new solar and wind, and the hydrogen runs for 2040 and 2050 failed. Now:</p>
+<ul>
+<li>only grid solar and wind set the reserve need;</li>
+<li>new gas plants and storage (batteries, pumped hydro) can also hold reserve.</li>
+</ul>
+<p>New gas plants are not committed, so this part is an <strong>ASSUMPTION</strong> and is optimistic. Regression tests are in <code>tests/test_operations.py</code>.</p>
+<h2 id="nepco-transmission-map-v02">NEPCO transmission map (v0.2)<a class="headerlink" href="#nepco-transmission-map-v02" title="Permanent link">&para;</a></h2>
+<p><code>data/jordan/reference/nepco_map_substations.csv</code> holds the 90 substation names and voltages read from NEPCO's <em>National Transmission Grid</em> map (nepco.com.jo, read 8 December 2026). Coordinates come from OpenStreetMap (ODbL), using the PyPSA-Earth raw download, matched by name (55) or by location (12, marked ASSUMPTION). 23 names are not in OSM and have no coordinates. The map image is NEPCO's and is not redistributed. See <a href="../grid-check/">Grid check</a> section 7.</p>
+<h2 id="place-names-for-maps-v02">Place names for maps (v0.2)<a class="headerlink" href="#place-names-for-maps-v02" title="Permanent link">&para;</a></h2>
+<p>GeoNames (www.geonames.org), the Jordan extract <code>JO.zip</code>, licensed <strong>CC BY 4.0</strong>. It gives the cities, towns and larger villages on <code>docs/images/grid_detail.png</code> (<code>scripts/plot_grid_detail.py</code>). It is downloaded to <code>data/external/</code> and not committed. Some names are changed from GeoNames' transliteration to the common English spelling (e.g. As Salt → Salt); the list is in the script.</p>
+<p>Borders, coastline, the Dead Sea and the Jordan River on the map come from Natural Earth 1:10m (public domain, naturalearthdata.com). They are downloaded to <code>data/external/</code> and not committed. Borders are shown for orientation only.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      PyPSA-JO contributors, MIT licence
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

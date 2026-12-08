@@ -1,0 +1,2302 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An open-source power system model of Jordan, built on PyPSA-Earth">
+      
+      
+      
+        <link rel="canonical" href="https://mousa-zerai.github.io/PyPSA-JO/scenarios/">
+      
+      
+        <link rel="prev" href="../grid-check/">
+      
+      
+        <link rel="next" href="../data-sources/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Scenarios - PyPSA-JO</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#future-scenarios-phase-3" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="PyPSA-JO" class="md-header__button md-logo" aria-label="PyPSA-JO" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyPSA-JO
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Scenarios
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Mousa-Zerai/PyPSA-JO" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Mousa-Zerai/PyPSA-JO
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="PyPSA-JO" class="md-nav__button md-logo" aria-label="PyPSA-JO" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    PyPSA-JO
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Mousa-Zerai/PyPSA-JO" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Mousa-Zerai/PyPSA-JO
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install-mac/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation (Mac)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../running/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running the model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup notes and fixes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation (2024)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grid-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenarios
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-each-step-does-and-the-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each step does, and the assumptions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What each step does, and the assumptions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#demand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demand
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aqaba-amman-water-conveyance-all-scenarios-from-2029" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aqaba-Amman water conveyance (all scenarios, from 2029)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#existing-fleet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Existing fleet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-model-may-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the model may build
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mujib-pumped-hydro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mujib pumped hydro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#real-world-limits-added-after-the-first-test-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real-world limits (added after the first test run)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interconnectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interconnectors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#green-hydrogen-hub-at-aqaba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Green hydrogen (hub at Aqaba)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-modes-expansion-and-dispatch-v02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two modes: expansion and dispatch (v0.2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distribution-solar-v02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distribution solar (v0.2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#demand-paths-v02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demand paths (v0.2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results-v02-8-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results (v0.2, 8 December 2026)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results (v0.2, 8 December 2026)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#official-plan-vs-least-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Official plan vs least cost
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-changed-from-v01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed from v0.1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-results-say" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the results say
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caveats-on-these-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caveats on these results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-jordanian-collaborators-could-help-most" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where Jordanian collaborators could help most
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pypsa-ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyPSA ecosystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-each-step-does-and-the-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each step does, and the assumptions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What each step does, and the assumptions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#demand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demand
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aqaba-amman-water-conveyance-all-scenarios-from-2029" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aqaba-Amman water conveyance (all scenarios, from 2029)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#existing-fleet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Existing fleet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-model-may-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the model may build
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mujib-pumped-hydro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mujib pumped hydro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#real-world-limits-added-after-the-first-test-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real-world limits (added after the first test run)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interconnectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interconnectors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#green-hydrogen-hub-at-aqaba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Green hydrogen (hub at Aqaba)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-modes-expansion-and-dispatch-v02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two modes: expansion and dispatch (v0.2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distribution-solar-v02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distribution solar (v0.2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#demand-paths-v02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demand paths (v0.2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results-v02-8-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results (v0.2, 8 December 2026)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results (v0.2, 8 December 2026)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#official-plan-vs-least-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Official plan vs least cost
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-changed-from-v01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed from v0.1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-results-say" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the results say
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caveats-on-these-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caveats on these results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-jordanian-collaborators-could-help-most" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where Jordanian collaborators could help most
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="future-scenarios-phase-3">Future scenarios (Phase 3)<a class="headerlink" href="#future-scenarios-phase-3" title="Permanent link">&para;</a></h1>
+<p>PyPSA-JO borrows PyPSA-GB's idea of <strong>named future scenarios</strong>. Each scenario
+is solved on its own for 2030, 2040 and 2050 ("overnight": the cheapest system
+for that year, given what already exists).</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>File</th>
+<th>In one line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current policy</td>
+<td><code>config/scenarios/current_policy.yaml</code></td>
+<td>JESS 2025-2035 reference pathway</td>
+</tr>
+<tr>
+<td>High renewables + storage</td>
+<td><code>high_renewables.yaml</code></td>
+<td>JESS optimistic pathway, batteries, Mujib pumped hydro early</td>
+</tr>
+<tr>
+<td>Green hydrogen (off-grid)</td>
+<td><code>green_hydrogen.yaml</code></td>
+<td>Current policy + export hydrogen hub at Aqaba on its own solar and wind</td>
+</tr>
+<tr>
+<td>Green hydrogen (grid)</td>
+<td><code>green_hydrogen_grid.yaml</code></td>
+<td>Same hub, allowed to draw up to 2 GW from the grid</td>
+</tr>
+<tr>
+<td>Regional integration</td>
+<td><code>regional_integration.yaml</code></td>
+<td>Current policy + two-way links to neighbour markets</td>
+</tr>
+</tbody>
+</table>
+<p>All scenarios start from <code>config/scenarios/future.yaml</code> (the defaults) and
+change only what makes them different.</p>
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>PyPSA-Earth (run once)                         scripts/run_scenario.py (per scenario and year)
+2024 base-year network, 15 zones  ───────────►  + demand growth, water conveyance, hydrogen
+costs_2030/2040/2050_elec.csv     ───────────►  + retirements, pipeline plants, Mujib
+                                                + what may be built (solar, wind, gas, batteries, lines)
+                                                + interconnectors, renewables-share minimum
+                                                → HiGHS → results/scenarios/&lt;scenario&gt;/&lt;year&gt;.nc
+</code></pre></div>
+<p>We do <strong>not</strong> rerun PyPSA-Earth for each scenario. A rerun builds the OSM grid,
+shapes and weather profiles again (about an hour each time) and they would be
+identical. Instead the script edits the validated base-year network with
+PyPSA's own API. This keeps the scenarios consistent with the base year that
+matches NEPCO's 2024 figures.</p>
+<h2 id="running">Running<a class="headerlink" href="#running" title="Permanent link">&para;</a></h2>
+<p>One-off, in the <code>pypsa-earth</code> folder: make the cost files (technology-data
+v0.15.0, converted to EUR/MW/yr by PyPSA-Earth, with our gas price).</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/Developer/pypsa-earth
+snakemake<span class="w"> </span>-j1<span class="w"> </span>resources/JO/costs_2030_elec.csv<span class="w"> </span>resources/JO/costs_2040_elec.csv<span class="w"> </span>resources/JO/costs_2050_elec.csv
+</code></pre></div>
+<p>Then, in the <code>pypsa-jo</code> folder:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>scripts/run_scenario.py<span class="w"> </span>current_policy<span class="w"> </span><span class="m">2030</span><span class="w"> </span>--dry-run<span class="w">   </span><span class="c1"># build only: check the printout</span>
+python<span class="w"> </span>scripts/run_scenario.py<span class="w"> </span>current_policy<span class="w"> </span><span class="m">2030</span><span class="w">             </span><span class="c1"># build and solve</span>
+</code></pre></div>
+<p>All 15 runs (5 scenarios x 3 years) in one go, overnight, keeping the Mac awake:</p>
+<div class="highlight"><pre><span></span><code>caffeinate<span class="w"> </span>-i<span class="w"> </span>./scripts/run_all_scenarios.sh
+python<span class="w"> </span>scripts/compare_scenarios.py<span class="w">     </span><span class="c1"># tables and chart: results/scenarios/comparison.*</span>
+</code></pre></div>
+<p>Finished runs are skipped, so the script can be stopped and started again.</p>
+<p>To recompute the summaries of finished runs without solving again (e.g.
+after the reporting changes):</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>scripts/run_scenario.py<span class="w"> </span>current_policy<span class="w"> </span><span class="m">2030</span><span class="w"> </span>--summarise-only
+</code></pre></div>
+<p>Results go to <code>results/scenarios/&lt;scenario&gt;/</code> (not committed):
+<code>&lt;year&gt;.nc</code> (the solved network), <code>&lt;year&gt;_summary.csv</code> (capacity and energy by
+technology) and <code>&lt;year&gt;_totals.csv</code> (cost, renewables share, CO2, load shedding).</p>
+<h2 id="what-each-step-does-and-the-assumptions">What each step does, and the assumptions<a class="headerlink" href="#what-each-step-does-and-the-assumptions" title="Permanent link">&para;</a></h2>
+<p>Every number below is in the YAML files and can be changed there.</p>
+<h3 id="demand">Demand<a class="headerlink" href="#demand" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>2030</th>
+<th>2035</th>
+<th>2040</th>
+<th>2050</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference (x 2024)</td>
+<td>1.23</td>
+<td>1.38</td>
+<td>1.56</td>
+<td>1.98</td>
+<td>JESS Final Report, Section 5.1: final electricity consumption 1,963 / 2,415 / 2,716 ktoe (2025 / 2030 / 2035)</td>
+</tr>
+<tr>
+<td>Optimistic (x 2024)</td>
+<td>1.62</td>
+<td>2.33</td>
+<td>2.70</td>
+<td>3.63</td>
+<td>JESS Section 6.1: 3,182 / 4,574 ktoe (2030 / 2035)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>ASSUMPTION: 2025 demand = 2024 (actual 2025 was 0.7% lower).</li>
+<li>ASSUMPTION: after 2035, reference growth continues at its 2030-2035 rate
+  (2.4%/yr) and optimistic growth slows to 3%/yr. JESS stops at 2035.</li>
+<li>ASSUMPTION: the hourly shape stays the 2024 DemandCast shape, so the peak
+  grows with energy. Time-of-use tariffs (from Sept 2026), electric vehicles
+  and more cooling would change the shape; not modelled yet.</li>
+<li>Growth applies to transmission-level demand in proportion to JESS final
+  consumption (ASSUMPTION: losses and the transmission share stay the same).</li>
+</ul>
+<h3 id="aqaba-amman-water-conveyance-all-scenarios-from-2029">Aqaba-Amman water conveyance (all scenarios, from 2029)<a class="headerlink" href="#aqaba-amman-water-conveyance-all-scenarios-from-2029" title="Permanent link">&para;</a></h3>
+<p>2,606 GWh/yr in total (ESIA 2025): 126.4 MW of desalination at Aqaba, the rest
+as pumping, shared equally by four stations along the Desert Highway
+(Quweira, Ma'an, Qatrana, Amman South: ASSUMPTION, approximate places), flat
+all year (ASSUMPTION). The project's own 281 MW of solar is added at Aqaba.</p>
+<h3 id="existing-fleet">Existing fleet<a class="headerlink" href="#existing-fleet" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Plants with a <code>DateOut</code> in <code>data/jordan/powerplants.csv</code> close after that
+  year (Aqaba units 3 to 5 after 2025).</li>
+<li>ASSUMPTION: gas plants also retire at 35 years. Samra CC1 (2006) goes
+  before 2050. Collaborators: real PPA end dates would be much better.</li>
+<li>Attarat (oil shale) runs to 2050 (30-year PPA from 2022/2023).</li>
+<li>Pipeline projects (<code>data/jordan/powerplants_pipeline.csv</code>) start at their
+  <code>DateIn</code>. ASSUMPTION: IPP8 CCGT from 2030 (JESS: CCGT expansion
+  2027-2030); Masdar's 1 GW wind farm only in the high-renewables scenario.</li>
+</ul>
+<h3 id="what-the-model-may-build">What the model may build<a class="headerlink" href="#what-the-model-may-build" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Solar and onshore wind at every zone, up to PyPSA-Earth's land potential
+  minus what exists. New solar is priced as single-axis tracking PV, matching
+  the calibrated profiles.</li>
+<li>CCGT and OCGT at zones that already have gas plants (gas pipeline access).</li>
+<li>Batteries (4 hours, as in Jordan's BESS tenders) at four zones: Ma'an,
+  Amman, Zarqa, Irbid. ASSUMPTION, for solve time: batteries at all 15 zones
+  made HiGHS about ten times slower in tests. Inside Jordan the grid is
+  rarely congested, so the location matters little for the totals.</li>
+<li>Lines: planning margin <code>s_max_pu</code> 0.7 (PyPSA-Earth default, stands in for
+  N-1). Lines may be reinforced at technology-data cost, up to +25% (2030),
+  +50% (2040), +75% (2050) of today's MW x km (ASSUMPTION).</li>
+<li>Costs: PyPSA/technology-data v0.15.0 for the scenario year, 7.1% discount
+  rate (PyPSA-Earth default; ASSUMPTION, Jordan's cost of capital may be
+  higher), gas 22.1 EUR/MWh in every year (ASSUMPTION; see
+  <code>data/jordan/future_demand_and_targets.csv</code>).</li>
+</ul>
+<h3 id="mujib-pumped-hydro">Mujib pumped hydro<a class="headerlink" href="#mujib-pumped-hydro" title="Permanent link">&para;</a></h3>
+<p>450 MW x 7 hours (3,150 MWh), closed loop, at 31.44 N 35.82 E (MEMR 2024; GEM;
+Energy Action Plan 2025-2035). From 2032 in all scenarios, from 2030 in high
+renewables. Round-trip efficiency 75% (ASSUMPTION, technology-data). Its size
+is fixed, not optimised.</p>
+<h3 id="real-world-limits-added-after-the-first-test-run">Real-world limits (added after the first test run)<a class="headerlink" href="#real-world-limits-added-after-the-first-test-run" title="Permanent link">&para;</a></h3>
+<p>The first 2030 test without these limits built 5.4 GW of new solar and wind
+and reached 62% renewables, twice Jordan's plan. At technology-data costs,
+new tracking solar (about 19 EUR/MWh) beats gas fuel (about 50 EUR/MWh), so a
+pure cost optimiser replaces gas wherever it can. What holds Jordan back in
+reality is not in a cost model, so we add it as constraints (PyPSA
+<code>extra_functionality</code>, written with Linopy):</p>
+<p><strong>1. Renewables-share minimum, on JESS's basis.</strong> JESS counts all generation,
+including distribution-level and rooftop solar. Our model only sees the
+high-voltage grid. MEMR reports 26.9% renewables in 2024 out of more than
+25,000 GWh of total output (about 6,725 GWh). Grid solar + wind were 4,075 GWh
+(NEPCO), so ASSUMPTION, derived: about 2,650 GWh of distribution-level
+renewables (1,320.8 MW of customer-owned systems), growing with demand. The
+script turns the JESS target into the share grid solar and wind must reach.
+Since v0.2 this distribution solar is in the network as a fixed hourly output
+(see <em>Distribution solar</em> below), and the target counts its actual output.
+If the target cannot be met (e.g. because of the build cap), the shortfall
+costs 1,000 EUR/MWh and is reported instead of the solve failing.
+(Correction, Dec 2026: Phase 3 runs used 3,280 GWh, derived with NEPCO's
+purchases as the total. The target never bound, so capacities and costs are
+unchanged; only the reported JESS-basis shares fall by about 1-2 points.
+Recomputed with <code>--summarise-only</code>.)</p>
+<table>
+<thead>
+<tr>
+<th>JESS basis</th>
+<th>2030</th>
+<th>2035</th>
+<th>2040</th>
+<th>2050</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current policy (and hydrogen, regional)</td>
+<td>30%</td>
+<td>40%</td>
+<td>40%</td>
+<td>40%</td>
+</tr>
+<tr>
+<td>High renewables</td>
+<td>40%</td>
+<td>55%</td>
+<td>70%</td>
+<td>90%</td>
+</tr>
+</tbody>
+</table>
+<p>JESS sets &gt;30% by 2030 and 40% by 2035 (reference), 50% by 2033 / 55% by 2035
+(optimistic). ASSUMPTIONS: values after 2035, and high renewables at 40% in
+2030. The share is a floor: the model may go higher where that is cheaper.</p>
+<p><strong>2. Stability limit.</strong> At every time step, grid solar + wind may supply at
+most this share of demand plus storage charging (like Ireland's SNSP limit,
+75% today). It stands in for the need to keep enough synchronous plants
+running: the reason new renewable approvals were frozen in 2019.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>2030</th>
+<th>2040</th>
+<th>2050</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current policy (and hydrogen, regional)</td>
+<td>65%</td>
+<td>75%</td>
+<td>85%</td>
+</tr>
+<tr>
+<td>High renewables (grid-forming batteries assumed)</td>
+<td>75%</td>
+<td>90%</td>
+<td>no limit</td>
+</tr>
+</tbody>
+</table>
+<p>ASSUMPTION: NEPCO's stability studies would give the real numbers.
+Since v0.2 the limit counts distribution solar too, against gross demand
+(<code>distribution_solar: in_stability_limit: true</code>), because it also lowers
+system strength. This is stricter than v0.1 at midday; <code>false</code> gives the v0.1
+rule (grid solar and wind against grid demand).</p>
+<p><strong>3. Build cap.</strong> New grid solar + wind chosen by the model is limited to
+400 MW per year from 2025 in current policy (2.4 GW by 2030, 6.4 GW by 2040,
+10.4 GW by 2050) and 1,000 MW per year in high renewables. ASSUMPTION: Jordan
+built about 2.4 GW in 2014-2021 (about 350 MW/yr). Pipeline projects and the
+water project's solar are not counted.</p>
+<p><strong>4. Attarat take-or-pay.</strong> Attarat (oil shale, 470 MW) must run at least
+85% of the time (89% in 2024) in every scenario, because its 30-year PPA
+makes NEPCO pay for its output anyway. ASSUMPTION: the contract's real
+minimum offtake is not public.</p>
+<h3 id="interconnectors">Interconnectors<a class="headerlink" href="#interconnectors" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Most scenarios: the 2024 flows, flat (as in the base year).</li>
+<li>Regional integration: each neighbour is a market with one flat price
+  (ASSUMPTION, placeholder) behind a link of a given capacity: Egypt
+  (1.1 GW in 2030, 2 GW from 2040), Saudi Arabia (0.5 GW in 2030, 1 GW from
+  2035), Iraq (240 MW in 2030, 500 MW from 2040, export only), Syria/Lebanon
+  (250 MW in 2030, 800 MW from 2040, export only), Palestine (160 MW,
+  export only). With fixed prices Jordan exports whenever its own cost is
+  below the neighbour's price, so export volumes are an upper bound.
+  Collaborators: neighbour price data or annual trade limits would help most.</li>
+</ul>
+<h3 id="green-hydrogen-hub-at-aqaba">Green hydrogen (hub at Aqaba)<a class="headerlink" href="#green-hydrogen-hub-at-aqaba" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>2030</th>
+<th>2035</th>
+<th>2040</th>
+<th>2050</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H2 output (kt/yr)</td>
+<td>50</td>
+<td>500</td>
+<td>1,060</td>
+<td>2,300</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>2035: JESS (about 500 kt/yr). 2040 and 2050: hydrogen strategy ammonia
+  targets (6 Mt and 13 Mt NH3) at 0.177 t H2 per t NH3. 2030: ASSUMPTION
+  (first projects only).</li>
+<li>The hub has its own solar and wind (Aqaba solar profile, Quweira wind
+  profile; no land limit: ASSUMPTION), electrolysers and a hydrogen tank, and
+  delivers a flat output for ammonia (ASSUMPTION).</li>
+<li>Off-grid variant: no connection to the national grid. Grid variant: a
+  two-way connection of up to 2 GW. The hub may buy power in some hours and
+  sell its surplus solar and wind in others, but over the year it must sell
+  at least as much as it buys, so the grid's own renewables are not used up
+  for hydrogen (annual matching with additionality, ASSUMPTION; EU rules ask
+  for hourly matching from 2030).</li>
+<li>History (Dec 2026): the first version only applied the normal 40% share to
+  grid power used for hydrogen, so most of it came from gas. A second version
+  asked for 100% matching with grid solar + wind, but did not bind: the build
+  cap already pushes grid renewables above the target, so hydrogen simply
+  used renewables that were built for the grid anyway, and gas filled the gap
+  (CCGT +1.5 TWh, CO2 +0.6 Mt in 2030). Hence the net-zero exchange rule.</li>
+<li>Hydrogen cost (EUR/kg) in <code>compare_scenarios.py</code> = extra system cost
+  compared with current policy in the same year, divided by the hydrogen
+  delivered. It includes the hub's solar, wind, electrolysers and tank, and
+  for the grid variant the extra cost on the national grid.</li>
+</ul>
+<h2 id="two-modes-expansion-and-dispatch-v02">Two modes: expansion and dispatch (v0.2)<a class="headerlink" href="#two-modes-expansion-and-dispatch-v02" title="Permanent link">&para;</a></h2>
+<p>PyPSA-JO can answer two different questions.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Expansion mode (default)</th>
+<th>Dispatch mode (PyPSA-GB style)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td>What is the cheapest system under these rules?</td>
+<td>Does this official plan work, and what does it cost?</td>
+</tr>
+<tr>
+<td>Fleet</td>
+<td>Today's plants, minus retirements, plus whatever the optimiser builds</td>
+<td>Fixed to a plan in <code>data/jordan/planned_fleet.csv</code></td>
+</tr>
+<tr>
+<td>Optimised</td>
+<td>Investment and operation</td>
+<td>Operation only (unit commitment, reserve, storage, flows)</td>
+</tr>
+<tr>
+<td>Renewables target</td>
+<td>A rule (with a penalised shortfall)</td>
+<td>An outcome, reported</td>
+</tr>
+<tr>
+<td>Scenarios</td>
+<td><code>current_policy</code>, <code>high_renewables</code>, <code>green_hydrogen</code>, <code>green_hydrogen_grid</code>, <code>regional_integration</code></td>
+<td><code>jess_reference_plan</code>, <code>jess_optimistic_plan</code> (grid may be reinforced), <code>..._fixed_grid</code> (today's grid)</td>
+</tr>
+</tbody>
+</table>
+<p>The plans are the installed capacities of the JESS 2025-2035 Final Report: Reference (Figure 67, p. 125) and Optimistic (Figure 90), for every year from 2025 to 2035, taken from the data tables under the figures.</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>scripts/run_scenario.py<span class="w"> </span>jess_reference_plan<span class="w"> </span><span class="m">2030</span>
+python<span class="w"> </span>scripts/run_scenario.py<span class="w"> </span>current_policy<span class="w"> </span><span class="m">2030</span><span class="w">      </span><span class="c1"># same demand, least-cost fleet</span>
+</code></pre></div>
+<p>How a plan is put on the network:</p>
+<ul>
+<li>Existing plants after retirements are kept. The difference to the plan total is added as new plants: solar, wind and gas (as CCGT) go to the buses where today's plants of that kind are, in proportion to them (<strong>ASSUMPTION</strong>: the plan gives no locations).</li>
+<li>The plan's solar total includes distribution-level solar, so that part is subtracted first.</li>
+<li>Batteries are split over the four battery zones (4 h). Mujib pumped hydro must match the plan year.</li>
+<li>Committed projects from <code>powerplants_pipeline.csv</code> are not added, because the plan defines the fleet.</li>
+<li>The plan scenarios let the model add the cheapest line reinforcement (<code>dispatch_lines: optimise</code>), because JESS also invests in the grid. The <code>_fixed_grid</code> variants keep today's lines (<code>dispatch_lines: fixed</code>) and show where the plan would congest the grid.</li>
+<li>Load shedding stays available, so any shortfall in the plan shows up.</li>
+<li>The hydrogen hub is not covered yet.</li>
+<li>Plan years without a costs file (2035) use the nearest year's fuel and running costs (<strong>ASSUMPTION</strong>; dispatch needs no investment costs).</li>
+</ul>
+<p><strong>Results: JESS plans in dispatch mode (8 Dec 2026)</strong></p>
+<table>
+<thead>
+<tr>
+<th>JESS plan</th>
+<th>Year</th>
+<th>Grid</th>
+<th>Unmet demand (GWh)</th>
+<th>Lines added (GW·km)</th>
+<th>Curtailment (GWh)</th>
+<th>RE share, model (%)</th>
+<th>JESS target (%)</th>
+<th>CO₂ (Mt)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference</td>
+<td>2030</td>
+<td>today's</td>
+<td>19</td>
+<td>0</td>
+<td>126</td>
+<td>30.7</td>
+<td>33</td>
+<td>11.2</td>
+</tr>
+<tr>
+<td>Reference</td>
+<td>2030</td>
+<td>reinforced</td>
+<td>0</td>
+<td>13.4</td>
+<td>74</td>
+<td>30.8</td>
+<td>33</td>
+<td>11.2</td>
+</tr>
+<tr>
+<td>Reference</td>
+<td>2035</td>
+<td>today's</td>
+<td>79</td>
+<td>0</td>
+<td>223</td>
+<td>33.5</td>
+<td>40</td>
+<td>11.9</td>
+</tr>
+<tr>
+<td>Reference</td>
+<td>2035</td>
+<td>reinforced</td>
+<td>0</td>
+<td>20.5</td>
+<td>65</td>
+<td>33.9</td>
+<td>40</td>
+<td>11.7</td>
+</tr>
+<tr>
+<td>Optimistic</td>
+<td>2030</td>
+<td>today's</td>
+<td>443</td>
+<td>0</td>
+<td>103</td>
+<td>28.8</td>
+<td>35</td>
+<td>14.2</td>
+</tr>
+<tr>
+<td>Optimistic</td>
+<td>2030</td>
+<td>reinforced</td>
+<td>0.9</td>
+<td>33.9</td>
+<td>0.4</td>
+<td>29.0</td>
+<td>35</td>
+<td>14.0</td>
+</tr>
+<tr>
+<td>Optimistic</td>
+<td>2035</td>
+<td>today's</td>
+<td>2,889</td>
+<td>0</td>
+<td>2,287</td>
+<td>48.6</td>
+<td>55</td>
+<td>13.7</td>
+</tr>
+<tr>
+<td>Optimistic</td>
+<td>2035</td>
+<td>reinforced</td>
+<td>0</td>
+<td>141.9</td>
+<td>481</td>
+<td>51.5</td>
+<td>55</td>
+<td>13.6</td>
+</tr>
+</tbody>
+</table>
+<p>Findings:</p>
+<ol>
+<li><strong>The planned plants are adequate; today's grid is not.</strong> With today's lines, almost all unmet demand is in <strong>Irbid</strong> (zone JO0 11), plus a little in Mafraq, at all hours. With the cheapest reinforcement added, the unmet demand disappears. At the worst hour (Optimistic 2030), gas capacity was available but unused while the lines into Irbid were at their limit. The corridors into Irbid were already the bottleneck in v0.1.</li>
+<li><strong>Reinforcement also cuts curtailment.</strong> For the Optimistic plan in 2035 it falls from 2,287 to 481 GWh, so the grid matters for the renewables target too.</li>
+<li><strong>In our model, the JESS fleets fall short of JESS's own renewables targets:</strong> by 2 to 6 points for the Reference plan and 3.5 to 6 points for the Optimistic plan. A rough check for Reference 2035 suggests two causes of about equal size:</li>
+<li>Our total demand (about 37 TWh including distribution solar) is about 7% above JESS's implied total (13,961 GWh of renewables ÷ 40% = about 34.9 TWh).</li>
+<li>Our renewables output (about 12.6 TWh) is about 9% below JESS's 13,961 GWh (Figure 8).</li>
+</ol>
+<p>Possible reasons:
+   - Our demand path applies JESS growth to actual 2024 demand.
+   - Our capacity factors are calibrated to NEPCO 2024.
+   - The model applies the stability limit and curtailment.</p>
+<p><strong>ASSUMPTION / to check:</strong> these numbers are approximate. A like-for-like comparison needs JESS's own demand in GWh, which the report gives only in ktoe.</p>
+<h2 id="distribution-solar-v02">Distribution solar (v0.2)<a class="headerlink" href="#distribution-solar-v02" title="Permanent link">&para;</a></h2>
+<p>Distribution-level and rooftop solar (1,320.8 MW in 2024) is modelled as a
+fixed hourly output at every bus, set in the <code>distribution_solar</code> section of
+<code>config/scenarios/future.yaml</code>. Demand is grossed up by the same energy, so
+the grid sees the midday dip NEPCO sees (<code>scripts/distribution_solar.py</code>).</p>
+<ul>
+<li><strong>Capacity:</strong> by default it grows with the demand path (ASSUMPTION, as in
+  v0.1). Give a year map in MW to test faster rooftop growth.</li>
+<li><strong>Shape:</strong> the average of the grid solar profiles, scaled to a 23%
+  capacity factor (2,650 GWh / 1,320.8 MW).</li>
+<li><strong>Location:</strong> spread over buses in proportion to demand (ASSUMPTION).</li>
+</ul>
+<h2 id="demand-paths-v02">Demand paths (v0.2)<a class="headerlink" href="#demand-paths-v02" title="Permanent link">&para;</a></h2>
+<p><code>demand: path:</code> in <code>future.yaml</code> picks one of the growth paths. All are
+relative to 2024, and the sources are in
+<code>data/jordan/reference/demand_forecasts.csv</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Source</th>
+<th>2030</th>
+<th>2040</th>
+<th>2050</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reference</code> (default)</td>
+<td>JESS 2025-2035 reference</td>
+<td>x1.23</td>
+<td>x1.56</td>
+<td>x1.98</td>
+<td>central</td>
+</tr>
+<tr>
+<td><code>nepco_ltlf</code></td>
+<td>NEPCO long-term load forecast, medium case (Momani &amp; Alhmoud 2023, Table 4)</td>
+<td>x1.15</td>
+<td>x1.39</td>
+<td>x1.63</td>
+<td>low</td>
+</tr>
+<tr>
+<td><code>jica_2017</code></td>
+<td>JICA (2017) master plan, medium case</td>
+<td>x1.27</td>
+<td>x1.88</td>
+<td>x2.79</td>
+<td>high</td>
+</tr>
+<tr>
+<td><code>optimistic</code></td>
+<td>JESS optimistic (strong electrification)</td>
+<td>x1.62</td>
+<td>x2.70</td>
+<td>x3.63</td>
+<td>very high</td>
+</tr>
+</tbody>
+</table>
+<p>Two cautions on the forecasts:</p>
+<ul>
+<li>Actual 2024 demand was 5% above NEPCO's forecast for 2024, and 11% below JICA's.</li>
+<li>NEPCO expects the peak to grow faster than energy (7,642 MW in 2050). The model keeps the 2024 demand shape, so its peak grows only with energy (ASSUMPTION).</li>
+</ul>
+<h2 id="results-v02-8-december-2026">Results (v0.2, 8 December 2026)<a class="headerlink" href="#results-v02-8-december-2026" title="Permanent link">&para;</a></h2>
+<p>All 15 expansion runs (5 scenarios × 2030 / 2040 / 2050) and the 8 plan runs (dispatch mode) were rerun with everything from v0.2:</p>
+<ul>
+<li>the 132 kV line ratings;</li>
+<li>the plant list matched to NEPCO;</li>
+<li>distribution solar as an hourly profile;</li>
+<li>per-plant fuel costs and outages;</li>
+<li>linearized unit commitment and spinning reserve;</li>
+<li>the reserve fix.</li>
+</ul>
+<p>Every run was checked: no load shedding in the expansion runs, no missed renewables targets, and no hidden caps. Use the results to see directions and trade-offs, not as forecasts: they rest on public data and marked assumptions. Full tables: <code>python scripts/compare_scenarios.py</code>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>2030</th>
+<th>2040</th>
+<th>2050</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Current policy</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Grid demand (TWh)</td>
+<td>30.1</td>
+<td>37.5</td>
+<td>46.8</td>
+</tr>
+<tr>
+<td>Renewables share, JESS basis</td>
+<td>44%</td>
+<td>63%</td>
+<td>70%</td>
+</tr>
+<tr>
+<td>New grid solar + wind (GW, = build cap)</td>
+<td>2.4</td>
+<td>6.4</td>
+<td>10.4</td>
+</tr>
+<tr>
+<td>Batteries (GW, 4 h)</td>
+<td>0.5</td>
+<td>1.8</td>
+<td>5.0</td>
+</tr>
+<tr>
+<td>Curtailment (TWh)</td>
+<td>0.6</td>
+<td>0.9</td>
+<td>0.9</td>
+</tr>
+<tr>
+<td>System cost (EUR bn/yr)</td>
+<td>1.07</td>
+<td>1.24</td>
+<td>1.64</td>
+</tr>
+<tr>
+<td>CO2 (Mt/yr)</td>
+<td>9.3</td>
+<td>8.3</td>
+<td>8.6</td>
+</tr>
+<tr>
+<td><strong>High renewables</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Grid demand (TWh)</td>
+<td>38.9</td>
+<td>63.1</td>
+<td>83.9</td>
+</tr>
+<tr>
+<td>Renewables share, JESS basis</td>
+<td>61%</td>
+<td>76%</td>
+<td>90%</td>
+</tr>
+<tr>
+<td>New grid solar + wind (GW, = build cap)</td>
+<td>6.0</td>
+<td>16.0</td>
+<td>26.0</td>
+</tr>
+<tr>
+<td>Batteries (GW, 4 h)</td>
+<td>1.8</td>
+<td>6.1</td>
+<td>17.1</td>
+</tr>
+<tr>
+<td>Curtailment (TWh)</td>
+<td>0.8</td>
+<td>3.0</td>
+<td>6.0</td>
+</tr>
+<tr>
+<td>Lines added (GW·km)</td>
+<td>0</td>
+<td>324</td>
+<td>1,248</td>
+</tr>
+<tr>
+<td>System cost (EUR bn/yr)</td>
+<td>1.46</td>
+<td>2.35</td>
+<td>3.53</td>
+</tr>
+<tr>
+<td>CO2 (Mt/yr)</td>
+<td>8.9</td>
+<td>9.2</td>
+<td>7.6</td>
+</tr>
+<tr>
+<td><strong>Green hydrogen, off-grid</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hydrogen (kt/yr)</td>
+<td>50</td>
+<td>1,060</td>
+<td>2,300</td>
+</tr>
+<tr>
+<td>Hub solar / electrolysers (GW)</td>
+<td>1.5 / 0.8</td>
+<td>29.5 / 15.8</td>
+<td>59.6 / 32.2</td>
+</tr>
+<tr>
+<td>Hydrogen cost (EUR/kg)</td>
+<td>5.7</td>
+<td>4.5</td>
+<td>3.7</td>
+</tr>
+<tr>
+<td><strong>Green hydrogen, grid-connected</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hub solar / electrolysers (GW)</td>
+<td>1.8 / 0.3</td>
+<td>23.6 / 12.6</td>
+<td>53.8 / 29.8</td>
+</tr>
+<tr>
+<td>Hydrogen cost (EUR/kg)</td>
+<td>3.2</td>
+<td>3.6</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>Grid batteries (GW, 4 h)</td>
+<td>0.5</td>
+<td>2.7</td>
+<td>8.0</td>
+</tr>
+<tr>
+<td>CO2 (Mt/yr)</td>
+<td>9.3</td>
+<td>8.1</td>
+<td>7.6</td>
+</tr>
+<tr>
+<td><strong>Regional integration</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Net exports (TWh)</td>
+<td>8.3</td>
+<td>16.7</td>
+<td>4.3</td>
+</tr>
+<tr>
+<td>Net trade income (EUR bn/yr)</td>
+<td>0.62</td>
+<td>1.27</td>
+<td>0.65</td>
+</tr>
+<tr>
+<td>CO2 (Mt/yr)</td>
+<td>12.4</td>
+<td>14.2</td>
+<td>9.5</td>
+</tr>
+</tbody>
+</table>
+<p>Hydrogen cost = (system cost − current-policy system cost) ÷ hydrogen output.</p>
+<p><img alt="Renewables share by scenario, 2030-2050" src="../images/renewables_share.png" /></p>
+<p><img alt="Capacity and generation mix, all scenarios" src="../images/scenario_comparison.png" /></p>
+<h3 id="official-plan-vs-least-cost">Official plan vs least cost<a class="headerlink" href="#official-plan-vs-least-cost" title="Permanent link">&para;</a></h3>
+<p>Dispatch mode runs the JESS 2025-2035 fleets (Figures 67 and 90), with the grid reinforced where needed. Expansion mode builds the least-cost fleet for the same demand. The cost is the <em>comparable</em> system cost: running costs plus the annualised investment in everything new, including the plan's new plants, using the same cost data for both modes.</p>
+<table>
+<thead>
+<tr>
+<th>2030</th>
+<th>JESS Reference plan</th>
+<th>Least cost (current policy)</th>
+<th>JESS Optimistic plan</th>
+<th>Least cost (high renewables)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grid demand (TWh)</td>
+<td>30.1</td>
+<td>30.1</td>
+<td>38.9</td>
+<td>38.9</td>
+</tr>
+<tr>
+<td>Renewables share</td>
+<td>30.8%</td>
+<td>44.2%</td>
+<td>29.0%</td>
+<td>60.8%</td>
+</tr>
+<tr>
+<td>CO2 (Mt/yr)</td>
+<td>11.2</td>
+<td>9.3</td>
+<td>14.0</td>
+<td>8.9</td>
+</tr>
+<tr>
+<td>Comparable system cost (EUR bn/yr)</td>
+<td>1.29</td>
+<td>1.07</td>
+<td>1.77</td>
+<td>1.46</td>
+</tr>
+<tr>
+<td>What it adds</td>
+<td>gas, solar, 450 MW pumped hydro, 100 MW batteries</td>
+<td>1.4 GW wind, 1.0 GW solar, 0.5 GW batteries</td>
+<td>gas, solar, pumped hydro, 0.5 GW batteries</td>
+<td>2.2 GW wind, 3.8 GW solar, 1.8 GW batteries, 1.0 GW peaking gas</td>
+</tr>
+</tbody>
+</table>
+<p>In 2035, the Reference plan reaches 33.9% renewables at €1.50 bn/yr, and the Optimistic plan 51.5% at €2.74 bn/yr.</p>
+<p><strong>Reading this:</strong></p>
+<ul>
+<li><strong>In our model, the least-cost fleet is cleaner and cheaper than the official plan for the same demand.</strong> In 2030 it reaches 13-32 points more renewables, with 2-5 Mt/yr less CO2 and about €0.2-0.3 bn/yr lower cost.</li>
+<li><strong>The difference comes from what is built.</strong> The JESS plans add gas and pumped hydro; the least-cost runs add wind, solar and batteries.</li>
+<li><strong>This is a comparison under our assumptions, not a verdict on JESS.</strong> In particular:</li>
+<li>the build cap allows 400 MW/yr of solar and wind (1,000 MW/yr in high renewables);</li>
+<li>our cost data comes from European technology data at 7.1%, not from JESS's own investment figures (Figure 68);</li>
+<li>the plan's new plants are placed where today's plants are;</li>
+<li>JESS may have reasons outside the model: security of gas supply, contracts and Mujib's water role.</li>
+<li><strong>Checking costs against JESS's own investment figures</strong> is planned for step 7.</li>
+</ul>
+<h3 id="what-changed-from-v01">What changed from v0.1<a class="headerlink" href="#what-changed-from-v01" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>v0.1 → v0.2</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Renewables shares</td>
+<td>within 0-3 points</td>
+<td>the build cap sets them in almost every run</td>
+</tr>
+<tr>
+<td>System costs</td>
+<td>mostly +0 to 16%</td>
+<td>start-ups, spinning reserve, outages and real plant efficiencies</td>
+</tr>
+<tr>
+<td>CO2</td>
+<td>mostly a little lower; regional integration 2030: 15.4 → 12.4 Mt</td>
+<td>efficient plants run first; old plants like Rehab no longer run</td>
+</tr>
+<tr>
+<td>Batteries</td>
+<td>more, and earlier (current policy 2030: 0 → 0.5 GW)</td>
+<td>batteries now also hold spinning reserve</td>
+</tr>
+<tr>
+<td>Hydrogen cost</td>
+<td>unchanged (5.7 / 4.5 / 3.7 and 3.2 / 3.6 / 3.3 EUR/kg)</td>
+<td>the hub is off the grid or matched yearly</td>
+</tr>
+<tr>
+<td>Grid reinforcement</td>
+<td>appears from 2040 (current policy: 32 GW·km; high renewables 2050: 1,248 GW·km)</td>
+<td>132 kV lines are now NEPCO's conductor, and the 70% loading limit applies</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-the-results-say">What the results say<a class="headerlink" href="#what-the-results-say" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Building speed, not the target, sets the renewables share.</strong> Every expansion run builds exactly its cap. The share in 2030 (44%) is well above JESS's floor (&gt;30%). New solar is cheaper than gas fuel alone at technology-data costs, so the cap is the most important assumption to check with Jordanian partners.</li>
+<li><strong>The official JESS fleets reach less than the least-cost fleets in our model</strong>, and need grid reinforcement into Irbid (see <em>Two modes</em> above).</li>
+<li><strong>Batteries arrive earlier than in v0.1</strong>, partly because they now hold spinning reserve: 0.5 GW in 2030 and 5 GW in 2050 under current policy; 17 GW for 90% renewables.</li>
+<li><strong>CO2 stays at 8-9 Mt/yr under current policy</strong> even as renewables rise, because demand grows by half and Attarat (about 3.5 Mt/yr, take-or-pay) runs throughout.</li>
+<li><strong>Green hydrogen at Aqaba costs about EUR 4.5/kg (2040) and 3.7/kg (2050) off-grid</strong>, or 3.3-3.6/kg if the hub is connected to the grid with a net-zero yearly exchange. The 2050 target needs about 54-60 GW of hub solar.</li>
+<li><strong>Regional integration mostly shows the price assumptions:</strong> with placeholder neighbour prices the model exports up to 17 TWh/yr of gas power, earning about EUR 1.3 bn/yr, and CO2 rises to 14 Mt. It needs real prices or trade limits.</li>
+</ol>
+<h3 id="caveats-on-these-results">Caveats on these results<a class="headerlink" href="#caveats-on-these-results" title="Permanent link">&para;</a></h3>
+<ul>
+<li>one weather year (2024);</li>
+<li>each year optimised separately from 2024, not as a connected pathway;</li>
+<li>linearized unit commitment on aggregated plants;</li>
+<li>new gas plants and storage hold reserve without commitment (optimistic);</li>
+<li>neighbour markets as flat prices;</li>
+<li>costs from European technology data at a 7.1% discount rate;</li>
+<li>the build cap, stability limit and Attarat minimum are assumptions (see above).</li>
+</ul>
+<h3 id="where-jordanian-collaborators-could-help-most">Where Jordanian collaborators could help most<a class="headerlink" href="#where-jordanian-collaborators-could-help-most" title="Permanent link">&para;</a></h3>
+<p>In order of how much they would change the results:</p>
+<ol>
+<li><strong>How fast solar and wind can really be built</strong> (the 400 MW/yr cap) and
+   NEPCO's grid-connection plans: this sets the renewables share.</li>
+<li><strong>NEPCO's stability limits</strong> (largest share of solar + wind at any moment,
+   inertia and system-strength studies, plans for grid-forming storage).</li>
+<li><strong>Contract terms</strong>: Attarat's minimum offtake, end dates and take-or-pay
+   terms of the gas IPP PPAs (we assume 35-year lives).</li>
+<li><strong>Distribution-level and rooftop solar</strong> in 2024 and its growth (we
+   derive about 2.65 TWh from MEMR's 26.9% of over 25,000 GWh).</li>
+<li><strong>Neighbour prices or agreed trade volumes</strong> for Egypt, Saudi Arabia,
+   Iraq, Syria/Lebanon and Palestine.</li>
+<li><strong>Hydrogen project details</strong> for Aqaba: sites, sizes, start dates, land
+   limits, and whether projects will connect to the grid.</li>
+<li><strong>Costs in Jordan</strong>: recent solar, wind and battery tender prices, and the
+   cost of capital (we use European technology data at 7.1%).</li>
+<li><strong>Demand</strong>: NEPCO's own load forecast and how its shape may change (cooling,
+   electric vehicles, time-of-use tariffs from 2026).</li>
+</ol>
+<p>Each item is a number in <code>config/scenarios/*.yaml</code> or a CSV in
+<code>data/jordan/</code>, so it can be changed without touching the code.</p>
+<h2 id="known-limitations">Known limitations<a class="headerlink" href="#known-limitations" title="Permanent link">&para;</a></h2>
+<ul>
+<li>One weather year (2024) for every future year.</li>
+<li>Overnight optimisation per year: 2040 does not "remember" what 2030 built
+  (the user's choice; a myopic chain could be added later).</li>
+<li>No reserves or unit commitment (the base year already under-uses OCGTs).</li>
+<li>Neighbour markets are flat prices, not models of Egypt or Saudi Arabia.
+  With export prices above Jordan's gas cost, the model runs its CCGTs flat
+  out for export (first run: up to about 16 TWh/yr of extra gas generation),
+  so regional-integration exports and CO2 are upper bounds.</li>
+<li>In the reported "highest solar + wind share", the denominator includes
+  storage charging and grid power for hydrogen (as the stability limit does),
+  so solar + wind can exceed demand while batteries charge.</li>
+<li>No CO2 limit (Jordan has none); CO2 is reported only.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      PyPSA-JO contributors, MIT licence
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1268 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An open-source power system model of Jordan, built on PyPSA-Earth">
+      
+      
+      
+        <link rel="canonical" href="https://mousa-zerai.github.io/PyPSA-JO/grid-check/">
+      
+      
+        <link rel="prev" href="../validation/">
+      
+      
+        <link rel="next" href="../scenarios/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Grid check - PyPSA-JO</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#grid-check-v02-step-2" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="PyPSA-JO" class="md-header__button md-logo" aria-label="PyPSA-JO" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyPSA-JO
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Grid check
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Mousa-Zerai/PyPSA-JO" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Mousa-Zerai/PyPSA-JO
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="PyPSA-JO" class="md-nav__button md-logo" aria-label="PyPSA-JO" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    PyPSA-JO
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Mousa-Zerai/PyPSA-JO" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Mousa-Zerai/PyPSA-JO
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install-mac/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation (Mac)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../running/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running the model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup notes and fixes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation (2024)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid check
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-line-length-close-to-nepco" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Line length: close to NEPCO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-substations-two-thirds-found-within-5-km" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Substations: two-thirds found within 5 km
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-named-lines-mostly-consistent-with-one-location-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Named lines: mostly consistent, with one location question
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-green-corridor-is-already-in-the-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The Green Corridor is already in the grid
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-line-types-the-132-kv-rating-was-too-low-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Line types: the 132 kV rating was too low (changed)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-132-kv-is-operated-radially-not-modelled-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 132 kV is operated radially (not modelled yet)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-nepcos-transmission-map-90-named-substations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. NEPCO's transmission map: 90 named substations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pypsa-ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyPSA ecosystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-line-length-close-to-nepco" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Line length: close to NEPCO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-substations-two-thirds-found-within-5-km" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Substations: two-thirds found within 5 km
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-named-lines-mostly-consistent-with-one-location-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Named lines: mostly consistent, with one location question
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-green-corridor-is-already-in-the-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The Green Corridor is already in the grid
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-line-types-the-132-kv-rating-was-too-low-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Line types: the 132 kV rating was too low (changed)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-132-kv-is-operated-radially-not-modelled-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 132 kV is operated radially (not modelled yet)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-nepcos-transmission-map-90-named-substations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. NEPCO's transmission map: 90 named substations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="grid-check-v02-step-2">Grid check (v0.2 step 2)<a class="headerlink" href="#grid-check-v02-step-2" title="Permanent link">&para;</a></h1>
+<p>This page compares the transmission grid that PyPSA-Earth builds from OpenStreetMap (OSM) with public reference data. The check was run on <code>networks/JO/base.nc</code> from 5 December 2026. It has 91 buses, 98 lines and 10 transformers.</p>
+<p>To repeat it, run this from the <code>pypsa-jo</code> folder:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>scripts/check_grid.py
+</code></pre></div>
+<p>The script reads <code>../pypsa-earth/networks/JO/base.nc</code>, or <code>--network</code> if you give one. It writes its tables, a <code>summary.md</code> and a map (<code>grid_check_map.png</code>) to <code>results/JO/grid_check/</code>, which is not committed. It only reports and does not change the model.</p>
+<h2 id="1-line-length-close-to-nepco">1. Line length: close to NEPCO<a class="headerlink" href="#1-line-length-close-to-nepco" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Voltage</th>
+<th>Model route km</th>
+<th>Model km-circuit</th>
+<th>NEPCO 2024 km-circuit</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400 kV</td>
+<td>913</td>
+<td>1,826</td>
+<td>1,916</td>
+<td>−4.7%</td>
+</tr>
+<tr>
+<td>132 kV</td>
+<td>2,050</td>
+<td>3,843</td>
+<td>3,956 (3,894 overhead + 62 cable)</td>
+<td>−2.9%</td>
+</tr>
+</tbody>
+</table>
+<p>The NEPCO figures come from NEPCO Annual Report 2024, Table (6). The OSM grid covers almost all of NEPCO's network.</p>
+<h2 id="2-substations-two-thirds-found-within-5-km">2. Substations: two-thirds found within 5 km<a class="headerlink" href="#2-substations-two-thirds-found-within-5-km" title="Permanent link">&para;</a></h2>
+<p>A HodgeLab 2018 substation counts as found if a model bus lies within 5 km of it.</p>
+<table>
+<thead>
+<tr>
+<th>HodgeLab coordinate confidence</th>
+<th>Found within 5 km</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>high</td>
+<td>11</td>
+<td>16</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>11</td>
+<td>20</td>
+</tr>
+<tr>
+<td>low</td>
+<td>23</td>
+<td>32</td>
+</tr>
+<tr>
+<td><strong>all</strong></td>
+<td><strong>45</strong></td>
+<td><strong>68</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The 5 km test is strict, because HodgeLab gives coordinates to only two decimal places and half of them are marked low confidence. Within 10 km, 63 of the 68 are found.</p>
+<p>The five high-confidence substations that are not found are:</p>
+<table>
+<thead>
+<tr>
+<th>Substation</th>
+<th>Distance to nearest bus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El Risha</td>
+<td>14 km</td>
+</tr>
+<tr>
+<td>Quweira</td>
+<td>9 km</td>
+</tr>
+<tr>
+<td>El Hasa</td>
+<td>7 km</td>
+</tr>
+<tr>
+<td>QAIA</td>
+<td>6 km</td>
+</tr>
+<tr>
+<td>Amman South</td>
+<td>5 km</td>
+</tr>
+</tbody>
+</table>
+<p>All five have a model bus within 14 km, so they are probably in the grid but placed slightly differently.</p>
+<p>55 model buses have no HodgeLab substation within 5 km. Most of them are:</p>
+<ul>
+<li>400 kV substations built after 2018, such as the Attarat line;</li>
+<li>plant and wind-farm connections in the south.</li>
+</ul>
+<p>Two 132 kV buses (at 31.79 N, 36.23 E and 31.67 N, 35.91 E) are not connected to the rest of the grid. PyPSA-Earth drops or merges them when it simplifies the network.</p>
+<h2 id="3-named-lines-mostly-consistent-with-one-location-question">3. Named lines: mostly consistent, with one location question<a class="headerlink" href="#3-named-lines-mostly-consistent-with-one-location-question" title="Permanent link">&para;</a></h2>
+<p>We compared the 18 line lengths given by JICA (2016) and HodgeLab with the shortest path between the matching model buses.</p>
+<ul>
+<li><strong>The southern lines are fine.</strong> Qatrana–Qatrana Cement, Hasa–Qatrana and QAIA–Qatrana are all within 7–19%.</li>
+<li><strong>There is an Amman West question.</strong> HodgeLab places the Amman West 400/132 kV substation at 31.97 N, 35.80 E. OSM has no 400 kV bus there: its nearest 400 kV substation is at 31.95 N, 35.61 E, about 18 km to the west.</li>
+<li>The two layouts are otherwise the same shape. OSM's Qatrana–(31.95 N, 35.61 E) line is 123 km, against 130 km for Qatrana–Amman West.</li>
+<li>That substation falls in the <em>Jordan Valley</em> zone rather than <em>Amman</em>.</li>
+<li><strong>Settled by NEPCO's map (section 7): OSM's location is right.</strong></li>
+<li><strong>Some 132 kV paths look too long:</strong> Amman West–Salt is 162 km against 15 km, and Fujeij–Ma'an is 74 km against 50 km. In OSM, Salt is a dead-end branch fed from the Jordan Valley side, and there is no direct Amman West–Salt line.</li>
+<li>This may be a gap in OSM, or it may reflect NEPCO's radial 132 kV operation (see below).</li>
+<li>Six lines could not be checked: they are wind-farm taps or connect to Rehab and Rajihi, which are not in HodgeLab's substation list.</li>
+</ul>
+<h2 id="4-the-green-corridor-is-already-in-the-grid">4. The Green Corridor is already in the grid<a class="headerlink" href="#4-the-green-corridor-is-already-in-the-grid" title="Permanent link">&para;</a></h2>
+<p>Salah et al. (2023) report that the Green Corridor was completed in 2019. The model has all of it:</p>
+<ul>
+<li>a 400 kV bus at Ma'an, 0.2 km from the expected site;</li>
+<li>two 400 kV lines from Ma'an to Qatrana (122 and 123 km, 4 circuits in total), which are the original line plus the Green Corridor;</li>
+<li>the 132 kV double-circuit line from Qatrana to QAIA (73 km).</li>
+</ul>
+<p>So the Green Corridor counts as <strong>existing grid</strong>, not a future project.</p>
+<h2 id="5-line-types-the-132-kv-rating-was-too-low-changed">5. Line types: the 132 kV rating was too low (changed)<a class="headerlink" href="#5-line-types-the-132-kv-rating-was-too-low-changed" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Voltage</th>
+<th>PyPSA-Earth default</th>
+<th>Rating per circuit</th>
+<th>NEPCO standard (JICA 2017, Table 6.1-3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400 kV</td>
+<td>Al/St 240/40 4-bundle</td>
+<td>2.58 kA, 1,787 MVA</td>
+<td>ACSR/ACS 560 mm² in 2- or 3-bundles (about 1.9–2.9 kA)</td>
+</tr>
+<tr>
+<td>132 kV</td>
+<td>243-AL1/39-ST1A</td>
+<td>0.645 kA, 147 MVA</td>
+<td>ACSR Zebra 480 mm² (about 0.9–1.0 kA)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Change in v0.2:</strong> <code>config/config.jordan.yaml</code> now gives Jordan its own line types.</p>
+<ul>
+<li><strong>132 kV:</strong> set to <code>490-AL1/64-ST1A 110.0</code>, which is 960 A or 219 MVA per circuit, 49% more than before. This was the PyPSA-Earth default for every country.</li>
+<li><strong>400 kV:</strong> the default is kept, because its rating falls within the range of NEPCO's standard conductors.</li>
+</ul>
+<p><strong>ASSUMPTION:</strong> 960 A is a nominal rating. Jordan's summer heat lowers real line ratings, and that is not modelled.</p>
+<p><strong>Result (7 December 2026):</strong> with the new rating, the base year runs at PyPSA-Earth's usual 70% line loading limit without load shedding. That is the same limit the future scenarios use. With the old rating, the corridors into Irbid congested at 70% and 160 GWh of load had to be shed, so v0.1 used a 100% limit instead.</p>
+<p>The 2024 validation results did not change: total generation is −0.2% and system cost is €771 m either way.</p>
+<h2 id="6-132-kv-is-operated-radially-not-modelled-yet">6. 132 kV is operated radially (not modelled yet)<a class="headerlink" href="#6-132-kv-is-operated-radially-not-modelled-yet" title="Permanent link">&para;</a></h2>
+<p>JICA (2017, section 6.1) reports that NEPCO runs the 132 kV network <strong>radially</strong> to keep short-circuit levels down. Some 132 kV lines are normally open, and each 132 kV area is fed from one 400 kV substation.</p>
+<p>The model treats the 132 kV grid as fully meshed, so it can move more power between zones than the real grid can. Modelling this properly needs NEPCO's normal open points, which are not public.</p>
+<p><strong>Data a Jordanian collaborator could help with:</strong></p>
+<ul>
+<li>normal open points on the 132 kV network;</li>
+<li>seasonal line ratings;</li>
+<li>whether Azraq 400kV and Rashadiya 400kV (on NEPCO's map, not in OSM) are in service.</li>
+</ul>
+<h2 id="7-nepcos-transmission-map-90-named-substations">7. NEPCO's transmission map: 90 named substations<a class="headerlink" href="#7-nepcos-transmission-map-90-named-substations" title="Permanent link">&para;</a></h2>
+<p>NEPCO publishes a <em>National Transmission Grid</em> map on its website. We read the 90 substation names and their voltages from it, then located 67 of them in OpenStreetMap: 55 by name and 12 by location. The table is <code>data/jordan/reference/nepco_map_substations.csv</code>. Only facts from the map are recorded; the image itself is NEPCO's and is not in the repo.</p>
+<ul>
+<li><strong>Amman West is settled.</strong> NEPCO's map shows Amman West in the west, near Al-Rama and Suweimeh, which is where OSM has it (31.96 N, 35.59 E). The model's grid was right, and HodgeLab's coordinate (section 3) is off.</li>
+<li><strong>65 of the 67 located substations have a model bus within 5 km.</strong> The exception is Ruwished, on the 132 kV line between Safawi and El Risha. OSM has the substation but gives it no voltage, so PyPSA-Earth drops it. It serves only a small load.</li>
+<li><strong>Two 400 kV substations on NEPCO's map are not in OSM:</strong> Azraq 400kV and Rashadiya 400kV. If they are in service, the model is missing two 400 kV nodes; the 400 kV lines through those areas are present. This is for a collaborator to check.</li>
+<li><strong>The other 21 names not in OSM</strong> are mostly 132 kV substations inside Amman, Zarqa and Sahab, plus a few plant connections (Masdar Solar, Nebras, Al-Fujeij Wind). They are within cities that the model already covers at 15 zones.</li>
+</ul>
+<p><code>scripts/check_grid.py</code> reports this as section 8. The names also label the substations on the detailed grid map:</p>
+<p><img alt="Jordan's transmission grid in PyPSA-JO" src="../images/grid_detail.png" /></p>
+<p>The map is also saved as <code>docs/images/grid_detail.svg</code>, which stays sharp at any size and can go into a paper. To redraw it, download the place names (GeoNames, CC BY 4.0) and the borders and water (Natural Earth, public domain) once; the commands are at the top of <code>scripts/plot_grid_detail.py</code>. Then run:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>scripts/plot_grid_detail.py
+</code></pre></div>
+<p>The default shows towns of 5,000 people or more; <code>--min-population 3000</code> shows more villages.</p>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<ul>
+<li>NEPCO Annual Report 2024, Table (6): <code>data/jordan/reference/nepco_multiyear_2017_2024.csv</code></li>
+<li>JICA (2017), Tables 6.1-1 to 6.1-4: <code>data/jordan/reference/jica_grid_standards.csv</code></li>
+<li>HodgeLab jordan-model (MIT): <code>data/jordan/reference/hodgelab_substations_2018.csv</code>, <code>data/jordan/reference/hodgelab_named_line_lengths.csv</code></li>
+<li>Salah, Shalby &amp; Ismail (2023), Green Corridor description</li>
+<li>NEPCO, <em>National Transmission Grid</em> map (nepco.com.jo): <code>data/jordan/reference/nepco_map_substations.csv</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      PyPSA-JO contributors, MIT licence
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
