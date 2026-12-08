@@ -742,7 +742,8 @@ def build_model(n, cfg, year, costs):
             if policy is not None:
                 policy(n, snapshots)
             info["reserve_MW_fixed_part"] = ops.add_reserve_constraint(
-                n, snapshots, ops.committed_providers(n), m.reserve_per_mw)
+                n, snapshots, ops.committed_providers(n), m.reserve_per_mw,
+                grid_buses=m.grid_buses, flexible=True)
     return m, extra, info
 
 

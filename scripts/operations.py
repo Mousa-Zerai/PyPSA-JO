@@ -99,27 +99,79 @@ def reserve_requirement(n, per_mw_vre):
     return per_mw_vre * float(g.loc[g.carrier.isin(VRE), "p_nom"].sum())
 
 
-def add_reserve_constraint(n, snapshots, providers, per_mw_vre):
-    """Spinning reserve: committed headroom >= per_mw_vre x solar + wind capacity.
+def add_reserve_constraint(n, snapshots, providers, per_mw_vre, grid_buses=None, flexible=True):
+    """Spinning reserve: headroom >= per_mw_vre x grid solar + wind capacity.
 
-    Call from extra_functionality. Extendable solar and wind (scenarios) raise
-    the requirement through their p_nom variables.
+    Call from extra_functionality.
+    providers   committed (committable) plants: headroom = status x capacity - output.
+    grid_buses  only solar and wind at these buses count towards the requirement,
+                so off-grid plants (the Aqaba H2 hub) do not. Default: all buses.
+    flexible    also let new (extendable) gas plants and storage units hold
+                reserve (scenarios). Without this, the reserve could only come
+                from the existing plants, which caps all new solar and wind
+                (bug found in the first v0.2 scenario run, 8 Dec 2026).
+                New gas plants are not committed, so their headroom is
+                p_nom x p_max_pu - output (ASSUMPTION: optimistic). Storage:
+                headroom = p_nom - discharge + charge, and at most the stored
+                energy (one hour of delivery).
+    Extendable solar and wind raise the requirement through their p_nom.
     """
     m = n.model
-    if not providers:
-        return None
     g = n.generators
-    p = m["Generator-p"].sel(name=providers, snapshot=snapshots)
-    status = m["Generator-status"].sel(name=providers, snapshot=snapshots)
-    r = m.add_variables(lower=0, coords=[pd.Index(snapshots, name="snapshot"),
-                                         pd.Index(providers, name="name")], name="Generator-reserve")
-    cap = xr.DataArray((g.loc[providers, "p_nom"] * g.loc[providers, "p_max_pu"]).values,
-                       coords={"name": providers}, dims="name")
-    m.add_constraints(p + r - status * cap <= 0, name="Generator-reserve-headroom")
+    sns = pd.Index(snapshots, name="snapshot")
+    parts = []
+
+    if providers:
+        p = m["Generator-p"].sel(name=providers, snapshot=snapshots)
+        status = m["Generator-status"].sel(name=providers, snapshot=snapshots)
+        r = m.add_variables(lower=0, coords=[sns, pd.Index(providers, name="name")],
+                            name="Generator-reserve")
+        cap = xr.DataArray((g.loc[providers, "p_nom"] * g.loc[providers, "p_max_pu"]).values,
+                           coords={"name": providers}, dims="name")
+        m.add_constraints(p + r - status * cap <= 0, name="Generator-reserve-headroom")
+        parts.append(r.sum("name"))
+
+    if flexible:
+        new = list(g.index[g.p_nom_extendable & g.carrier.isin(["CCGT", "OCGT"])])
+        if new:
+            p = m["Generator-p"].sel(name=new, snapshot=snapshots)
+            pnom = m["Generator-p_nom"].sel(name=new)
+            pu = xr.DataArray(g.loc[new, "p_max_pu"].values, coords={"name": new}, dims="name")
+            rn = m.add_variables(lower=0, coords=[sns, pd.Index(new, name="name")],
+                                 name="Generator-reserve-new")
+            m.add_constraints(p + rn - pnom * pu <= 0, name="Generator-reserve-new-headroom")
+            parts.append(rn.sum("name"))
+        su = n.storage_units
+        if len(su):
+            names = list(su.index)
+            rs = m.add_variables(lower=0, coords=[sns, pd.Index(names, name="name")],
+                                 name="StorageUnit-reserve")
+            dis = m["StorageUnit-p_dispatch"].sel(name=names, snapshot=snapshots)
+            sto = m["StorageUnit-p_store"].sel(name=names, snapshot=snapshots)
+            soc = m["StorageUnit-state_of_charge"].sel(name=names, snapshot=snapshots)
+            ext = list(su.index[su.p_nom_extendable])
+            fix = list(su.index[~su.p_nom_extendable])
+            if fix:
+                cap = xr.DataArray(su.loc[fix, "p_nom"].values, coords={"name": fix}, dims="name")
+                m.add_constraints(rs.sel(name=fix) + dis.sel(name=fix) - sto.sel(name=fix) <= cap,
+                                  name="StorageUnit-reserve-headroom-fixed")
+            if ext:
+                pnom = m["StorageUnit-p_nom"].sel(name=ext)
+                m.add_constraints(rs.sel(name=ext) + dis.sel(name=ext) - sto.sel(name=ext) - pnom <= 0,
+                                  name="StorageUnit-reserve-headroom-ext")
+            m.add_constraints(rs - soc <= 0, name="StorageUnit-reserve-energy")
+            parts.append(rs.sum("name"))
+
+    if not parts:
+        return None
     vre = g.index[g.carrier.isin(VRE)]
+    if grid_buses is not None:
+        vre = vre[g.loc[vre, "bus"].isin(grid_buses)]
     fixed = float(g.loc[vre[~g.loc[vre, "p_nom_extendable"]], "p_nom"].sum())
     ext = list(vre[g.loc[vre, "p_nom_extendable"]])
-    lhs = r.sum("name")
+    lhs = parts[0]
+    for x in parts[1:]:
+        lhs = lhs + x
     if ext:
         lhs = lhs - per_mw_vre * m["Generator-p_nom"].sel(name=ext).sum()
     m.add_constraints(lhs >= per_mw_vre * fixed, name="reserve-requirement")

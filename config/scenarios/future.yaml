@@ -89,8 +89,9 @@ operations:
   availability: true
   # Linearized unit commitment: minimum output, up/down times, start-up costs
   # (HodgeLab). Still an LP. The base year always uses it when true; the
-  # scenarios only with in_scenarios: true (slower, and new plants are not
-  # committed).
+  # scenarios only with in_scenarios: true (about 30% more CPU time). In the
+  # scenarios, new gas plants and storage can also hold reserve (new plants are
+  # not committed), and only grid solar + wind (not the H2 hub's) set the need.
   unit_commitment: true
   # Spinning reserve per MW of grid solar + wind: JICA (2017) Table 5.5-2,
   # 245 MW for 1,694 MW of renewables in 2024 = 0.145. 0 turns it off.

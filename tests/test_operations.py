@@ -1,5 +1,6 @@
 """Operations: per-plant costs, outages, linearized unit commitment, reserve (v0.2 step 5)."""
 import pandas as pd
+import pypsa
 
 import operations as ops
 import run_scenario as rs
@@ -49,3 +50,41 @@ def test_scenario_with_unit_commitment_holds_reserve():
     # committed plants run at or above their minimum when on
     pmin = g.loc[prov, "p_min_pu"] * g.loc[prov, "p_nom"]
     assert (n.generators_t.p[prov] >= n.generators_t.status[prov] * pmin - 1e-3).all().all()
+
+
+
+def _reserve_case(gas_mw):
+    """Grid bus A (load 100 MW, gas, 50 MW solar, extendable battery) and an
+    off-grid hub bus H with 1,000 MW of solar."""
+    n = pypsa.Network()
+    n.set_snapshots(pd.date_range("2030-01-01", periods=4, freq="h"))
+    n.add("Bus", ["A", "H"])
+    n.add("Carrier", ["gas", "solar", "battery"])
+    n.add("Load", "load", bus="A", p_set=100)
+    n.add("Load", "hub load", bus="H", p_set=0)
+    n.add("Generator", "gas", bus="A", carrier="OCGT", p_nom=gas_mw, marginal_cost=50,
+          committable=True, p_min_pu=0.0)
+    n.add("Generator", "A solar", bus="A", carrier="solar", p_nom=50, p_max_pu=0.0)
+    n.add("Generator", "H solar", bus="H", carrier="solar", p_nom=1000, p_max_pu=0.0)
+    n.add("StorageUnit", "battery", bus="A", carrier="battery", p_nom_extendable=True,
+          capital_cost=10, max_hours=4, cyclic_state_of_charge=True)
+    got = {}
+
+    def extra(n, sns):
+        got["req"] = ops.add_reserve_constraint(n, sns, ["gas"], 0.5, grid_buses=["A"])
+    n.optimize(solver_name="highs", linearized_unit_commitment=True, extra_functionality=extra,
+               solver_options={"output_flag": False}, include_objective_constant=False)
+    return n, got["req"]
+
+
+def test_reserve_counts_grid_renewables_only():
+    """Regression (8 Dec 2026): off-grid H2-hub solar raised the reserve need."""
+    n, req = _reserve_case(gas_mw=130)
+    assert abs(req - 25) < 1e-9            # 0.5 x 50 MW grid solar, not 1,050 MW
+    assert n.storage_units.p_nom_opt["battery"] < 1e-3   # gas headroom is enough
+
+
+def test_batteries_can_hold_reserve():
+    """Regression (8 Dec 2026): reserve from existing plants only capped new solar."""
+    n, req = _reserve_case(gas_mw=100)     # gas has no headroom at 100 MW load
+    assert n.storage_units.p_nom_opt["battery"] >= 25 - 1e-3

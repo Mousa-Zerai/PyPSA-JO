@@ -169,3 +169,10 @@ Gathered without collaborators. Every row in the reference CSVs gives its source
   | Attarat | −0.2% | −1.9% |
 
   The base-year solve takes about 15 seconds.
+
+**Scenarios (8 Dec 2026).** The scenarios use unit commitment and reserve too (`operations: in_scenarios: true`), at about 30% more CPU time. The first full run found a bug: only the existing plants could hold reserve, and the H2 hub's off-grid solar counted towards the need. That capped all new solar and wind, and the hydrogen runs for 2040 and 2050 failed. Now:
+
+- only grid solar and wind set the reserve need;
+- new gas plants and storage (batteries, pumped hydro) can also hold reserve.
+
+New gas plants are not committed, so this part is an **ASSUMPTION** and is optimistic. Regression tests are in `tests/test_operations.py`.

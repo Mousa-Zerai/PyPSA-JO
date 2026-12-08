@@ -30,7 +30,9 @@ All notable changes to PyPSA-JO. Versions follow [semantic versioning](https://s
   - outages (JICA 2017);
   - linearized unit commitment (HodgeLab);
   - spinning reserve of 0.145 × solar + wind capacity (JICA 2017).
-- Base year: engines and peaking plants 55 → 570 GWh (NEPCO 608), CCGT +5.2% → +1.9%. Scenarios use per-plant costs and outages; unit commitment and reserve in scenarios are optional (`operations: in_scenarios`).
+- Base year: engines and peaking plants 55 → 570 GWh (NEPCO 608), CCGT +5.2% → +1.9%.
+- Scenarios use unit commitment and reserve as well (`operations: in_scenarios: true`).
+- Fix: the reserve need counts only grid solar and wind (not the H2 hub's off-grid plants), and new gas plants and storage can hold reserve. Before this, the 2040-2050 hydrogen runs built no solar and shed hydrogen, and high_renewables 2050 reached only 22%.
 
 ## v0.1.0 (6 December 2026): first public version
 

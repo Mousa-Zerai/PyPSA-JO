@@ -12,7 +12,7 @@ in the code and YAML files they are marked `ASSUMPTION`.
 | One weather year (2024) | Dry/calm or very sunny years not tested | Run more ERA5 years |
 | 3-hourly time steps | Short peaks and ramps smoothed; model peak 9.5% below NEPCO's hourly peak | Hourly runs (slower) |
 | Unit commitment is linearized and plants are aggregated per zone (v0.2) | Engines and peaking plants are now within 6% of NEPCO, but individual plants can still be off: Samra + Zarqa run more than in reality, IPP1 and IPP2 less | NEPCO dispatch rules, unit outage records, PPA minimum offtakes |
-| Unit commitment and reserve only in the base year by default | Scenarios use per-plant costs and outages, but not unit commitment or reserve (`operations: in_scenarios: false`), so they understate the cost of balancing | Turn on `in_scenarios` for final runs |
+| New gas plants and storage hold reserve without unit commitment (scenarios) | New plants are not committed, so their reserve is cheaper than in reality; existing plants are committed | NEPCO reserve rules, battery reserve practice |
 | Transmission grid from OpenStreetMap | Some 132 kV lines missing or approximate (km-circuit 3% below NEPCO at 132 kV, 5% below at 400 kV; see [Grid check](grid-check.md)) | NEPCO line data, OSM mapping |
 | 132 kV operated radially by NEPCO (JICA 2017) | The model treats the 132 kV grid as meshed, so it can move more power between zones than NEPCO's real open-point operation allows | NEPCO normal open points |
 | Line ratings from standard conductor types | 132 kV uses a 960 A nominal rating (ACSR Zebra class); summer derating in Jordan's heat is not modelled | NEPCO seasonal line ratings |
