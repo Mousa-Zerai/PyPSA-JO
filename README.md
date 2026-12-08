@@ -13,12 +13,10 @@
 </p>
 <p align="center"><em>Jordan's transmission grid: 400 kV and 132 kV lines (OpenStreetMap), substations named as on NEPCO's map, and links to neighbouring countries.</em></p>
 
-**How PyPSA-JO models it:** the grid is grouped into 15 zones, with power plants by type and size (2024).
-
 <p align="center">
   <img src="docs/images/network_map_15zones.png" alt="PyPSA-JO network: Jordan's 400/132 kV grid, 15 model zones, power plants and interconnectors" width="90%">
 </p>
-<p align="center"><em>Jordan's transmission grid in PyPSA-JO: 15 model zones, power plants by type and size (2024), and links to neighbouring countries.</em></p>
+<p align="center"><em>How PyPSA-JO models it: the grid grouped into 15 zones, with power plants by type and size (2024) and the interconnectors.</em></p>
 
 ## Aims
 
