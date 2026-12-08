@@ -720,8 +720,102 @@ def summarise(m, info):
     return df, totals
 
 
+def dispatch_settings(cfg):
+    """Dispatch mode (PyPSA-GB style): the fleet comes from a plan, so the
+    rules that steer investment are switched off. The stability limit,
+    reserve and load shedding stay, so the plan's weak points show up."""
+    if cfg.get("mode", "expansion") != "dispatch":
+        return cfg
+    if cfg.get("hydrogen", {}).get("enabled"):
+        raise SystemExit("Dispatch mode does not cover the hydrogen hub yet; use an expansion scenario.")
+    if not cfg.get("plan"):
+        raise SystemExit("Dispatch mode needs `plan:` (a plan name in data/jordan/planned_fleet.csv).")
+    cfg["policy"]["re_share_min"] = None          # an outcome, not a rule
+    cfg["extendable"]["max_new_re_MW_per_year"] = None
+    cfg.setdefault("fleet", {})["include_pipeline"] = False   # the plan defines the fleet
+    return cfg
+
+
+def _spread(total, names, weights, caps):
+    """Split `total` MW over `names` by `weights`, without exceeding `caps`."""
+    alloc = pd.Series(0.0, index=names)
+    left, free = total, pd.Series(True, index=names)
+    for _ in range(len(names) + 1):
+        if left <= 1e-6 or not free.any():
+            break
+        w = weights[free]
+        w = w / w.sum() if w.sum() > 0 else pd.Series(1.0 / free.sum(), index=w.index)
+        add = (w * left).clip(upper=(caps - alloc)[free])
+        alloc[add.index] += add
+        left = total - alloc.sum()
+        free = (caps - alloc) > 1e-6
+    return alloc, left
+
+
+def apply_plan(m):
+    """Fix every capacity to the plan in data/jordan/planned_fleet.csv (dispatch mode).
+
+    Carrier totals (MW) from the plan; what exists after retirements is kept,
+    and the rest is added:
+      solar   plan total minus distribution solar (the plan counts all PV),
+              spread over buses in proportion to today's grid solar there
+      onwind  likewise, in proportion to today's wind
+      gas     new CCGT at today's gas buses, in proportion to today's gas there
+      battery split equally over the battery zones (4 h)
+    ASSUMPTION: new plants go where today's plants of the same kind are; the
+    plan does not say where. If existing capacity is above the plan, it is kept.
+    Everything else that could be built is fixed at 0.
+    """
+    n, g = m.n, m.n.generators
+    plan = pd.read_csv(DATA / "planned_fleet.csv")
+    p = plan[(plan.plan == m.cfg["plan"]) & (plan.year == m.year)]
+    if p.empty:
+        have = sorted(plan.loc[plan.plan == m.cfg["plan"], "year"].unique())
+        raise SystemExit(f"No '{m.cfg['plan']}' values for {m.year} in planned_fleet.csv (years: {have})")
+    target = p.groupby("model_carrier").capacity_MW.sum()
+    grid = g.bus.isin(m.grid_buses)
+    report = []
+    groups = {"solar": (["solar"], "solar"), "onwind": (["onwind"], "onwind"),
+              "gas": (["CCGT", "OCGT"], "CCGT"), "lignite": (["lignite"], "lignite")}
+    for key, (carriers, new_carrier) in groups.items():
+        if key not in target:
+            continue
+        fixed = g[g.carrier.isin(carriers) & ~g.p_nom_extendable & grid]
+        have = fixed.p_nom.sum()
+        if key == "solar":
+            have += g.loc[g.carrier == dsol.CARRIER, "p_nom"].sum()
+        need = target[key] - have
+        new = g[(g.carrier == new_carrier) & g.p_nom_extendable & grid]
+        added = 0.0
+        if need > 0 and len(new):
+            weights = new.bus.map(fixed.groupby("bus").p_nom.sum()).fillna(0)
+            caps = new.p_nom_max.replace(np.inf, 1e9).fillna(1e9)
+            alloc, left = _spread(need, new.index, weights, caps)
+            n.generators.loc[alloc.index, "p_nom"] = alloc
+            added = alloc.sum()
+            if left > 1:
+                m.note(f"WARNING plan: {left:,.0f} MW of {key} did not fit the site limits")
+        report.append(f"{key} {target[key]:,.0f} MW (existing {have:,.0f}, added {added:,.0f})")
+    su = n.storage_units
+    bat = su.index[(su.carrier == "battery") & su.p_nom_extendable]
+    if "battery" in target and len(bat):
+        n.storage_units.loc[bat, "p_nom"] = target["battery"] / len(bat)
+        report.append(f"battery {target['battery']:,.0f} MW")
+    if "PHS" in target:
+        phs = su.loc[su.carrier == "PHS", "p_nom"].sum()
+        if abs(phs - target["PHS"]) > 1:
+            m.note(f"WARNING plan: pumped hydro {target['PHS']:,.0f} MW in the plan, {phs:,.0f} MW in the model")
+    n.generators.loc[n.generators.p_nom_extendable, "p_nom_extendable"] = False
+    n.storage_units.loc[n.storage_units.p_nom_extendable, "p_nom_extendable"] = False
+    if m.cfg.get("dispatch_lines", "fixed") != "optimise":
+        n.lines.loc[n.lines.s_nom_extendable, "s_nom_extendable"] = False
+    n.links.loc[n.links.p_nom_extendable, "p_nom_extendable"] = False
+    m.note(f"Dispatch mode, plan '{m.cfg['plan']}' {m.year}: " + "; ".join(report))
+
+
 def build_model(n, cfg, year, costs):
     """Apply every scenario step to base network `n`. Returns (model, extra_functionality, info)."""
+    cfg = dispatch_settings(cfg)
     m = Model(n, cfg, year, costs)
     set_lines(m)
     scale_demand(m)
@@ -733,6 +827,8 @@ def build_model(n, cfg, year, costs):
     add_storage(m)
     add_interconnectors(m)
     add_hydrogen(m)
+    if cfg.get("mode", "expansion") == "dispatch":
+        apply_plan(m)
     add_load_shedding(m)
     extra, info = policy_constraints(m)
     if getattr(m, "reserve_per_mw", 0):
@@ -770,6 +866,14 @@ def main():
     a.network = a.network or network_name()
 
     cost_file = pe / "resources" / a.run / f"costs_{a.year}_elec.csv"
+    if not cost_file.exists() and cfg.get("mode") == "dispatch":
+        # Plan years such as 2035 may have no costs file; dispatch only needs
+        # fuel and running costs, so the nearest year is close enough (ASSUMPTION).
+        near = sorted(pe.glob(f"resources/{a.run}/costs_20[0-9][0-9]_elec.csv"),
+                      key=lambda f: abs(int(f.stem.split("_")[1]) - a.year))
+        if near:
+            cost_file = near[0]
+            print(f"Costs: no costs_{a.year}_elec.csv; using {cost_file.name} (dispatch mode)")
     if not cost_file.exists():
         raise SystemExit(
             f"Missing {cost_file}.\nMake it in the pypsa-earth folder with:\n"

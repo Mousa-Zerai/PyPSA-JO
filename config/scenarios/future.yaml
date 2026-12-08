@@ -54,6 +54,18 @@ demand:
     # 2040 growth continues at its 2035-2040 rate (4.0%/yr).
     jica_2017: {2024: 1.0, 2030: 1.271, 2035: 1.548, 2040: 1.883, 2050: 2.785}
 
+# ---------------------------------------------------------------------- mode
+# expansion: the optimiser chooses new capacity within the rules below
+#            (PyPSA-Eur / PyPSA-Earth style).
+# dispatch:  the fleet is fixed to `plan` in data/jordan/planned_fleet.csv and
+#            only operation is optimised (PyPSA-GB style). The renewables
+#            target and build cap are then outcomes, not rules.
+mode: expansion
+plan: null
+# Dispatch mode only: lines "fixed" at today's grid (shows where the plan
+# congests the grid) or "optimise" (the cheapest reinforcement is added).
+dispatch_lines: fixed
+
 # ------------------------------------------------- distribution solar
 # Distribution-level and rooftop solar (v0.2 step 4; scripts/distribution_solar.py).
 # Demand in the network is GROSS (what customers use), and this solar is a

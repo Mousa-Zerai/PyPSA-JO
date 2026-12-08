@@ -1,0 +1,12 @@
+# PyPSA-JO scenario: JESS OPTIMISTIC PLAN, DISPATCH MODE (PyPSA-GB style)
+# SPDX-License-Identifier: CC0-1.0
+#
+# The fleet is fixed to the JESS 2025-2035 Optimistic pathway capacities
+# (data/jordan/planned_fleet.csv, JESS Final Report Figure 90); only operation
+# is optimised. Compare with high_renewables (expansion mode, same demand).
+# Years with plan values: every year 2025-2035.
+
+inherit: high_renewables
+description: "JESS optimistic plan, fleet fixed (dispatch mode)"
+mode: dispatch
+plan: jess_optimistic

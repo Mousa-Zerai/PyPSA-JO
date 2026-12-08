@@ -34,6 +34,12 @@ All notable changes to PyPSA-JO. Versions follow [semantic versioning](https://s
 - Scenarios use unit commitment and reserve as well (`operations: in_scenarios: true`).
 - Fix: the reserve need counts only grid solar and wind (not the H2 hub's off-grid plants), and new gas plants and storage can hold reserve. Before this, the 2040-2050 hydrogen runs built no solar and shed hydrogen, and high_renewables 2050 reached only 22%.
 
+### Dispatch mode (PyPSA-GB style)
+- `mode: dispatch` + `plan:` in a scenario fixes the fleet to `data/jordan/planned_fleet.csv` and optimises operation only. Scenarios `jess_reference_plan` and `jess_optimistic_plan` use the JESS 2025-2035 Final Report capacities (Figures 67 and 90) for every year 2025-2035. Test: `tests/test_dispatch_mode.py`.
+
+### NEPCO map
+- `data/jordan/reference/nepco_map_substations.csv`: 90 substation names from NEPCO's transmission map, 67 located with OSM; grid check section 8; Amman West settled.
+
 ## v0.1.0 (6 December 2026): first public version
 
 First complete version, built from public data only.

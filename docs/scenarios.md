@@ -234,6 +234,38 @@ minimum offtake is not public.
   delivered. It includes the hub's solar, wind, electrolysers and tank, and
   for the grid variant the extra cost on the national grid.
 
+## Two modes: expansion and dispatch (v0.2)
+
+PyPSA-JO can answer two different questions.
+
+| | Expansion mode (default) | Dispatch mode (PyPSA-GB style) |
+|---|---|---|
+| Question | What is the cheapest system under these rules? | Does this official plan work, and what does it cost? |
+| Fleet | Today's plants, minus retirements, plus whatever the optimiser builds | Fixed to a plan in `data/jordan/planned_fleet.csv` |
+| Optimised | Investment and operation | Operation only (unit commitment, reserve, storage, flows) |
+| Renewables target | A rule (with a penalised shortfall) | An outcome, reported |
+| Scenarios | `current_policy`, `high_renewables`, `green_hydrogen`, `green_hydrogen_grid`, `regional_integration` | `jess_reference_plan`, `jess_optimistic_plan` |
+
+The plans are the installed capacities of the JESS 2025-2035 Final Report: Reference (Figure 67, p. 125) and Optimistic (Figure 90), for every year from 2025 to 2035, taken from the data tables under the figures.
+
+```bash
+python scripts/run_scenario.py jess_reference_plan 2030
+python scripts/run_scenario.py current_policy 2030      # same demand, least-cost fleet
+```
+
+How a plan is put on the network:
+
+- Existing plants after retirements are kept. The difference to the plan total is added as new plants: solar, wind and gas (as CCGT) go to the buses where today's plants of that kind are, in proportion to them (**ASSUMPTION**: the plan gives no locations).
+- The plan's solar total includes distribution-level solar, so that part is subtracted first.
+- Batteries are split over the four battery zones (4 h). Mujib pumped hydro must match the plan year.
+- Committed projects from `powerplants_pipeline.csv` are not added, because the plan defines the fleet.
+- Lines stay at today's grid (`dispatch_lines: fixed`), which shows where a plan congests the grid; `dispatch_lines: optimise` adds the cheapest reinforcement instead.
+- Load shedding stays available, so any shortfall in the plan shows up.
+- The hydrogen hub is not covered yet.
+- Plan years without a costs file (2035) use the nearest year's fuel and running costs (**ASSUMPTION**; dispatch needs no investment costs).
+
+**First test (January only, 8 Dec 2026):** the JESS Reference plan with today's lines shed 2 GWh (2030) and 6 GWh (2035) of load in one zone (JO0 11), at winter evening peaks, with lines at their limit. Whether the full year shows the same is for the full runs to tell.
+
 ## Distribution solar (v0.2)
 
 Distribution-level and rooftop solar (1,320.8 MW in 2024) is modelled as a
